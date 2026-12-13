@@ -1,10 +1,10 @@
 # 小小成就 · zcode 接手说明
 
-> 2026-10-28 更新：本文为 3.9 时的历史快照。个人空间补给与用品入口已完成，蛋与六阶段进化已实现；当前实现、验证和发布状态以 [3.10 交付记录](../V3.10-HANDOFF.md) 为准。
+> 2026-10-28 更新：本文为 3.9 时的历史快照。个人空间补给与用品入口已完成，蛋与六阶段进化已实现；当前实现、验证和发布状态以 [3.10 交付记录](handoffs/V3.10-HANDOFF.md) 为准。
 
 历史交接日期：2026-10-27。以下正文保留当时的实现与设计快照，**不是当前待办清单**。蛋与进化已在 3.10 上线，勿据本文重复开发或迁移。
 
-配套：[接手 prompt](ZCODE-PROMPT.md) · [3.9 发布记录](../V3.9-HANDOFF.md) · [仓库](https://github.com/Syfyivan/starlight-checkin) · [线上入口](https://124-221-36-36.anyip.dev:8443/starlight/)。
+配套：[接手 prompt](ZCODE-PROMPT.md) · [3.9 发布记录](handoffs/V3.9-HANDOFF.md) · [仓库](https://github.com/Syfyivan/starlight-checkin) · [线上入口](https://124-221-36-36.anyip.dev:8443/starlight/)。
 
 ## 1. 接手先知道这些
 
