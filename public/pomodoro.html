@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4ddb1">
+  <meta name="theme-color" content="#f5f2ea">
   <title>番茄钟 · 小小成就</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./pomodoro.css">
@@ -12,10 +12,31 @@
 <body>
   <main class="desk">
     <header>
-      <div><a class="brand" href="./">小小成就</a><h1>番茄钟</h1></div>
+      <div><a class="brand" href="./">← 小小成就</a><h1>番茄钟</h1></div>
       <figure class="tomato-garden" data-stage="seed">
-        <figcaption>待种的小番茄</figcaption>
-        <span class="plant" aria-hidden="true"><i class="stem"></i><i class="leaves"></i><i class="blossom"></i><i class="fruit"></i><i class="pot"></i></span>
+        <figcaption>小番茄苗</figcaption>
+        <svg class="plant-svg" viewBox="0 0 48 52" aria-hidden="true">
+          <path class="svg-pot" d="M13 33h22l-2.6 13.5a2.5 2.5 0 0 1-2.4 2H18a2.5 2.5 0 0 1-2.4-2L13 33Z"/>
+          <rect class="svg-rim" x="11" y="30" width="26" height="4.5" rx="2"/>
+          <path class="svg-seed" d="M24 30c-1.5-5.5 2-9 5.5-8-1 4-2.8 6.8-5.5 8Z"/>
+          <g class="svg-sprout">
+            <path class="svg-stem" d="M24 31c-.4-7.5 1-14.5 2.2-20"/>
+            <path class="svg-leaf" d="M24.2 22c-5.5-1.5-9.5-5.2-10-8.2 4.6-.4 8.5 2 10 8.2Z"/>
+            <path class="svg-leaf" d="M25.4 18c5.2-1.2 8.8-4.5 9.2-7.4-4.2-.2-7.8 2-9.2 7.4Z"/>
+          </g>
+          <g class="svg-flower">
+            <circle cx="26.5" cy="9.5" r="2.2" fill="#b48335"/>
+            <circle cx="26.5" cy="5.8" r="2" fill="#e8c36a"/>
+            <circle cx="30" cy="8.6" r="2" fill="#e8c36a"/>
+            <circle cx="28.7" cy="12.5" r="2" fill="#e8c36a"/>
+            <circle cx="24.2" cy="12.5" r="2" fill="#e8c36a"/>
+            <circle cx="23" cy="8.6" r="2" fill="#e8c36a"/>
+          </g>
+          <g class="svg-fruit">
+            <circle class="svg-berry" cx="27.5" cy="14" r="6.2"/>
+            <path class="svg-calyx" d="M24 9c1.8.8 3.2 1.8 3.5 1.8S29.2 9.8 31 9M27.5 7.5v2.8"/>
+          </g>
+        </svg>
       </figure>
     </header>
     <section class="clock" aria-label="番茄钟">
@@ -43,17 +64,17 @@
             <label>短休息<input name="short" type="number" min="1" max="180" step="1" required value="5"></label>
             <label>长休息<input name="long" type="number" min="1" max="180" step="1" required value="15"></label>
           </div>
-          <label class="interval">几轮专注后长休息<input name="rounds" type="number" min="1" max="20" step="1" required value="4"></label>
-          <button type="submit">保存时长与回合数</button>
+          <label class="interval">每几轮长休息<input name="rounds" type="number" min="1" max="20" step="1" required value="4"></label>
+          <button type="submit">保存设置</button>
         </fieldset>
-        <p id="settings-hint">长休息结束后，从第 1 轮重新开始。</p>
-        <label class="option"><input id="automatic" type="checkbox" checked>到点自动开始下一段</label>
-        <div class="sound-option"><label class="option"><input id="sound" type="checkbox" checked>到点响铃</label><button type="button" id="preview-bell">试听</button></div>
+        <p id="settings-hint">长休息结束后从第 1 轮重新开始。</p>
+        <label class="option"><input id="automatic" type="checkbox" checked>到点自动进入下一段</label>
+        <div class="sound-option"><label class="option"><input id="sound" type="checkbox" checked>到点提示音</label><button type="button" id="preview-bell">试听</button></div>
         <p role="status" id="settings-feedback"></p>
       </form>
     </details>
     <div class="pin-tools">
-      <button type="button" id="pin">桌面置顶</button>
+      <button type="button" id="pin">置顶小窗</button>
       <p id="pin-hint" role="status"></p>
     </div>
   </main>

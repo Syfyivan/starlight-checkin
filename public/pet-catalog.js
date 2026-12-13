@@ -4,31 +4,31 @@ export const OUTFIT_SLOTS=[
 ];
 
 export const COTTAGE_THEMES=[
-  {id:'sunny',name:'暖阳午后',level:1,desc:'森林窗外的金灿灿日光'},
-  {id:'blossom',name:'春樱微风',level:2,desc:'微风拂过窗棂，落入几瓣粉樱'},
-  {id:'rain',name:'听雨屋檐',level:4,desc:'细雨轻敲木窗，屋内格外安宁'},
-  {id:'starlight',name:'星夜灯火',level:6,desc:'夜色星河低垂，桌上油灯暖黄'},
-  {id:'kyoto_maple',name:'红叶庭院窗景',level:1,routeId:'east-gardens',desc:'集齐「东亚古韵」解锁 · 窗外红枫与远塔相映'},
-  {id:'silk_moon',name:'大漠月牙窗景',level:1,routeId:'silk-road',desc:'集齐「丝路星河」解锁 · 窗外金沙星河与新月'},
-  {id:'alpine_train',name:'雪山红火车窗景',level:1,routeId:'fairy-towns',desc:'集齐「童话湖山与铁道」解锁 · 窗外雪峰与石拱小火车'},
-  {id:'aurora_fjord',name:'极光冰湾窗景',level:1,routeId:'polar-fjords',desc:'集齐「极光冰原与峡湾」解锁 · 窗外翡翠极光轻舞'}
+  {id:'sunny',name:'暖阳午后',level:1,desc:'晴朗日光，林间清风'},
+  {id:'blossom',name:'春樱微风',level:2,desc:'窗外樱瓣轻落'},
+  {id:'rain',name:'听雨屋檐',level:4,desc:'细雨敲窗，屋内安静'},
+  {id:'starlight',name:'星夜灯火',level:6,desc:'夜色沉静，桌灯微暖'},
+  {id:'kyoto_maple',name:'红叶庭院窗景',level:1,routeId:'east-gardens',desc:'集齐「东亚古韵」解锁 · 红枫与远塔'},
+  {id:'silk_moon',name:'大漠月牙窗景',level:1,routeId:'silk-road',desc:'集齐「丝路星河」解锁 · 沙丘与新月'},
+  {id:'alpine_train',name:'雪山红火车窗景',level:1,routeId:'fairy-towns',desc:'集齐「童话湖山与铁道」解锁 · 雪峰与石拱桥'},
+  {id:'aurora_fjord',name:'极光冰湾窗景',level:1,routeId:'polar-fjords',desc:'集齐「极光冰原与峡湾」解锁 · 冰湾与极光'}
 ];
 
 export const NATURAL_DYES={
-  original:{id:'original',name:'手作原色',badge:'🎨 原色',swatch:'#e6cbb0',primary:null,secondary:null,accent:null,origin:'衣橱初始本色'},
-  matcha:{id:'matcha',name:'宇治若竹染',badge:'🍵 若竹染',swatch:'#92b889',primary:'#95bd8a',secondary:'#d9ead0',accent:'#f2b9c2',origin:'东亚庭园与茶山旅途采集'},
-  ochre:{id:'ochre',name:'敦煌赭石染',badge:'🏜️ 赭石染',swatch:'#d48362',primary:'#d68463',secondary:'#f4d5b6',accent:'#7eb8a8',origin:'丝路绿洲与石窟旅途采集'},
-  lapis:{id:'lapis',name:'撒马尔罕青金染',badge:'💎 青金染',swatch:'#5c84b5',primary:'#5e87b8',secondary:'#d9e7f5',accent:'#edd07e',origin:'水脉古城与观星台旅途采集'},
-  aurora:{id:'aurora',name:'极光冰岚染',badge:'🌌 极光染',swatch:'#7dcbbd',primary:'#7ac7ba',secondary:'#e0f5f2',accent:'#c3a9e6',origin:'极地冰原与峡湾旅途采集'},
-  rosewood:{id:'rosewood',name:'暮霞蔷薇染',badge:'🌸 暮霞染',swatch:'#de8fa0',primary:'#df90a2',secondary:'#fbe0e6',accent:'#f0cf80',origin:'童话湖山与海风港湾旅途采集'},
-  amber:{id:'amber',name:'山岚琥珀染',badge:'🍂 琥珀染',swatch:'#d69d5c',primary:'#d89f5e',secondary:'#f6e4c6',accent:'#8eb084',origin:'高山云林与古国梯田旅途采集'},
-  starlight:{id:'starlight',name:'星夜紫晶染',badge:'✨ 紫晶染',swatch:'#a790cf',primary:'#a892d1',secondary:'#ece5f8',accent:'#f5dc88',origin:'巨石迷城与生灵秘境旅途采集'}
+  original:{id:'original',name:'手作原色',badge:'原色',swatch:'#e6cbb0',primary:null,secondary:null,accent:null,origin:'衣橱初始本色'},
+  matcha:{id:'matcha',name:'宇治若竹染',badge:'若竹染',swatch:'#92b889',primary:'#95bd8a',secondary:'#d9ead0',accent:'#f2b9c2',origin:'东亚庭园与茶山旅途采集'},
+  ochre:{id:'ochre',name:'敦煌赭石染',badge:'赭石染',swatch:'#d48362',primary:'#d68463',secondary:'#f4d5b6',accent:'#7eb8a8',origin:'丝路绿洲与石窟旅途采集'},
+  lapis:{id:'lapis',name:'撒马尔罕青金染',badge:'青金染',swatch:'#5c84b5',primary:'#5e87b8',secondary:'#d9e7f5',accent:'#edd07e',origin:'水脉古城与观星台旅途采集'},
+  aurora:{id:'aurora',name:'极光冰岚染',badge:'极光染',swatch:'#7dcbbd',primary:'#7ac7ba',secondary:'#e0f5f2',accent:'#c3a9e6',origin:'极地冰原与峡湾旅途采集'},
+  rosewood:{id:'rosewood',name:'暮霞蔷薇染',badge:'暮霞染',swatch:'#de8fa0',primary:'#df90a2',secondary:'#fbe0e6',accent:'#f0cf80',origin:'童话湖山与海风港湾旅途采集'},
+  amber:{id:'amber',name:'山岚琥珀染',badge:'琥珀染',swatch:'#d69d5c',primary:'#d89f5e',secondary:'#f6e4c6',accent:'#8eb084',origin:'高山云林与古国梯田旅途采集'},
+  starlight:{id:'starlight',name:'星夜紫晶染',badge:'紫晶染',swatch:'#a790cf',primary:'#a892d1',secondary:'#ece5f8',accent:'#f5dc88',origin:'巨石迷城与生灵秘境旅途采集'}
 };
 
 export const STOP_DYE_DROPS={
   'kyoto':'matcha','himeji':'matcha','gyeongju':'matcha','fujian-tulou':'matcha','shirakawago':'matcha','yakushima':'matcha','wuyishan':'matcha',
   'mogao':'ochre','terracotta-army':'ochre','great-wall':'ochre','persepolis':'ochre','petra':'ochre','cappadocia':'ochre','taj-mahal':'ochre','timbuktu':'ochre','kakadu':'ochre',
-  'samarkand':'lapis','dujiangyan':'lapis','liangzhu':'lapis','lijiang':'lapis','venice':'lapis','kinderdijk':'lapis','nanmadol':'lapis','athens':'lapis','sant-lapis':'lapis',
+  'samarkand':'lapis','dujiangyan':'lapis','liangzhu':'lapis','lijiang':'lapis','venice':'lapis','kinderdijk':'lapis','nanmadol':'lapis','athens':'lapis',
   'vatnajokull':'aurora','geirangerfjord':'aurora','los-glaciares':'aurora','banff':'aurora','fiordland':'aurora','jiuzhaigou':'aurora','huanglong':'aurora',
   'hallstatt':'rosewood','bernina':'rosewood','krumlov':'rosewood','bruges':'rosewood','krakow':'rosewood','dubrovnik':'rosewood','cartagena':'rosewood','rome':'rosewood','alhambra':'rosewood',
   'machupicchu':'amber','chichenitza':'amber','quirigua':'amber','mesaverde':'amber','grand-canyon':'amber','halong':'amber','angkor':'amber','borobudur':'amber','ayutthaya':'amber',
@@ -37,27 +37,27 @@ export const STOP_DYE_DROPS={
 
 // 10 Route-Master Prestige Heirlooms (unlocked directly by completing each of the 10 themed stamp routes; not sold in shop)
 export const HEIRLOOM_OUTFITS={
-  heirloom_folding_fan:{name:'莳绘金箔折扇',emoji:'🪭',kind:'heirloom',slot:'body',anchor:'chest',art:'folding_fan',routeId:'east-gardens',routeName:'东亚古韵',set:'scholar',desc:'集齐「东亚古韵」6 站印章加冕礼'},
-  heirloom_celestial_shawl:{name:'敦煌九色流光帔',emoji:'🧣',kind:'heirloom',slot:'neck',layer:'under',art:'celestial_shawl',routeId:'silk-road',routeName:'丝路星河',set:'wanderer',desc:'集齐「丝路星河」6 站印章加冕礼'},
-  heirloom_lotus_lantern:{name:'水巷琉璃河灯',emoji:'🪷',kind:'heirloom',slot:'companion',anchor:'float',art:'lotus_lantern',routeId:'water-wisdom',routeName:'治水与水城',set:'rain',desc:'集齐「治水与水城」6 站印章加冕礼'},
-  heirloom_conductor_cap:{name:'高山红铁道礼帽',emoji:'🎩',kind:'heirloom',slot:'head',art:'conductor_cap',routeId:'fairy-towns',routeName:'童话湖山与铁道',set:'wanderer',desc:'集齐「童话湖山与铁道」5 站印章加冕礼'},
-  heirloom_aurora_cloak:{name:'瓦特纳极光羽披',emoji:'🌌',kind:'heirloom',slot:'neck',layer:'under',art:'aurora_cloak',routeId:'polar-fjords',routeName:'极光冰原与峡湾',set:'space',desc:'集齐「极光冰原与峡湾」5 站印章加冕礼'},
-  heirloom_tea_stove:{name:'竹炉松风小茶席',emoji:'🍵',kind:'heirloom',slot:'companion',anchor:'ground',art:'tea_stove',routeId:'misty-peaks',routeName:'云雾茶山与彩池',set:'cozy',desc:'集齐「云雾茶山与彩池」5 站印章加冕礼'},
-  heirloom_sun_diadem:{name:'远古日晷星辉冠',emoji:'☀️',kind:'heirloom',slot:'head',art:'sun_diadem',routeId:'ancient-stone',routeName:'巨石与迷城',set:'space',desc:'集齐「巨石与迷城」5 站印章加冕礼'},
-  heirloom_astrolabe:{name:'远航黄铜星盘',emoji:'🧭',kind:'heirloom',slot:'body',anchor:'chest',art:'astrolabe',routeId:'maritime-trade',routeName:'海风商帆',set:'seaside',desc:'集齐「海风商帆」6 站印章加冕礼'},
-  heirloom_andean_poncho:{name:'云梯织锦暖披肩',emoji:'🧶',kind:'heirloom',slot:'neck',art:'andean_poncho',routeId:'americas-heights',routeName:'山林古国',set:'artist',desc:'集齐「山林古国」4 站印章加冕礼'},
-  heirloom_hummingbird:{name:'翡翠雨林蜂鸟伴',emoji:'🐦',kind:'heirloom',slot:'companion',anchor:'float',art:'hummingbird',routeId:'living-earth',routeName:'神奇物种秘境',set:'garden',desc:'集齐「神奇物种秘境」10 站印章加冕礼'}
+  heirloom_folding_fan:{name:'莳绘金箔折扇',emoji:'🪭',kind:'heirloom',slot:'body',anchor:'chest',art:'folding_fan',routeId:'east-gardens',routeName:'东亚古韵',set:'scholar',desc:'集齐「东亚古韵」6 站印章纪念礼'},
+  heirloom_celestial_shawl:{name:'敦煌九色流光帔',emoji:'🧣',kind:'heirloom',slot:'neck',layer:'under',art:'celestial_shawl',routeId:'silk-road',routeName:'丝路星河',set:'wanderer',desc:'集齐「丝路星河」6 站印章纪念礼'},
+  heirloom_lotus_lantern:{name:'水巷琉璃河灯',emoji:'🪷',kind:'heirloom',slot:'companion',anchor:'float',art:'lotus_lantern',routeId:'water-wisdom',routeName:'治水与水城',set:'rain',desc:'集齐「治水与水城」6 站印章纪念礼'},
+  heirloom_conductor_cap:{name:'高山红铁道礼帽',emoji:'🎩',kind:'heirloom',slot:'head',art:'conductor_cap',routeId:'fairy-towns',routeName:'童话湖山与铁道',set:'wanderer',desc:'集齐「童话湖山与铁道」5 站印章纪念礼'},
+  heirloom_aurora_cloak:{name:'瓦特纳极光羽披',emoji:'🌌',kind:'heirloom',slot:'neck',layer:'under',art:'aurora_cloak',routeId:'polar-fjords',routeName:'极光冰原与峡湾',set:'space',desc:'集齐「极光冰原与峡湾」5 站印章纪念礼'},
+  heirloom_tea_stove:{name:'竹炉松风小茶席',emoji:'🍵',kind:'heirloom',slot:'companion',anchor:'ground',art:'tea_stove',routeId:'misty-peaks',routeName:'云雾茶山与彩池',set:'cozy',desc:'集齐「云雾茶山与彩池」5 站印章纪念礼'},
+  heirloom_sun_diadem:{name:'远古日晷星辉冠',emoji:'☀️',kind:'heirloom',slot:'head',art:'sun_diadem',routeId:'ancient-stone',routeName:'巨石与迷城',set:'space',desc:'集齐「巨石与迷城」5 站印章纪念礼'},
+  heirloom_astrolabe:{name:'远航黄铜星盘',emoji:'🧭',kind:'heirloom',slot:'body',anchor:'chest',art:'astrolabe',routeId:'maritime-trade',routeName:'海风商帆',set:'seaside',desc:'集齐「海风商帆」6 站印章纪念礼'},
+  heirloom_andean_poncho:{name:'云梯织锦暖披肩',emoji:'🧶',kind:'heirloom',slot:'neck',art:'andean_poncho',routeId:'americas-heights',routeName:'山林古国',set:'artist',desc:'集齐「山林古国」4 站印章纪念礼'},
+  heirloom_hummingbird:{name:'翡翠雨林蜂鸟伴',emoji:'🐦',kind:'heirloom',slot:'companion',anchor:'float',art:'hummingbird',routeId:'living-earth',routeName:'神奇物种秘境',set:'garden',desc:'集齐「神奇物种秘境」10 站印章纪念礼'}
 };
 
 export const PET_SETS={
-  garden:{name:'春日野餐集',badge:'🌼 花园微风',items:['pet_flower','pet_bow','pet_clover','pet_sprout','pet_wings','heirloom_hummingbird'],min:2,bonus:'旅行偶遇自然小动物的概率提升'},
-  artist:{name:'写生漫游家',badge:'🎨 旅途速写',items:['pet_beret','pet_camera','pet_guitar','heirloom_andean_poncho'],min:2,bonus:'旅行归来明信片额外获得 +10 速写经验'},
-  scholar:{name:'墨香小书院',badge:'🎓 博学星火',items:['pet_scholar','pet_glasses','pet_firefly','heirloom_folding_fan'],min:2,bonus:'人文路线旅行更易带回珍藏见闻礼'},
-  wanderer:{name:'远方小邮差',badge:'💌 翻山越岭',items:['pet_scarf','pet_satchel','pet_knit','heirloom_celestial_shawl','heirloom_conductor_cap'],min:2,bonus:'旅行途中回信额外获得 +8 默契经验'},
-  rain:{name:'雨后散步礼',badge:'🌧️ 听雨踏水',items:['pet_rainhat','pet_raincoat','pet_ducky','heirloom_lotus_lantern'],min:2,bonus:'激活小屋与明信片晶莹雨露光效'},
-  space:{name:'星海远航家',badge:'🪐 漫游星河',items:['pet_helmet','pet_space','pet_planet','pet_witch','heirloom_aurora_cloak','heirloom_sun_diadem'],min:2,bonus:'旅行明信片更易邂逅璀璨星夜时辰'},
-  seaside:{name:'海风假日集',badge:'🏖️ 晴空踏浪',items:['pet_straw','pet_sailor','pet_shell_lei','pet_sunglass','pet_balloon','heirloom_astrolabe'],min:2,bonus:'海岸与岛屿路线更易带回晴空明信片'},
-  cozy:{name:'暖冬茸茸集',badge:'🧸 壁炉暖绒',items:['pet_ears','pet_collar','pet_pearls','pet_rose','pet_cat','pet_snowman','heirloom_tea_stove'],min:2,bonus:'小屋日常互动更易触发暖心悄悄话'}
+  garden:{name:'春日野餐集',badge:'花园微风',items:['pet_flower','pet_bow','pet_clover','pet_sprout','pet_wings','heirloom_hummingbird'],min:2,bonus:'旅行偶遇当地小动物的概率提升'},
+  artist:{name:'写生漫游家',badge:'旅途速写',items:['pet_beret','pet_camera','pet_guitar','heirloom_andean_poncho'],min:2,bonus:'旅行归来明信片额外 +10 写生经验'},
+  scholar:{name:'墨香小书院',badge:'博学星火',items:['pet_scholar','pet_glasses','pet_firefly','heirloom_folding_fan'],min:2,bonus:'人文路线旅行更容易带回见闻礼'},
+  wanderer:{name:'远方小邮差',badge:'翻山越岭',items:['pet_scarf','pet_satchel','pet_knit','heirloom_celestial_shawl','heirloom_conductor_cap'],min:2,bonus:'旅行途中回信额外 +8 经验'},
+  rain:{name:'雨后散步礼',badge:'听雨踏水',items:['pet_rainhat','pet_raincoat','pet_ducky','heirloom_lotus_lantern'],min:2,bonus:'小屋与明信片带上细雨画面效果'},
+  space:{name:'星海远航家',badge:'漫游星河',items:['pet_helmet','pet_space','pet_planet','pet_witch','heirloom_aurora_cloak','heirloom_sun_diadem'],min:2,bonus:'旅行明信片更容易拍到星夜光线'},
+  seaside:{name:'海风假日集',badge:'晴空踏浪',items:['pet_straw','pet_sailor','pet_shell_lei','pet_sunglass','pet_balloon','heirloom_astrolabe'],min:2,bonus:'海湾与岛屿路线更容易带回晴日明信片'},
+  cozy:{name:'暖冬茸茸集',badge:'壁炉暖绒',items:['pet_ears','pet_collar','pet_pearls','pet_rose','pet_cat','pet_snowman','heirloom_tea_stove'],min:2,bonus:'小屋日常互动会触发更多互动彩蛋'}
 };
 
 export const PET_ITEMS={
@@ -131,20 +131,20 @@ export const PET_ITEMS={
 // Strategic attributes for travel packing (stamina, climate resistance, lens framing)
 export const SUPPLY_TRAITS={
   pet_snack:{stamina:1,range:'近郊散步',climates:['garden'],label:'轻巧解馋 · 适合庭园水乡漫步'},
-  pet_berry:{stamina:1,range:'林间轻旅',climates:['garden','alpine'],label:'清甜果香 · 易吸引林间小鸟'},
-  pet_feast:{stamina:2,range:'远山郊游',climates:['garden','island','alpine'],label:'丰盛分享 · 小动物同框率提升'},
-  pet_soup:{stamina:2,range:'耐寒远行',climates:['polar','alpine'],label:'暖胃御寒 · 极境冰原与高山共鸣'},
-  pet_bento:{stamina:3,range:'跨洋壮游',climates:['silk','island','alpine','polar'],label:'满格体力 · 全气候远征佳品'},
-  pet_matcha:{stamina:2,range:'雅集寻幽',climates:['garden','alpine'],label:'茶香定神 · 东亚古迹写生共鸣'},
-  pet_naan:{stamina:3,range:'大漠驼铃',climates:['silk','alpine'],label:'扎实耐饿 · 丝路荒漠远征共鸣'},
-  pet_cocoa:{stamina:3,range:'雪线攀登',climates:['polar','alpine'],label:'醇厚暖身 · 冰川雪峰秘境共鸣'},
-  pet_gelato:{stamina:2,range:'海岛乘风',climates:['island','garden'],label:'沁凉消暑 · 热带海湾与珊瑚共鸣'},
+  pet_berry:{stamina:1,range:'林间轻旅',climates:['garden','alpine'],label:'清甜果香 · 容易吸引林间小鸟'},
+  pet_feast:{stamina:2,range:'远山郊游',climates:['garden','island','alpine'],label:'丰盛野餐 · 容易遇到当地小动物'},
+  pet_soup:{stamina:2,range:'耐寒远行',climates:['polar','alpine'],label:'暖胃御寒 · 适合冰原和高山'},
+  pet_bento:{stamina:3,range:'远途长线',climates:['silk','island','alpine','polar'],label:'体力充沛 · 各种路况都合拍'},
+  pet_matcha:{stamina:2,range:'庭园寻访',climates:['garden','alpine'],label:'茶香清润 · 适合东亚古迹写生'},
+  pet_naan:{stamina:3,range:'大漠古道',climates:['silk','alpine'],label:'扎实耐饿 · 适合丝路和荒原长路'},
+  pet_cocoa:{stamina:3,range:'雪线远行',climates:['polar','alpine'],label:'醇厚暖身 · 适合冰川与雪峰'},
+  pet_gelato:{stamina:2,range:'海岛乘风',climates:['island','garden'],label:'清凉解暑 · 适合海湾和岛屿'},
   pet_pack:{lens:'classic',lensName:'绘本取景',climates:['garden','island'],label:'轻便百搭 · 经典绘本明信片'},
-  pet_sketchbook:{lens:'sketch',lensName:'水彩手稿',climates:['garden','silk'],label:'手绘速写 · 明信片附铅笔水彩肌理'},
-  pet_map:{lens:'stamp',lensName:'寻迹手账',climates:['silk','island'],label:'古道寻访 · 易发现隐藏街巷彩蛋'},
-  pet_tent:{lens:'camp',lensName:'篝火露营',climates:['alpine','polar'],label:'荒野扎营 · 解锁晨曦与暮色营地机位'},
-  pet_compass:{lens:'film',lensName:'广角远眺',climates:['polar','island','silk'],label:'精准寻向 · 解锁高处远眺与星轨视野'},
-  pet_lantern:{lens:'night',lensName:'提灯夜巡',climates:['silk','polar','garden'],label:'暖光夜游 · 专拍璀璨星夜与洞窟秘境'}
+  pet_sketchbook:{lens:'sketch',lensName:'水彩手稿',climates:['garden','silk'],label:'手绘速写 · 明信片带铅笔水彩质感'},
+  pet_map:{lens:'stamp',lensName:'寻迹手账',climates:['silk','island'],label:'古道寻访 · 容易发现沿途小细节'},
+  pet_tent:{lens:'camp',lensName:'篝火露营',climates:['alpine','polar'],label:'荒野扎营 · 可在营地拍晨光和暮色'},
+  pet_compass:{lens:'film',lensName:'广角远眺',climates:['polar','island','silk'],label:'清晰辨向 · 适合高处远眺取景'},
+  pet_lantern:{lens:'night',lensName:'提灯夜巡',climates:['silk','polar','garden'],label:'夜路照明 · 更容易拍到夜色与洞窟'}
 };
 
 export function resolveWearable(effect){

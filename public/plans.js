@@ -1,4 +1,4 @@
-export const QUADRANTS=[['none','普通计划'],['urgent-important','紧急 & 重要'],['urgent-not-important','紧急 & 不重要'],['not-urgent-important','不紧急 & 重要'],['not-urgent-not-important','不紧急 & 不重要']];
+export const QUADRANTS=[['none','不分组'],['urgent-important','紧急且重要'],['urgent-not-important','紧急不重要'],['not-urgent-important','重要不紧急'],['not-urgent-not-important','不紧急不重要']];
 export function headingQuadrant(text){
   const s=text.replace(/[\\#*_`>\s：:（()）\d.、-]/g,'');
   if(!s.includes('紧急')||!s.includes('重要'))return null;
@@ -30,7 +30,7 @@ export function parseMarkdown(text,{points=20,recurrence='once',category='学习
     title=title.replace(/^\*\*(.*?)\*\*$/,'$1').trim();
     const estimate=extractEstimate(title);title=estimate.title;
     if(!title){ignored.push(raw);continue;}
-    if(title.length>100)throw new Error(`“${title.slice(0,18)}…”超过 100 字，请拆成小计划`);
+    if(title.length>100)throw new Error(`「${title.slice(0,18)}…」超过 100 字，请精简后再导入`);
     tasks.push({estimated_minutes:estimate.estimated_minutes,title,points:Number(points),recurrence,category,start_date,quadrant});
   }
   if(!tasks.length||tasks.length>50)throw new Error('一次可导入 1–50 个计划');

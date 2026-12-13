@@ -36,41 +36,53 @@ export function renderSvgCard(card,{highlight=false,fresh=false,mini=false}={}){
 
   let centerArt='';
   if(rCode==='A'){
-    centerArt=`<circle cx="50" cy="70" r="24" fill="${isRed?'#fdf0ed':'#eef3f0'}" stroke="${isRed?'#ecc6be':'#cad7d0'}" stroke-width="1.5"/>${suitVector(sCode,50,70,34,ink)}`;
+    centerArt=`<circle cx="50" cy="70" r="23" fill="${isRed?'#f9eee9':'#edf2ee'}" stroke="${isRed?'#e0bfb6':'#c4d0c7'}" stroke-width="1.2"/>${suitVector(sCode,50,70,32,ink)}`;
   }else if(rCode==='K'||rCode==='Q'||rCode==='J'){
     const crown=rCode==='K'
-      ?'<path d="M33 66 L37 50 L44 58 L50 46 L56 58 L63 50 L67 66Z" fill="#ebd07e" stroke="#85652d" stroke-width="2"/>'
+      ?'<path d="M35 66l3-15 6 7 6-11 6 11 6-7 3 15Z" fill="#e5c878" stroke="#7c5f2c" stroke-width="1.5" stroke-linejoin="round"/><path d="M36 69h28" stroke="#7c5f2c" stroke-width="1.6"/>'
       :rCode==='Q'
-      ?'<path d="M35 66 Q50 44 65 66Z" fill="#eed68a" stroke="#85652d" stroke-width="2"/><circle cx="50" cy="48" r="4" fill="#df8b86"/>'
-      :'<path d="M38 66 L50 46 L62 66Z" fill="#b7d0c8" stroke="#4d6b63" stroke-width="2"/>';
-    centerArt=`<rect x="28" y="40" width="44" height="60" rx="7" fill="${isRed?'#fcf1ee':'#eff4f1'}" stroke="#d9c69c" stroke-width="1.5"/>${crown}${suitVector(sCode,50,82,20,ink)}`;
+      ?'<path d="M37 66c3-14 23-14 26 0Z" fill="#ead188" stroke="#7c5f2c" stroke-width="1.5"/><circle cx="50" cy="50" r="3.2" fill="#c97d72" stroke="#7c5f2c" stroke-width="1.1"/><path d="M37 69h26" stroke="#7c5f2c" stroke-width="1.5"/>'
+      :'<path d="M40 66c3-14 17-14 20 0Z" fill="#b4cac2" stroke="#48635a" stroke-width="1.5"/><path d="M50 47l5 7-5 3-5-3Z" fill="#e5c878" stroke="#48635a" stroke-width="1.2"/>';
+    centerArt=`<rect x="29" y="40" width="42" height="60" rx="5" fill="${isRed?'#faf0ec':'#eef2ef'}" stroke="#d4c5a3" stroke-width="1.2"/>${crown}${suitVector(sCode,50,83,18,ink)}`;
   }else{
-    centerArt=`<rect x="30" y="42" width="40" height="56" rx="8" fill="${isRed?'#fdf4f2':'#f3f6f4'}" opacity=".75"/>${suitVector(sCode,50,70,29,ink)}`;
+    centerArt=`<rect x="30" y="42" width="40" height="56" rx="6" fill="${isRed?'#faf3f0':'#f1f4f2'}" opacity=".72"/>${suitVector(sCode,50,70,28,ink)}`;
   }
 
   return `<span class="${cls}" aria-label="${SUIT_NAMES[sCode]||''}${rank}">
     <svg viewBox="0 0 100 140" aria-hidden="true">
-      <rect x="2" y="2" width="96" height="136" rx="11" fill="#fffdf8" stroke="${trim}" stroke-width="${highlight?4:2}"/>
-      <rect x="7" y="7" width="86" height="126" rx="7" fill="none" stroke="#efe7d4" stroke-width="1"/>
-      <text x="16" y="27" font-family="Georgia,serif" font-size="20" font-weight="700" text-anchor="middle" fill="${ink}">${rank}</text>
-      ${suitVector(sCode,16,41,13,ink)}
+      <rect x="2" y="2" width="96" height="136" rx="9" fill="#fcfaf2" stroke="${trim}" stroke-width="${highlight?3.5:1.8}"/>
+      <rect x="7" y="7" width="86" height="126" rx="5" fill="none" stroke="#ebe3d0" stroke-width="1"/>
+      <text x="16" y="27" font-family="Georgia,serif" font-size="19" font-weight="700" text-anchor="middle" fill="${ink}">${rank}</text>
+      ${suitVector(sCode,16,40,12.5,ink)}
       ${centerArt}
       <g transform="rotate(180 50 70)">
-        <text x="16" y="27" font-family="Georgia,serif" font-size="20" font-weight="700" text-anchor="middle" fill="${ink}">${rank}</text>
-        ${suitVector(sCode,16,41,13,ink)}
+        <text x="16" y="27" font-family="Georgia,serif" font-size="19" font-weight="700" text-anchor="middle" fill="${ink}">${rank}</text>
+        ${suitVector(sCode,16,40,12.5,ink)}
       </g>
     </svg>
   </span>`;
 }
 
-export function renderSvgBack(label='✦'){
+function dealerGlyph(id){
+  const m={
+    seal:'<circle cx="0" cy="1" r="8" fill="none" stroke="#ebd294" stroke-width="1.5"/><circle cx="-3" cy="-1" r="1.2" fill="#ebd294"/><circle cx="3" cy="-1" r="1.2" fill="#ebd294"/><path d="M-2 3q2 2 4 0" fill="none" stroke="#ebd294" stroke-width="1.3"/>',
+    owl:'<path d="M-8-5l3 3h10l3-3v10a8 8 0 0 1-16 0Z" fill="none" stroke="#ebd294" stroke-width="1.4" stroke-linejoin="round"/><circle cx="-3.2" cy="1" r="2.2" fill="none" stroke="#ebd294" stroke-width="1.2"/><circle cx="3.2" cy="1" r="2.2" fill="none" stroke="#ebd294" stroke-width="1.2"/><path d="m0 3 1.4 2.2L0 6.5l-1.4-1.3Z" fill="#ebd294"/>',
+    fox:'<path d="m-8-7 5 5h6l5-5-1 11-7 5-7-5Z" fill="none" stroke="#ebd294" stroke-width="1.4" stroke-linejoin="round"/><circle cx="-3" cy="2" r="1.2" fill="#ebd294"/><circle cx="3" cy="2" r="1.2" fill="#ebd294"/>'
+  };
+  return m[id]||'<path d="M0-8 6 0 0 8-6 0Z" fill="none" stroke="#ebd294" stroke-width="1.5"/><circle r="2" fill="#ebd294"/>';
+}
+
+export function renderSvgBack(kind='crest'){
+  const center=kind==='?'||kind==='弃'||kind==='牌'
+    ?`<text x="50" y="76" font-family="Georgia,serif" font-size="16" text-anchor="middle" fill="#f0d99c">${esc(kind)}</text>`
+    :`<g transform="translate(50 70)">${dealerGlyph(kind)}</g>`;
   return `<span class="svg-playing-card poker-back-wrap" aria-hidden="true">
     <svg viewBox="0 0 100 140">
-      <rect x="2" y="2" width="96" height="136" rx="11" fill="#fffdf8" stroke="#c8d6ce" stroke-width="2"/>
-      <rect x="8" y="8" width="84" height="124" rx="7" fill="#2c594e" stroke="#8fb5a6" stroke-width="1.5"/>
-      <path d="M20 20h60v100H20Z" fill="none" stroke="#ebd38e66" stroke-width="1.5" stroke-dasharray="4 3"/>
-      <circle cx="50" cy="70" r="18" fill="#21463d" stroke="#ebd38e" stroke-width="1.5"/>
-      <text x="50" y="76" font-size="18" text-anchor="middle" fill="#f7e6b2">${esc(label)}</text>
+      <rect x="2" y="2" width="96" height="136" rx="9" fill="#fcfaf2" stroke="#c9d3cb" stroke-width="1.8"/>
+      <rect x="8" y="8" width="84" height="124" rx="5" fill="#294c41" stroke="#85a697" stroke-width="1.2"/>
+      <rect x="16" y="16" width="68" height="108" rx="3" fill="none" stroke="#ebd29466" stroke-width="1"/>
+      <circle cx="50" cy="70" r="16" fill="#203e35" stroke="#ebd294" stroke-width="1.3"/>
+      ${center}
     </svg>
   </span>`;
 }
@@ -106,11 +118,11 @@ function microHint(h){
   if(h.result)return h.best?`对手：${h.best.dealer.name}`:'本局结束';
   const type=h.analysis?.made?.type??0;
   const draws=h.analysis?.draws||[];
-  if(type>=4)return '🔥 强牌可加注';
-  if(type>=2)return '💪 好牌可加注';
-  if(draws.length)return '🎯 '+draws[0].hint;
-  if(type===1)return '🙂 稳健过牌';
-  return '💡 建议过牌';
+  if(type>=4)return '强牌，可加注';
+  if(type>=2)return '好牌，可考虑加注';
+  if(draws.length)return draws[0].hint;
+  if(type===1)return '稳健过牌';
+  return '建议先过牌';
 }
 
 export function pokerHouseEntry(p,canAct=true){
@@ -118,12 +130,12 @@ export function pokerHouseEntry(p,canAct=true){
   const open=p.hand&&!p.hand.result;
   const minWin=p.minWinRequired||5;
   const readyTicket=p.chips>=p.ticketCost&&p.earnedChips>=minWin&&p.exchangedToday<p.dailyTicketCap;
-  const tag=readyTicket?'🎟️ 可换抽奖':p.canClaimTask?`✨ 打卡+${p.taskBonusChips}`:'';
+  const tag=readyTicket?'可换抽奖':p.canClaimTask?`打卡 +${p.taskBonusChips}`:'';
   return `<section class="panel poker-entry-card">
     <div class="poker-entry-compact">
       <div class="poker-entry-main">
-        <strong>🃏 星光牌屋 ${tag?`<span class="set-pill">${esc(tag)}</span>`:''}</strong>
-        <span class="subtext">筹码 <b>${p.chips}</b> · 满 <b>${p.ticketCost}</b> 码（净赢≥${minWin}）换免费抽奖</span>
+        <strong>星光牌屋 ${tag?`<span class="set-pill">${esc(tag)}</span>`:''}</strong>
+        <span class="subtext">筹码 <b>${p.chips}</b> · 满 <b>${p.ticketCost}</b> 码（净赢 ≥${minWin}）换免费抽奖</span>
       </div>
       <button type="button" class="btn sm" data-action="poker-house" ${canAct?'':'disabled'}>${open?'继续牌局':'上桌玩两把'}</button>
     </div>
@@ -135,7 +147,7 @@ export function pokerTable(t){
   const h=t.hand,open=!!(h&&!h.result);
   const cname=t.coinName||'学习币';
   const minWin=t.minWinRequired||5;
-  const activeDealer=(t.dealers||[]).find(d=>d.id===(h?.dealerId||t.dealerId))||t.dealer||{id:'owl',name:'馆长',emoji:'🦉',tag:'稳健'};
+  const activeDealer=(t.dealers||[]).find(d=>d.id===(h?.dealerId||t.dealerId))||t.dealer||{id:'owl',name:'馆长',tag:'稳健'};
 
   const liveBestCards=open?(h?.analysis?.made?.cards||[]):(h?.best?.player?.cards||[]);
   const bestSet=new Set(liveBestCards);
@@ -149,7 +161,7 @@ export function pokerTable(t){
 
   const dealerPills=`<div class="poker-dealers" role="group" aria-label="选择对手">${(t.dealers||[]).map(d=>{
     const current=d.id===(h?.dealerId||t.dealerId);
-    const label=d.bonusPct?`${d.emoji} ${d.name}+${d.bonusPct}%`:`${d.emoji} ${d.name}`;
+    const label=d.bonusPct?`${d.name} +${d.bonusPct}%`:`${d.name}`;
     return `<button type="button" class="dealer-pill ${current?'active':''}" data-action="poker-act" data-move="dealer" data-dealer="${esc(d.id)}" ${open||current?'disabled':''}>${esc(label)}</button>`;
   }).join('')}</div>`;
 
@@ -157,9 +169,9 @@ export function pokerTable(t){
   if(h){
     const freshIdx=open?(h.street==='turn'?3:h.street==='river'?4:-1):-1;
     const boardHtml=h.board.map((c,i)=>renderSvgCard(c,{highlight:bestSet.has(c),fresh:i===freshIdx})).join('')+
-      Array.from({length:h.hiddenBoardCount||0},()=>renderSvgBack('✦')).join('');
+      Array.from({length:h.hiddenBoardCount||0},()=>renderSvgBack('crest')).join('');
     const playerCards=h.player.map(c=>renderSvgCard(c,{highlight:bestSet.has(c)})).join('');
-    const dealerCards=open?`${renderSvgBack(activeDealer.emoji)}${renderSvgBack(activeDealer.emoji)}`:
+    const dealerCards=open?`${renderSvgBack(activeDealer.id)}${renderSvgBack(activeDealer.id)}`:
       (h.dealer?h.dealer.map(c=>renderSvgCard(c,{highlight:dealerBestSet.has(c)})).join(''):`${renderSvgBack('弃')}${renderSvgBack('牌')}`);
     const madeName=open?(h.analysis?.made?.name||'高牌'):(h.best?.player?.name||h.analysis?.made?.name||'');
     const outcomeClass=h.outcome==='win'||h.outcome==='dealer_fold'?'win':h.outcome==='lose'||h.outcome==='fold'?'lose':'tie';
@@ -172,7 +184,8 @@ export function pokerTable(t){
     felt=`<section class="poker-felt clubhouse-felt">
       <div class="poker-seat dealer-seat">
         <div class="dealer-mini-tag">
-          <strong>${esc(activeDealer.emoji)} ${esc(activeDealer.name)}</strong>
+          <svg width="18" height="18" viewBox="-12 -12 24 24" aria-hidden="true">${dealerGlyph(activeDealer.id)}</svg>
+          <strong>${esc(activeDealer.name)}</strong>
           <span>${esc(h.speech||'请出牌')}</span>
         </div>
         <div class="card-row">${dealerCards}</div>
@@ -192,18 +205,18 @@ export function pokerTable(t){
     </section>`;
   }else{
     const canEx=t.chips>=t.ticketCost&&t.earnedChips>=minWin&&t.exchangedToday<t.dailyTicketCap;
-    const idleTip=canEx?'🎉 已达标，可点下方换免费抽奖':t.chips<2?'💡 可免费「试玩 0码」或用'+cname+'兑码':'7张自动挑最强5张 · 选底注发牌';
+    const idleTip=canEx?'已达标，可在下方换 1 次免费抽奖':t.chips<2?'可以先免费试玩，或用'+cname+'换筹码':'7 张牌自动选最强 5 张 · 选底注发牌';
     felt=`<section class="poker-felt clubhouse-felt empty-felt">
       <div class="empty-cards-preview" aria-hidden="true">
-        ${renderSvgCard('As')}${renderSvgCard('Kh')}${renderSvgBack(activeDealer.emoji)}
+        ${renderSvgCard('As')}${renderSvgCard('Kh')}${renderSvgBack('crest')}
       </div>
       <p class="empty-felt-hint poker-coach-bar" role="status">${esc(idleTip)}</p>
     </section>`;
   }
 
   const unit=h?.stepUnit||h?.baseBet||2;
-  const playControls=open?`<div class="poker-action-bar">
-    ${actBtn('check',h.street==='river'?'亮牌比大小':'过牌（不加注）',{primary:true})}
+  const playControls=open?`<div class="poker-action-bar in-hand">
+    ${actBtn('check',h.street==='river'?'亮牌比大小':'过牌',{primary:true})}
     ${actBtn('bet',h.practice?'试玩加注':`加注 +${unit}`,{disabled:!h.practice&&t.chips<unit})}
     ${h.street==='river'?actBtn('double',h.practice?'试玩重注':`重注 +${unit*2}`,{disabled:!h.practice&&t.chips<unit*2}):''}
     ${actBtn('fold','弃牌',{danger:true})}
@@ -221,20 +234,20 @@ export function pokerTable(t){
   return `<div class="poker-house-modal">
     <div class="poker-top-strip">
       <div class="poker-stat-pills">
-        <span class="pstat">🪙 筹码 <strong>${t.chips}</strong></span>
-        <span class="pstat highlight" title="需满 ${minWin} 净赢码方可兑券">📈 净赢 <strong>${t.earnedChips}/${minWin}</strong></span>
+        <span class="pstat">筹码 <strong>${t.chips}</strong></span>
+        <span class="pstat highlight" title="需满 ${minWin} 净赢码方可兑券">净赢 <strong>${t.earnedChips}/${minWin}</strong></span>
       </div>
       ${dealerPills}
     </div>
     ${felt}
     ${playControls}
     <div class="poker-supply-bar">
-      ${supplyBtn('buy_chips',`🪙 10${cname}兑10码`,{coins:10,disabled:open||!t.canBuyChips,primary:!open&&t.chips<2&&t.canBuyChips})}
-      ${supplyBtn('claim_task',t.canClaimTask?`✨ 打卡 +${t.taskBonusChips} 码`:(t.taskDone?'打卡码已领':`打卡送 +${t.taskBonusChips}`),{disabled:open||!t.canClaimTask,primary:!open&&t.canClaimTask})}
-      ${supplyBtn('exchange',`🎟️ ${t.ticketCost}码换抽 (${t.exchangedToday}/${t.dailyTicketCap})`,{disabled:!canExchange,primary:canExchange})}
+      ${supplyBtn('buy_chips',`10${cname}兑10码`,{coins:10,disabled:open||!t.canBuyChips,primary:!open&&t.chips<2&&t.canBuyChips})}
+      ${supplyBtn('claim_task',t.canClaimTask?`打卡领 +${t.taskBonusChips} 码`:(t.taskDone?'打卡码已领':`打卡送 +${t.taskBonusChips}`),{disabled:open||!t.canClaimTask,primary:!open&&t.canClaimTask})}
+      ${supplyBtn('exchange',`${t.ticketCost}码换抽 (${t.exchangedToday}/${t.dailyTicketCap})`,{disabled:!canExchange,primary:canExchange})}
     </div>
     <details class="poker-compendium">
-      <summary>? 玩法与牌型图 (${compendiumUnlocked}/9)</summary>
+      <summary>玩法与牌型图（${compendiumUnlocked}/9）</summary>
       <p class="compendium-brief">「试玩 0码」免费练手不计筹码；正式局可用${esc(cname)} 1:1 兑码，满 ${t.ticketCost} 码且对局净赢≥${minWin} 码可换 1 次抽奖。</p>
       <div class="hand-guide-list">
         ${HAND_GUIDE.map(g=>{

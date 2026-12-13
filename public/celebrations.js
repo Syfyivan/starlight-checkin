@@ -29,15 +29,15 @@ export function celebrateTask({taskId,title='',coins=0,effect,preview=false}={})
   lastTaskId=taskId;lastTaskAt=now;cleanup();
   if(!effectBag)effectBag=new ShuffleBag(EFFECTS.length,'starlight.task-celebration-effects.v1');
   const design=EFFECTS.find(e=>e.id===effect)||EFFECTS[effectBag.next()];
-  const message=preview?{text:'认真完成的一小步，值得好好庆祝。',attribution:design.name+' · 效果预览，不影响积分'}:nextMessage();
+  const message=preview?{text:'这一项已经完成，喝口水歇一会儿。',attribution:design.name+' · 效果预览，不计入账本'}:nextMessage();
   card=document.createElement('div');card.className='task-celebration-note tone-'+design.color;card.setAttribute('role','status');card.setAttribute('aria-live','polite');card.setAttribute('aria-atomic','true');
-  const badge=document.createElement('small');badge.className='task-celebration-kicker';badge.textContent=design.icon+'  '+(preview?'给你的小庆祝':'又收好一份小成就');
+  const badge=document.createElement('small');badge.className='task-celebration-kicker';badge.textContent=design.icon+'  '+(preview?'动画预览':'已完成');
   const heading=document.createElement('strong');heading.textContent=message.text;
   const detail=document.createElement('span'),amount=Number(coins),shortTitle=Array.from(String(title)).slice(0,30).join('');
-  detail.textContent=message.attribution?'——'+message.attribution:(shortTitle?'完成「'+shortTitle+'」':'又完成一个小计划')+(Number.isFinite(amount)&&amount>0?' · +'+new Intl.NumberFormat('zh-CN',{maximumFractionDigits:2}).format(amount)+' 学习币':'');
+  detail.textContent=message.attribution?'——'+message.attribution:(shortTitle?'完成「'+shortTitle+'」':'完成一项计划')+(Number.isFinite(amount)&&amount>0?' · +'+new Intl.NumberFormat('zh-CN',{maximumFractionDigits:2}).format(amount)+' 币':'');
   card.append(badge,heading,detail);
-  if(preview){const again=document.createElement('button');again.type='button';again.textContent='再看一种';again.className='celebration-source';again.setAttribute('data-action','celebration-settings');card.append(again);}
-  if(message.online){const source=document.createElement('a');source.href=message.url;source.target='_blank';source.rel='noopener noreferrer';source.textContent='诗句来自一言 ↗';source.className='celebration-source';card.append(source);}
+  if(preview){const again=document.createElement('button');again.type='button';again.textContent='切换效果';again.className='celebration-source';again.setAttribute('data-action','celebration-settings');card.append(again);}
+  if(message.online){const source=document.createElement('a');source.href=message.url;source.target='_blank';source.rel='noopener noreferrer';source.textContent='摘录来源：一言 ↗';source.className='celebration-source';card.append(source);}
   document.body.append(card);
   motionQuery=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):null;
   if(celebrationPreferences().motion&&!motionQuery?.matches){try{layer=document.createElement('div');layer.className='task-celebration-layer';layer.setAttribute('aria-hidden','true');document.body.append(layer);disposeMotion=playCelebration(layer,design.id);}catch{stopMotion();}}

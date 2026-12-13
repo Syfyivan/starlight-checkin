@@ -25,7 +25,7 @@ let tick;
 const main = document.querySelector('.clock');
 const garden = document.querySelector('.tomato-garden');
 const stages = ['sprout', 'flower', 'fruit'];
-const gardenLabels = { seed:'待种的小番茄', sprout:'番茄发芽了', flower:'番茄开花了', fruit:'果实正长大', ripe:'这轮番茄熟了' };
+const gardenLabels = { seed:'小番茄苗', sprout:'已发芽', flower:'开花了', fruit:'正在结果', ripe:'已成熟' };
 const pin = document.querySelector('#pin');
 const hint = document.querySelector('#pin-hint');
 const form = document.querySelector('#settings-form');
@@ -53,8 +53,8 @@ function updateSettings(clock, busy) {
   }
   form.querySelector('fieldset').disabled = busy;
   document.querySelector('#settings-hint').textContent = busy
-    ? '要调整时长或回合数，请先重置本段。'
-    : '长休息结束后，从第 1 轮重新开始。';
+    ? '调整时长或轮数前，请先重置本段。'
+    : '长休息结束后从第 1 轮重新开始。';
   automatic.checked = settings.auto;
   sound.checked = settings.sound;
   enableSound.hidden = !settings.sound || clock.endsAt === null || bell.available();
@@ -154,7 +154,7 @@ form.addEventListener('submit', event => {
   if (!validSettings(settings)) return;
   const newGroup = settings.rounds !== clock.settings.rounds;
   save(ready(newGroup ? 'focus' : clock.phase, settings, newGroup ? 0 : clock.completed));
-  feedback.textContent = newGroup ? '已保存，从新一组的第 1 轮开始。' : '时长已保存。';
+  feedback.textContent = newGroup ? '已保存，从第 1 轮重新开始。' : '已保存。';
 });
 for (const [input, key] of [[automatic, 'auto'], [sound, 'sound']]) {
   input.addEventListener('change', () => {
@@ -165,7 +165,7 @@ for (const [input, key] of [[automatic, 'auto'], [sound, 'sound']]) {
   });
 }
 enableSound.addEventListener('click', async () => {
-  if (!await bell.unlock()) hint.textContent = '浏览器未能播放提示音，请检查此网站的声音权限。';
+  if (!await bell.unlock()) hint.textContent = '未能播放提示音，请检查浏览器声音权限。';
   render();
 });
 document.querySelector('#preview-bell').addEventListener('click', async () => {
@@ -176,10 +176,10 @@ window.addEventListener('storage', event => {
 });
 window.addEventListener('pageshow', () => { saved = loadClock(saved); render(); });
 document.addEventListener('visibilitychange', render);
-const pinHelp = '保留番茄钟标签页，小窗可以拖到桌面一角。';
+const pinHelp = '小窗可拖到桌面角落，计时不中断。';
 if (!window.documentPictureInPicture?.requestWindow) {
   pin.hidden = true;
-  hint.textContent = '本页可以计时。桌面置顶可用电脑版 Chrome 或 Edge 打开。';
+  hint.textContent = '当前浏览器不支持置顶小窗，可在桌面版 Chrome / Edge 使用。';
 } else {
   hint.textContent = pinHelp;
   pin.addEventListener('click', async () => {
@@ -190,7 +190,7 @@ if (!window.documentPictureInPicture?.requestWindow) {
       const child = await window.documentPictureInPicture.requestWindow({ width: 266, height: 167 });
       mini = child;
       child.document.documentElement.lang = 'zh-CN';
-      child.document.title = '小小成就番茄钟';
+      child.document.title = '番茄钟 · 小小成就';
       const stylesheet = child.document.createElement('link');
       stylesheet.rel = 'stylesheet';
       stylesheet.href = new URL('./pomodoro.css', location.href).href;
@@ -201,15 +201,15 @@ if (!window.documentPictureInPicture?.requestWindow) {
       child.document.body.append(view);
       child.addEventListener('pagehide', () => {
         mini = null;
-        pin.textContent = '桌面置顶';
+        pin.textContent = '置顶小窗';
         hint.textContent = pinHelp;
         render();
       }, { once: true });
-      pin.textContent = '收起桌面小窗';
-      hint.textContent = '已置顶，可以切到其他应用继续工作。';
+      pin.textContent = '关闭置顶小窗';
+      hint.textContent = '已置顶。';
       render();
     } catch {
-      hint.textContent = '浏览器未能打开置顶小窗。请在桌面浏览器中直接打开番茄钟后再试。';
+      hint.textContent = '未能打开置顶小窗，请稍后再试。';
     } finally {
       pin.disabled = false;
     }

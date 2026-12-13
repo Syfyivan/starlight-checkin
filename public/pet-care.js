@@ -23,7 +23,7 @@ export function foodShelf(state,esc){
 const faces={
  'nuonuo-seal':{young:[251,224],winged:[251,224],moon:[251,224],star:[247,225]},
  'cloud-fox':{young:[203,252],winged:[208,246],moon:[203,252],star:[202,252]},
- 'pocket-glider':{young:[213,232],winged:[213,228],moon:[213,228],star:[197,227]},
+ 'pocket-glider':{young:[213,232],winged:[213,228],moon:[213,228],star:[196,229]},
  'moon-bunny':{young:[253,230],winged:[255,224],moon:[254,226],star:[254,224]},
  'cottonpod-hermit':{young:[229,238],winged:[233,240],moon:[229,238],star:[233,240]},
  'moss-dragon':{young:[231,228],winged:[255,234],moon:[248,232],star:[254,233]}
@@ -37,7 +37,7 @@ function bite(art){
 }
 
 function sparkles(){
- return '<svg class="moment-sparks" viewBox="0 0 512 512" aria-hidden="true">'+[[125,165],[382,182],[126,325],[374,343],[256,94]].map(([x,y],i)=>'<g class="moment-spark spark-'+i+'" transform="translate('+x+' '+y+')"><path d="m0-9 3 6 6 3-6 3-3 6-3-6-6-3 6-3Z" fill="#cfb66b"/><circle cx="13" cy="-12" r="2" fill="#a8b89a"/></g>').join('')+'</svg>';
+ return '<svg class="moment-sparks" viewBox="0 0 512 512" aria-hidden="true">'+[[125,165],[382,182],[126,325],[374,343],[256,94]].map(([x,y],i)=>'<g class="moment-spark spark-'+i+'" transform="translate('+x+' '+y+')"><circle r="4.5" fill="#d3b874"/><circle cx="12" cy="-10" r="2.2" fill="#9fb090"/></g>').join('')+'</svg>';
 }
 
 // All motion is presentational: called only after a successful server mutation.
@@ -53,5 +53,5 @@ export function petMoment(before,after,{kind='welcome',effect='',portrait}){
 
 export function careOutcome(before,after,xp,esc,portrait){
  const unlocks=newlyUnlocked(before,after),forms=(after.forms||[]).filter(f=>f.level>before.level&&f.level<=after.level);
- return '<div class="care-outcome" role="status"><strong>'+(after.level>before.level?'长大一点 · Lv.'+after.level:xp>0?'收下 '+xp+' 经验':'今天也很好看')+'</strong><p>'+before.xp+' → '+after.xp+' 经验'+(after.level>before.level?' · 新东西在等你啦':'')+'</p></div>'+((unlocks.length||forms.length)?'<div class="care-unlocks"><h3>这次新解锁</h3><div>'+unlocks.map(i=>'<span>'+artwork(i.art)+'<small>'+esc(i.name)+'</small></span>').join('')+forms.map(f=>'<span>'+(portrait?portrait({...after,outfit:'',equipped:{}},{form:f.id,small:true,staticPose:true}):artwork('pet_companion'))+'<small>'+esc(f.name)+'</small></span>').join('')+'</div></div>':'');
+ return '<div class="care-outcome" role="status"><strong>'+(after.level>before.level?'升至 Lv.'+after.level:xp>0?'+'+xp+' 经验':'换好装扮了')+'</strong><p>'+before.xp+' → '+after.xp+' 经验'+(after.level>before.level?' · 解锁了新物品':'')+'</p></div>'+((unlocks.length||forms.length)?'<div class="care-unlocks"><h3>新解锁</h3><div>'+unlocks.map(i=>'<span>'+artwork(i.art)+'<small>'+esc(i.name)+'</small></span>').join('')+forms.map(f=>'<span>'+(portrait?portrait({...after,outfit:'',equipped:{}},{form:f.id,small:true,staticPose:true}):artwork('pet_companion'))+'<small>'+esc(f.name)+'</small></span>').join('')+'</div></div>':'');
 }

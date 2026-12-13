@@ -46,19 +46,25 @@ export function progressUI({getState,canAct,getPerspective,esc,field,actions,ope
       const locked=index>=unlocked.length;
       return `<button class="study-stamp" data-action="study-stamp" data-id="${stamp.place}" ${locked?'disabled':''}>${postcardScene(stamp.place,{locked})}<strong>${locked?'待解锁':stamp.name}</strong><small>累计 ${stamp.days} 天</small></button>`;
     });
-    return `<section class="panel study-album"><div class="study-heading"><h2>学习邮册</h2><span>${days>=3?'本周目标已达成':'本周已打卡 '+days+' / 3 天'}</span></div><p class="subtext">完成计划就为这一天盖章。累计学习天数，收集风景邮票。</p><ol class="study-week">${marks.join('')}</ol><div class="study-stamps">${stamps.join('')}</div></section>`;
+    return `<section class="panel study-album"><div class="study-heading"><h2>学习邮册</h2><span>${days>=3?'本周已达标':'本周打卡 '+days+' / 3 天'}</span></div><p class="subtext">累计打卡天数，依次解锁 4 枚风景邮票。</p><ol class="study-week">${marks.join('')}</ol><div class="study-stamps">${stamps.join('')}</div></section>`;
   }
   async function click(action,el){
     if(action==='unseal-postcard'){
       const banner=typeof document!=='undefined'?document.querySelector('#active-wax-banner'):null;
+      const wrap=typeof document!=='undefined'?document.querySelector('#active-postcard-wrap'):null;
       const flipper=typeof document!=='undefined'?document.querySelector('#active-postcard-flipper'):null;
       if(banner)banner.classList.add('is-unsealed');
+      if(wrap)wrap.classList.add('is-flipped');
       if(flipper)flipper.classList.add('is-flipped');
       return true;
     }
     if(action==='postcard-flip'){
+      const wrap=typeof document!=='undefined'?document.querySelector('#active-postcard-wrap'):null;
       const flipper=typeof document!=='undefined'?document.querySelector('#active-postcard-flipper'):null;
-      if(flipper)flipper.classList.toggle('is-flipped');
+      const banner=typeof document!=='undefined'?document.querySelector('#active-wax-banner'):null;
+      const flipped=flipper?flipper.classList.toggle('is-flipped'):false;
+      if(wrap)wrap.classList.toggle('is-flipped',flipped);
+      if(flipped&&banner)banner.classList.add('is-unsealed');
       return true;
     }
     if(action==='trip-tailwind'&&canAct()){
@@ -70,20 +76,20 @@ export function progressUI({getState,canAct,getPerspective,esc,field,actions,ope
         pomodoro_done=!!(raw&&(raw.completed>0||raw.harvested));
       }catch{}
       const r=await mutation('pets/travel/tailwind',{trip_id:trip.id,pomodoro_done},'');
-      if(r?.note)openDialog('✨ 顺风应援已送达',`<p>${esc(r.note)}</p><p class="field-help">今天认真专注的每一分钟，都化作了小伙伴脚下轻快的微风与满载的归途好礼。</p><button class="btn full-width" data-action="close">继续加油</button>`);
+      if(r?.note)openDialog('顺风已送出',`<p>${esc(r.note)}</p><button class="btn full-width" data-action="close">知道了</button>`);
       return true;
     }
     if(action==='trip-blessing-open'){
-      openDialog('💌 悄悄塞一枚旅途护身符',`<form id="travel-blessing-form">
-        <p class="subtext">给小伙伴留一枚手绘护身符与简短寄语：若正在远行会即刻追上它，若在家则会在下次出发时自动带上（归来额外 +15 经验、明信片升星，并提高双宠同框概率）！</p>
+      openDialog('放一枚护身符',`<form id="travel-blessing-form">
+        <p class="subtext">旅途中会立即生效，在家则于下次出发时带上（归来 +15 经验）。</p>
         <div class="outfit-grid">
-          <label class="outfit-choice"><input type="radio" name="charm" value="clover" checked><strong>🍀 四叶草顺风笺</strong><small>愿一路晴空微风</small></label>
-          <label class="outfit-choice"><input type="radio" name="charm" value="lantern"><strong>🏮 暖光小提灯笺</strong><small>走夜路也暖融融</small></label>
-          <label class="outfit-choice"><input type="radio" name="charm" value="compass"><strong>🧭 归途指北针笺</strong><small>不错过每处风景</small></label>
-          <label class="outfit-choice"><input type="radio" name="charm" value="star"><strong>⭐ 折纸幸运星笺</strong><small>邂逅星夜好故事</small></label>
+          <label class="outfit-choice"><input type="radio" name="charm" value="clover" checked><strong>四叶草书签</strong><small>一路好天气</small></label>
+          <label class="outfit-choice"><input type="radio" name="charm" value="lantern"><strong>小提灯书签</strong><small>夜路照亮</small></label>
+          <label class="outfit-choice"><input type="radio" name="charm" value="compass"><strong>指北针书签</strong><small>认路不绕远</small></label>
+          <label class="outfit-choice"><input type="radio" name="charm" value="star"><strong>折纸星书签</strong><small>多看几处风景</small></label>
         </div>
-        ${field('附一句暖心寄语（选填）','note','text','一路顺风，早点寄信回来呀','maxlength="60"')}
-        ${actions('悄悄放好护身符')}
+        ${field('附言（选填）','note','text','路上注意安全，早点寄信回来','maxlength="60"')}
+        ${actions('放进行囊')}
       </form>`);
       return true;
     }
@@ -93,19 +99,19 @@ export function progressUI({getState,canAct,getPerspective,esc,field,actions,ope
       if(stamp)openDialog(stamp.name+' · 学习邮票',postcardScene(stamp.place)+'<p>'+esc(TRAVEL_NOTES[stamp.place].fact)+'</p>');
       return true;
     }
-    if(action==='task-timer'){await mutation('tasks/timer',{task_id:el.dataset.id,action:el.dataset.mode},el.dataset.mode==='start'?'开始计时，专心做一件小事':'这一段努力记下啦');return true;}
+    if(action==='task-timer'){await mutation('tasks/timer',{task_id:el.dataset.id,action:el.dataset.mode},el.dataset.mode==='start'?'已开始计时':'已暂停并记录时长');return true;}
     if(action==='giver-task-score'){
-      const t=task(el.dataset.id);openDialog('给这个任务定个分',`<form id="giver-score-form" data-id="${t.id}" data-revision="${t.score_revision}"><h3>${esc(t.title)}</h3>${field('完成后获得的学习币','points','number',t.score_override==null?'':t.score_override/1000000,'min="1" max="'+(t.task_kind==='long'?LONG_POINTS_MAX:100)+'" placeholder="留空恢复小屋计分规则"')}<p class="field-help">定分后，领奖人不能自行改高。今天若已完成，会补发或扣回差额；以前的记录保持原样。留空可恢复自由分数或投入等级。</p>${actions('保存分数')}</form>`);return true;
+      const t=task(el.dataset.id);openDialog('调整任务分值',`<form id="giver-score-form" data-id="${t.id}" data-revision="${t.score_revision}"><h3>${esc(t.title)}</h3>${field('任务奖励（学习币）','points','number',t.score_override==null?'':t.score_override/1000000,'min="1" max="'+(t.task_kind==='long'?LONG_POINTS_MAX:100)+'" placeholder="留空恢复小屋规则"')}<p class="field-help">定分后领奖人不可自行改高；今日已完成则自动补差，历史记录不变。</p>${actions('保存分值')}</form>`);return true;
     }
-    if(action==='travel-passport'){passportFilter='all';openDialog('慢慢盖满的旅行护照',passport(state().travel,esc,passportFilter));return true;}
-    if(action==='passport-filter'){passportFilter=el.dataset.filter||'all';openDialog('慢慢盖满的旅行护照',passport(state().travel,esc,passportFilter));return true;}
+    if(action==='travel-passport'){passportFilter='all';openDialog('旅行护照',passport(state().travel,esc,passportFilter));return true;}
+    if(action==='passport-filter'){passportFilter=el.dataset.filter||'all';openDialog('旅行护照',passport(state().travel,esc,passportFilter));return true;}
     if(action==='trip-choice'&&canAct()){
       const trip=state().travel?.trip;if(!trip)return true;
-      await mutation('pets/travel/choice',{trip_id:trip.id,choice:el.dataset.choice},'已给小伙伴寄出旅途奇遇便签！');
+      await mutation('pets/travel/choice',{trip_id:trip.id,choice:el.dataset.choice},'已回复路线选择');
       return true;
     }
     if(action==='trip-share'&&canAct()){
-      await mutation('pets/travel/share',{trip_id:el.dataset.id},'已把这张明信片抄送进小屋伙伴的信箱！');
+      await mutation('pets/travel/share',{trip_id:el.dataset.id},'明信片已分享到小屋伙伴的信箱');
       await openPostcard(el.dataset.id);
       return true;
     }
@@ -132,7 +138,7 @@ export function progressUI({getState,canAct,getPerspective,esc,field,actions,ope
     }
     if(action==='trip-quiz'&&openedPostcard?.knowledge){const k=openedPostcard.knowledge,right=Number(el.dataset.index)===k.answer;document.querySelector('#travel-quiz-feedback').textContent=right?'记住啦！'+k.fact:'再看看这条小线索：'+k.fact;return true;}
     if(action==='trip-gift'&&canAct()){await mutation('mail/claim',{mail_id:el.dataset.mail},'',undefined);await openPostcard(el.dataset.id);return true;}
-    if(action==='trip-practice'&&canAct()&&openedPostcard?.id===el.dataset.id){const h=openedPostcard,k=h.knowledge,settings=state().settings,points=settings.taskScoreMode==='difficulty'?settings.difficultyPoints[settings.defaultDifficulty]:settings.defaultPoints;openDialog('把好奇心安排进生活',`<form id="travel-practice-form" data-id="${h.id}"><h3>${esc(k.practice)}</h3><p class="subtext">预计 ${k.minutes} 分钟 · 完成后预计 +${points} 学习币，以完成时的小屋规则和每日上限为准。</p>${field('从哪天开始','start_date','date',state().day,'required min="'+state().day+'"')}<p class="field-help">只添加待办，不会直接发币。会和普通计划一起参与当天的完成与扣分规则，每趟最多添加一次。</p>${actions('加入我的计划')}</form>`);return true;}
+    if(action==='trip-practice'&&canAct()&&openedPostcard?.id===el.dataset.id){const h=openedPostcard,k=h.knowledge,settings=state().settings,points=settings.taskScoreMode==='difficulty'?settings.difficultyPoints[settings.defaultDifficulty]:settings.defaultPoints;openDialog('加入今日计划',`<form id="travel-practice-form" data-id="${h.id}"><h3>${esc(k.practice)}</h3><p class="subtext">预计 ${k.minutes} 分钟 · 完成后约 +${points} 学习币。</p>${field('开始日期','start_date','date',state().day,'required min="'+state().day+'"')}${actions('加入计划')}</form>`);return true;}
     if(action==='travel-pack'){
       const t=state().travel;openDialog('给小伙伴准备行囊',packingForm(t,esc,actions));restorePack();if(el.dataset.card){const input=[...document.querySelectorAll('#travel-pack-form [name="supplies"]')].find(i=>i.value===el.dataset.card);if(input){input.checked=true;replaceSupply(input);savePack();}}packPreview();return true;
     }return false;
@@ -150,15 +156,16 @@ export function progressUI({getState,canAct,getPerspective,esc,field,actions,ope
     const blessBonus=state().travel?.pendingBlessing?15:0;
     const combos=packingCombos(effects);
     const strat=evaluatePackingStrategy(effects,f.elements.route?.value||'auto');
-    const climateBadges=strat.climates.map(c=>CLIMATE_LABELS[c]?.badge).filter(Boolean).join(' · ');
     const stratBox=f.querySelector('#travel-strategy-preview');
     if(stratBox){
+      const cleanCombo=s=>String(s||'').replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,'').trim();
+      const climateNames=strat.climates.map(c=>cleanCombo(CLIMATE_LABELS[c]?.badge)).filter(Boolean).join(' · ');
       stratBox.innerHTML=valid
-        ?`<strong>🧭 脚力圈：${esc(strat.rangeLabel)}</strong> · <strong>📷 镜头：${esc(strat.lensName)}</strong><small>契合风土：${esc(climateBadges||'随心漫游')}${combos.length?' · 共鸣：'+esc(combos.map(c=>c.badge).join(' ')):''}</small>`
-        :'挑好口粮与装备，即可预览脚力圈、气候共鸣与明信片镜头风格。';
+        ?`<strong>脚力：${esc(strat.rangeLabel)}</strong> · <strong>画风：${esc(strat.lensName)}</strong><small>适合地貌：${esc(climateNames||'随心漫游')}${combos.length?' · 搭配：'+esc(combos.map(c=>cleanCombo(c.badge)).join('、')):''}</small>`
+        :'选好口粮和用品后，这里会显示预计去向和画风。';
     }
-    document.querySelector('#travel-xp-preview').textContent=valid?'归来获得 '+(selected.reduce((n,c)=>n+c.xp,0)+artist+blessBonus)+' 经验'+(blessBonus?'（含护身符 +15）':'')+(combos.length?' · 激活 '+combos.map(c=>c.badge).join(' '):''):'选一份口粮或一件装备，最多各一件';
-    for(const slot of f.querySelectorAll('[data-bag-slot]')){const c=selected.find(c=>c.kind===slot.dataset.bagSlot);slot.innerHTML=c?artwork(PET_ITEMS[c.effect]?.art)+'<strong>'+esc(c.title)+'</strong><small>+'+c.xp+' 经验</small>':'<span>＋</span><strong>'+ (slot.dataset.bagSlot==='food'?'口粮袋 · 脚力耐候':'旅行装备 · 取景镜头')+'</strong><small>也可以只带另一种</small>';}
+    document.querySelector('#travel-xp-preview').textContent=valid?'归来获得 '+(selected.reduce((n,c)=>n+c.xp,0)+artist+blessBonus)+' 经验'+(blessBonus?'（含护身符 +15）':''):'选一份口粮或一件装备，最多各一件';
+    for(const slot of f.querySelectorAll('[data-bag-slot]')){const c=selected.find(c=>c.kind===slot.dataset.bagSlot);slot.innerHTML=c?artwork(PET_ITEMS[c.effect]?.art)+'<strong>'+esc(c.title)+'</strong><small>+'+c.xp+' 经验</small>':'<span>＋</span><strong>'+ (slot.dataset.bagSlot==='food'?'口粮袋':'随身用品')+'</strong><small>也可以只带另一种</small>';}
     document.querySelector('#travel-route-preview').textContent=f.elements.route.value.startsWith('wish:')?'小伙伴会去你选的地方。':packingHint(f.elements.route.value,effects);
     const submit=f.querySelector('[type="submit"]');if(submit)submit.disabled=!valid;
   }
@@ -167,14 +174,14 @@ export function progressUI({getState,canAct,getPerspective,esc,field,actions,ope
   async function submit(form,data,formData,key){
     if(form.id==='travel-blessing-form'){
       const r=await mutation('pets/travel/blessing',{charm:data.charm||'clover',note:data.note||''},'',key);
-      openDialog('💌 护身符已送出',`<p>${esc(r.note||'已放好护身符')}</p><button class="btn full-width" data-action="close">太好啦</button>`);
+      openDialog('护身符已放好',`<p>${esc(r.note||'已放好护身符')}</p><button class="btn full-width" data-action="close">知道了</button>`);
       return true;
     }
-    if(form.id==='travel-memory-form'&&canAct()){await mutation('pets/travel/memory',{trip_id:form.dataset.id,memory:data.memory,expectedMemory:openedPostcard?.memory||''},'小发现记在明信片上啦',key);await openPostcard(form.dataset.id);return true;}
-    if(form.id==='travel-practice-form'&&canAct()){await mutation('pets/travel/practice',{trip_id:form.dataset.id,start_date:data.start_date},'小计划已安排好',key);await openPostcard(form.dataset.id);return true;}
-    if(form.id==='giver-score-form'){await mutation('admin/task-score',{task_id:form.dataset.id,expectedRevision:Number(form.dataset.revision),points:data.points===''?null:Number(data.points)},'任务分数已调整，也给伙伴寄了说明',key);return true;}
+    if(form.id==='travel-memory-form'&&canAct()){await mutation('pets/travel/memory',{trip_id:form.dataset.id,memory:data.memory,expectedMemory:openedPostcard?.memory||''},'随笔已保存',key);await openPostcard(form.dataset.id);return true;}
+    if(form.id==='travel-practice-form'&&canAct()){await mutation('pets/travel/practice',{trip_id:form.dataset.id,start_date:data.start_date},'已加入任务清单',key);await openPostcard(form.dataset.id);return true;}
+    if(form.id==='giver-score-form'){await mutation('admin/task-score',{task_id:form.dataset.id,expectedRevision:Number(form.dataset.revision),points:data.points===''?null:Number(data.points)},'分值已调整并通知伙伴',key);return true;}
     if(form.id==='growth-rules-form'){await mutation('admin/growth-rules',{version:form.dataset.version,enabled:formData.has('enabled'),step:Number(data.step),ticket:Number(data.ticket),card2:Number(data.card2),card5:Number(data.card5)},'成长奖励规则已保存',key);return true;}
-    if(form.id==='travel-pack-form'){const before=state().pet;const r=await mutation('pets/travel',{card_ids:formData.getAll('supplies'),...(data.route?.startsWith('wish:')?{route:'auto',destination:data.route.slice(5),week:form.dataset.week}:{route:data.route||'auto'})},'',key);try{localStorage.removeItem(packKey());}catch{}openDialog('小伙伴出发啦',petMoment(before,before,{kind:'depart',portrait:petPortrait})+`<p>这一趟预计 ${r.trip.durationHours/24} 天，回来增加 ${r.trip.xp} 经验。</p><p>出发去向：${esc(r.trip.climateHint||'远方未知风景')} 打卡专注可为它点亮顺风应援哦！</p><button class="btn" data-action="close">一路平安</button>`);return true;}return false;
+    if(form.id==='travel-pack-form'){const before=state().pet;const r=await mutation('pets/travel',{card_ids:formData.getAll('supplies'),...(data.route?.startsWith('wish:')?{route:'auto',destination:data.route.slice(5),week:form.dataset.week}:{route:data.route||'auto'})},'',key);try{localStorage.removeItem(packKey());}catch{}openDialog('出发了',petMoment(before,before,{kind:'depart',portrait:petPortrait})+`<p>预计 ${r.trip.durationHours/24} 天后回来，带回 ${r.trip.xp} 经验。</p><p>行程方向：${esc(r.trip.climateHint||'随缘漫游')}。今日完成任务可顺路送出一阵顺风。</p><button class="btn" data-action="close">知道了</button>`);return true;}return false;
   }
   return {taskTools,rulesPanel,panel,album,click,submit,sync};
 }

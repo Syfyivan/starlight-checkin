@@ -3,18 +3,18 @@ import {PET_ITEMS,HEIRLOOM_OUTFITS,SUPPLY_TRAITS,STOP_DYE_DROPS,NATURAL_DYES} fr
 
 // Original activities, non-spoiler riddles, themed stamp routes, climate strategy, field logs and bespoke encounters.
 export const TRAVEL_NOTES={
- 'mogao':{theme:'culture',stamp:'石窟里的颜色',fact:'敦煌莫高窟地处丝绸之路沿线，洞窟中保存着壁画和雕塑。',question:'在莫高窟可以看到哪两种艺术作品？',choices:['壁画和雕塑','冰雕和沙雕','剪纸和刺绣'],answer:0,practice:'选一件小物，试着用画和捏两种方式表现它',minutes:15,midway:'我沿着崖壁数洞口，数到一半，被本子上画歪的一条飘带逗笑了。等我回来给你看。'},
- 'terracotta-army':{theme:'culture',stamp:'陶俑的眉眼',fact:'秦始皇陵的兵马俑用陶土制成，人物的面貌和细节各有不同。',question:'仔细观察兵马俑，能发现什么？',choices:['每张脸都完全相同','不同陶俑的细节有差别','每个都骑着马'],answer:1,practice:'用相同的轮廓画三张脸，每张只改两个细节',minutes:10,midway:'今天在速写本上试了三种眉毛。同一张圆脸，换一对眉毛，神情就变啦。'},
- 'jiuzhaigou':{theme:'nature',stamp:'湖边的水声',fact:'九寨沟的山林间分布着湖泊、瀑布和石灰岩阶地。',question:'哪一组景观可以在九寨沟看到？',choices:['沙丘和盐壳','火山和熔岩','湖泊和瀑布'],answer:2,practice:'画出平静和流动的水，各给它配一个声音',minutes:10,midway:'今天记了两种声音：溪水淌过去的轻响，和瀑布落下的哗啦声。猜猜哪种被我写得更大？'},
- 'grand-canyon':{theme:'nature',stamp:'峡谷的岩层',fact:'科罗拉多河切开岩层，形成了美国亚利桑那州的大峡谷。',question:'哪条河塑造了这座大峡谷？',choices:['科罗拉多河','多瑙河','黄河'],answer:0,practice:'用不同颜色的纸叠出岩层，画一条穿过它们的河',minutes:15,midway:'峡谷的岩壁是一层一层的。我在每一层旁边点了不同颜色，免得回家画乱顺序。'},
- 'great-wall':{theme:'culture',stamp:'山脊上的城墙',fact:'长城由不同时期的城墙逐渐连接、修筑而成，建设延续到明代。',question:'长城是怎样慢慢形成的？',choices:['一天建完','不同时期逐渐修建','只是一座城门'],answer:1,practice:'查一查长城的修建过程，画一条小时间线',minutes:15,midway:'我沿着山脊慢慢走，远处的城墙像一条弯弯的线。带来的行囊很安心，等回家给你看我的小画。'},
- 'fujian-tulou':{theme:'culture',stamp:'围坐的小院',fact:'福建土楼有圆形，也有方形；许多家庭围着中央院落生活。',question:'土楼的平面形状有什么特点？',choices:['只有三角形','只有圆形','有圆形，也有方形'],answer:2,practice:'画一个有中央院子的家，标出大家共享的地方',minutes:15,midway:'今天钻进了一个热闹的小院，转了一圈，差点绕回刚才的门。留了一个关于房子的小发现，回家告诉你。'},
- 'lijiang':{theme:'culture',stamp:'流水小巷',fact:'丽江古城拥有古老的供水系统，建筑也融合了多种文化的特点。',question:'丽江古城的小巷里，有什么值得留意？',choices:['古老的供水系统','海底隧道','冰川洞穴'],answer:0,practice:'观察家附近的水流，画出它经过的路线',minutes:10,midway:'沿着小巷听了一会儿流水，水拐了弯，我也拐了弯。今天想慢一点走，把细小的声音装进信里。'},
- 'kyoto':{theme:'culture',stamp:'庭园的一角',fact:'京都建城于公元 794 年，木结构建筑和庭园艺术是它的重要文化特色。',question:'京都的重要文化特色包括什么？',choices:['木结构建筑与庭园','极地冰屋','沙漠岩画'],answer:0,practice:'看看一座庭园的照片，画出树、石头与小路的位置',minutes:15,midway:'在庭园边坐了一小会儿，看树影慢慢挪动。旅途不用每一刻都赶路，你做完小计划，也记得歇一歇。'},
- 'taj-mahal':{theme:'culture',stamp:'云白色的屋顶',fact:'位于阿格拉的泰姬陵是一座以白色大理石建成的陵墓。',question:'泰姬陵最有代表性的建筑材料是什么？',choices:['冰块','白色大理石','竹子'],answer:1,practice:'找一张泰姬陵的照片，观察左右对称的地方',minutes:10,midway:'远远看见一座云朵颜色的建筑。我在纸上画了一半，另一半想试着画得对称，回家一起看看吧。'},
- 'quirigua':{theme:'culture',stamp:'石头上的故事',fact:'基里瓜遗址保留了玛雅人的雕刻石碑和石刻历法，是研究玛雅文明的资料。',question:'基里瓜的石碑帮助人们了解哪种文明？',choices:['玛雅文明','古埃及文明','古希腊文明'],answer:0,practice:'查一个玛雅文明的小知识，用三句话写给未来的自己',minutes:15,midway:'今天遇见了刻着图案的石碑，原来石头也能保存很久以前的故事。我先记下一个新词，回来和你分享。'},
- 'niokolo-koba':{theme:'nature',stamp:'河岸观察员',fact:'尼奥科罗-科巴国家公园沿冈比亚河分布着河岸森林和稀树草原，有多种野生动物。',question:'这个国家公园沿着哪条河流分布？',choices:['尼罗河','亚马孙河','冈比亚河'],answer:2,practice:'认识一种稀树草原动物，记下它的生活环境',minutes:15,midway:'我把脚步放轻，在远处观察河边的动物。不打扰它们，就是今天学到的旅行礼貌。你那边的小计划进行得怎样啦？'},
- 'los-glaciares':{theme:'nature',stamp:'蓝冰的小碎片',fact:'阿根廷的冰川国家公园有高山、冰川和冰川湖，冰块可以从冰川边缘落入湖中。',question:'冰川边缘落下的冰块可能去哪里？',choices:['飞向月球','进入湖中','变成火山'],answer:1,practice:'查一查冰川怎样形成，用图画解释给一个朋友',minutes:15,midway:'湖面上有蓝白色的冰，我在本子里涂了好多浅蓝。原来有些变化很慢，却能留下很大的痕迹，就像一点点积累的努力。'}
+ 'mogao':{theme:'culture',stamp:'石窟里的颜色',fact:'敦煌莫高窟开凿于鸣沙山东麓断崖，留存着跨越千年的佛教壁画与彩塑，也记录了丝绸之路的商旅往来。',question:'在莫高窟可以看到哪两种艺术作品？',choices:['壁画和雕塑','冰雕和沙雕','剪纸和刺绣'],answer:0,practice:'选一件小物，试着用画和捏两种方式表现它',minutes:15,midway:'沿着崖壁数洞口，数到一半被本子上画歪的飞天飘带逗笑了。等回去翻给你看。'},
+ 'terracotta-army':{theme:'culture',stamp:'陶俑的眉眼',fact:'秦始皇陵兵马俑以陶土烧制而成，坑中数千尊武士俑的脸型、发髻与神态几乎互不重复。',question:'仔细观察兵马俑，能发现什么？',choices:['每张脸都完全相同','不同陶俑的细节有差别','每个都骑着马'],answer:1,practice:'用相同的轮廓画三张脸，每张只改两个细节',minutes:10,midway:'在速写本上试了三种眉毛——同一张圆脸，换一对眉眼，神气就完全变了。'},
+ 'jiuzhaigou':{theme:'nature',stamp:'湖边的水声',fact:'九寨沟深藏岷山南麓，富含钙华的溪水在森林间汇成澄澈的海子、叠瀑与浅滩。',question:'哪一组景观可以在九寨沟看到？',choices:['沙丘和盐壳','火山和熔岩','湖泊和瀑布'],answer:2,practice:'画出平静和流动的水，各给它配一个声音',minutes:10,midway:'今天记了两种水声：溪水淌过石头的轻响，和瀑布落进深潭的哗啦声。'},
+ 'grand-canyon':{theme:'nature',stamp:'峡谷的岩层',fact:'科罗拉多河在数百万年间切穿高原岩床，露出层层叠叠的红褐色岩壁，勾勒出横跨亚利桑那的大峡谷。',question:'哪条河塑造了这座大峡谷？',choices:['科罗拉多河','多瑙河','黄河'],answer:0,practice:'用不同颜色的纸叠出岩层，画一条穿过它们的河',minutes:15,midway:'峡谷岩壁是一层一层叠上去的，我在每层旁边都点了色样，免得回去画乱顺序。'},
+ 'great-wall':{theme:'culture',stamp:'山脊上的城墙',fact:'长城并非一朝筑成，而是自春秋战国起陆续修筑、连接，延续至明代，绵延起伏于北方山脊与关隘之间。',question:'长城是怎样慢慢形成的？',choices:['一天建完','不同时期逐渐修建','只是一座城门'],answer:1,practice:'查一查长城的修建过程，画一条小时间线',minutes:15,midway:'顺着山脊慢慢走，远处的城墙在雾里弯成一道灰线。等回去给你看我描的小画。'},
+ 'fujian-tulou':{theme:'culture',stamp:'围坐的小院',fact:'福建土楼以夯土筑成高厚外墙，平面有圆也有方，数十户人家环绕中央天井共同起居。',question:'土楼的平面形状有什么特点？',choices:['只有三角形','只有圆形','有圆形，也有方形'],answer:2,practice:'画一个有中央院子的家，标出大家共享的地方',minutes:15,midway:'钻进一座热闹的大土楼转了一圈，差点绕回刚才进来的门洞，回去细细讲给你听。'},
+ 'lijiang':{theme:'culture',stamp:'流水小巷',fact:'丽江古城依玉龙雪山融水而建，三眼井与穿街水渠巧妙连通全城，木构民居融汇了纳西、白族与中原工艺。',question:'丽江古城的小巷里，有什么值得留意？',choices:['古老的供水系统','海底隧道','冰川洞穴'],answer:0,practice:'观察家附近的水流，画出它经过的路线',minutes:10,midway:'顺着石板巷听了一路流水，溪水拐了弯，路也跟着拐了弯，走起来特别清凉。'},
+ 'kyoto':{theme:'culture',stamp:'庭园的一角',fact:'京都建城于公元 794 年，千余年间留存下大量木构古寺、町屋与枯山水庭园。',question:'京都的重要文化特色包括什么？',choices:['木结构建筑与庭园','极地冰屋','沙漠岩画'],answer:0,practice:'看看一座庭园的照片，画出树、石头与小路的位置',minutes:15,midway:'在庭园木廊边坐了一会儿，看树影慢慢挪过白沙。不赶路的时候，院子里风声听得格外清楚。'},
+ 'taj-mahal':{theme:'culture',stamp:'云白色的屋顶',fact:'位于印度阿格拉的泰姬陵以白色大理石砌成，穹顶、尖塔与水池倒影呈现出严整的左右对称。',question:'泰姬陵最有代表性的建筑材料是什么？',choices:['冰块','白色大理石','竹子'],answer:1,practice:'找一张泰姬陵的照片，观察左右对称的地方',minutes:10,midway:'远远看见一座云白色的穹顶建筑，我在纸上先画了一半，打算回家对折出另一边。'},
+ 'quirigua':{theme:'culture',stamp:'石头上的故事',fact:'危地马拉的基里瓜遗址保存着高达数米的玛雅雕刻石碑与象形历法铭文，记录着古典期玛雅城邦的历史。',question:'基里瓜的石碑帮助人们了解哪种文明？',choices:['玛雅文明','古埃及文明','古希腊文明'],answer:0,practice:'查一个玛雅文明的小知识，用三句话写给未来的自己',minutes:15,midway:'草地里立着几块刻满花纹的高大石碑，风吹雨打这么多年，石面上的纹样依然清楚。'},
+ 'niokolo-koba':{theme:'nature',stamp:'河岸观察员',fact:'塞内加尔的尼奥科罗-科巴国家公园沿冈比亚河展开，兼具河岸密林与稀树草原，是羚羊、河马与百余种鸟类的栖息地。',question:'这个国家公园沿着哪条河流分布？',choices:['尼罗河','亚马孙河','冈比亚河'],answer:2,practice:'认识一种稀树草原动物，记下它的生活环境',minutes:15,midway:'放轻脚步躲在远远的树荫下看了会儿河岸动物，只记脚印不打扰它们。'},
+ 'los-glaciares':{theme:'nature',stamp:'蓝冰的小碎片',fact:'阿根廷冰川国家公园坐落于安第斯山南端，高耸冰壁缓缓推向冰川湖面，不时有蓝白色冰块崩落入水。',question:'冰川边缘落下的冰块可能去哪里？',choices:['飞向月球','进入湖中','变成火山'],answer:1,practice:'查一查冰川怎样形成，用图画解释给一个朋友',minutes:15,midway:'湖面漂着淡蓝色的碎冰块，我在本子上试了好几种浅蓝，准备带回去给你看。'}
 };
 
 export const TRAVEL_ROUTES=[['auto','让行囊带路'],['culture','逛逛人文小巷'],['nature','看看山野自然']];
@@ -23,11 +23,11 @@ export const ROUTE_NAMES={surprise:'随心漫游',culture:'人文小巷',nature:
 export function routeFor(choice,effects=[]){return choice==='auto'?(effects.map(e=>GEAR_ROUTES[e]).find(Boolean)||'surprise'):choice||'surprise';}
 
 export const CLIMATE_LABELS={
-  garden:{id:'garden',name:'庭园水乡',badge:'🍃 温润水乡',direction:'向东南方的青瓦水巷与林间庭园走去…'},
-  silk:{id:'silk',name:'丝路荒原',badge:'🏜️ 旷野古道',direction:'顺着微风，朝远方驼铃回响的暖砂古驿出发了…'},
-  island:{id:'island',name:'蔚蓝海湾',badge:'🌊 晴浪海岛',direction:'追着海鸥的影子，往潮声温柔的蔚蓝港湾走去了…'},
-  alpine:{id:'alpine',name:'高山云林',badge:'⛰️ 云雾山林',direction:'沿着蜿蜒石阶，向云雾缭绕的高山森林攀登中…'},
-  polar:{id:'polar',name:'极地冰峡',badge:'❄️ 凛冽极境',direction:'裹紧小行囊，朝雪线与冰川闪烁的极境远方进发了…'}
+  garden:{id:'garden',name:'庭园水乡',badge:'温润水乡',direction:'朝青瓦水巷与林间庭园走去…'},
+  silk:{id:'silk',name:'丝路荒原',badge:'旷野古道',direction:'顺着干燥的风，往砂石古道与绿洲走去…'},
+  island:{id:'island',name:'蔚蓝海湾',badge:'晴浪海岛',direction:'沿着海岸线，朝能听见潮声的港湾走去…'},
+  alpine:{id:'alpine',name:'高山云林',badge:'云雾山林',direction:'顺着石阶往高处走，去云雾漫过的山林…'},
+  polar:{id:'polar',name:'极地冰峡',badge:'冰雪极地',direction:'裹紧围巾，朝雪线和冰湖那头出发…'}
 };
 
 export const PLACE_CLIMATE={
@@ -41,15 +41,15 @@ export const PLACE_CLIMATE={
 export function packingCombos(effects=[]){
   const set=new Set(effects);
   const combos=[];
-  if(set.has('pet_sketchbook')||set.has('pet_map'))combos.push({id:'sketch',badge:'🎨 写生速写',desc:'明信片加盖手绘印记'});
-  if(set.has('pet_tent')||set.has('pet_lantern')||set.has('pet_compass'))combos.push({id:'sky',badge:'✨ 追光观星',desc:'更容易邂逅晨霞与星夜时辰'});
-  if(set.has('pet_feast')||set.has('pet_bento')||set.has('pet_soup')||set.has('pet_cocoa')||set.has('pet_matcha')||set.has('pet_naan')||set.has('pet_gelato'))combos.push({id:'friend',badge:'🐾 分享野餐',desc:'更容易在旅途中偶遇当地小动物同框'});
+  if(set.has('pet_sketchbook')||set.has('pet_map'))combos.push({id:'sketch',badge:'写生速写',desc:'明信片会附上铅笔手稿笔触'});
+  if(set.has('pet_tent')||set.has('pet_lantern')||set.has('pet_compass'))combos.push({id:'sky',badge:'追光观星',desc:'更容易拍到晨光、暮色或夜色'});
+  if(set.has('pet_feast')||set.has('pet_bento')||set.has('pet_soup')||set.has('pet_cocoa')||set.has('pet_matcha')||set.has('pet_naan')||set.has('pet_gelato'))combos.push({id:'friend',badge:'分享野餐',desc:'更容易在路上遇见当地小动物'});
   const traits=effects.map(e=>SUPPLY_TRAITS[e]).filter(Boolean);
   if(traits.length===2){
     const shared=traits[0].climates.filter(c=>traits[1].climates.includes(c));
     if(shared.length){
       const cl=CLIMATE_LABELS[shared[0]];
-      if(cl)combos.push({id:'climate_'+cl.id,badge:cl.badge+'共鸣',desc:'行囊与风土契合，更易拍出高星异画明信片'});
+      if(cl)combos.push({id:'climate_'+cl.id,badge:cl.badge+'合拍',desc:'行囊适合这片气候，更容易带回高星明信片'});
     }
   }
   return combos;
@@ -62,14 +62,14 @@ export function evaluatePackingStrategy(effects=[],route='auto'){
   const lens=lensTrait?.lens||'classic';
   const lensName=lensTrait?.lensName||'绘本取景';
   const climates=[...new Set(traits.flatMap(t=>t.climates||[]))];
-  const rangeLabel=stamina>=3?'跨洋壮游 · 全境可达':stamina===2?'远山寻幽 · 耐候充沛':'近郊轻旅 · 轻松惬意';
+  const rangeLabel=stamina>=3?'远途长线':stamina===2?'中远山路':'近郊漫步';
   return {stamina,rangeLabel,lens,lensName,climates,combos:packingCombos(effects),route:routeFor(route,effects)};
 }
 
 export function packingHint(choice,effects=[]){
   const st=evaluatePackingStrategy(effects,choice);
-  const base=(st.route==='surprise'?'这一趟随心走走':`这一趟偏向${ROUTE_NAMES[st.route]}`)+`（脚力：${st.rangeLabel} · 镜头：${st.lensName}）。先去新地点，收集各地天然染料与纪念物。`;
-  return st.combos.length?base+' 已激活：'+st.combos.map(c=>c.badge).join('、')+'。':base;
+  const base=(st.route==='surprise'?'这一趟随心走走':`这一趟偏向${ROUTE_NAMES[st.route]}`)+`（路程：${st.rangeLabel} · 画风：${st.lensName}）。会优先去没到过的地方，顺路收集当地植物染料。`;
+  return st.combos.length?base+' 搭配效果：'+st.combos.map(c=>c.badge).join('、')+'。':base;
 }
 
 // Handcrafted non-spoiler riddles for all 36 world stops.
@@ -88,10 +88,10 @@ const WORLD_RIDDLES={
  'petra':['穿过狭窄的峡谷裂缝，迎面突然亮起一整面玫瑰色的岩壁宫门。','我用软纸轻轻拓下石壁与雕刻立柱交界处的折角轮廓。'],
  'persepolis':['宽阔的石砌高台托着高高的柱子，站在台阶边觉得自己好小呀。','我用深浅两种土黄色画了一张横切图，标出哪里是天然山岩、哪里是人工砌台。'],
  'samarkand':['白天的蓝色圆顶在发光，到了晚上我又去天文台旧址数星星。','我装订了两页迷你小册，黄页记街市，深蓝页点满了观测过的星辰。'],
- 'gyeongju':['青草坡和石塔安安静静地站在一起，我退后几步看整体，又凑近看花纹。','我写了两张小小说明卡，一张配石塔轮廓，一张配近处的浮雕花纹。'],
+ 'gyeongju':['青草坡和石塔安安静静地站在一起，我退后几步看整体，又凑近看花纹。','我把石塔轮廓和一角莲瓣浮雕轻轻拓在了同一张厚卡纸上。'],
  'ayutthaya':['河水绕着红砖老城，我对着高塔和地基猜想它从前热闹的模样。','我折了一张竖长条卡片，按年份写下建城、繁盛和留下遗迹的三段时光。'],
  'giza':['沙漠的风把细沙吹过石块，原来大三角旁边还守着好几座附属建筑。','我在牛皮纸上摆出大三角和周围祭庙、墓室的俯视位置。'],
- 'lalibela':['这里的工匠不是往上垒石头，而是从整块红岩里一点点往下雕出屋顶！','我切下一片红泥色的纸板，把中间镂空成十字屋顶的俯视形状。'],
+ 'lalibela':['这里的工匠不是往上垒石头，而是从整块红岩里一点点往下雕出屋顶。','我切下一片红泥色的纸板，把中间镂空成十字屋顶的俯视形状。'],
  'kilwa':['海浪拍着古港珊瑚石墙，我在海图上连起遥远海岸飘来的瓷片线索。','我画了一张带着帆影与碎瓷花纹的跨海路线小图。'],
  'timbuktu':['黄沙边缘的土筑学堂里格外阴凉，我想象着从前学生抄书的沙沙声。','我裁了一枚像旧书签一样的纸条，上面画着一盏小油灯和摊开的书卷。'],
  'zimbabwe':['高高的花岗岩石墙顺着地势弯出优美的弧度，一块灰浆也没有用。','我顺着石墙的弯曲剪了一把弧形纸尺，刚好能量出内陆古城的圆弧。'],
@@ -101,9 +101,9 @@ const WORLD_RIDDLES={
  'mesaverde':['抬头看陡峭的砂岩崖壁，凹进去的避风石龛里竟然藏着整排石屋。','我画了一张上下两层的山崖立面卡，上层是台顶田地，下层是岩洞石屋。'],
  'cartagena':['加勒比海的暖风吹过老城墙，港口和彩色阳台之间有好多条小巷。','我折了一张一半画海湾帆影、一半画老城街巷的港口折页。'],
  'rapanui':['太平洋的浪花拍着岸边石台，高大的摩艾石像背朝大海静静站立。','我用深灰卡纸剪出了巨石像连同脚下石台一起站立的侧影。'],
- 'iguazu':['还没看见瀑布，轰隆隆的水声和细密水雾已经把我的胡须打湿啦！','我在防水蜡纸上用长短不一的蓝白线条记下了瀑布跌落的节奏。'],
+ 'iguazu':['还没看见瀑布，轰隆隆的水声和细密水雾已经把胡须打湿了。','我在防水蜡纸上用长短不一的蓝白线条记下了瀑布跌落的节奏。'],
  'galapagos':['两座火山岛隔海相望，岸边晒太阳的大海龟慢吞吞地眨了眨眼。','我画了一张分栏小表格，专门记录不同小岛上动物嘴巴与背甲的细微差别。'],
- 'banff':['冰川融水把山间湖泊染成翡翠色，没想到山顶页岩里还藏着古海洋生物印痕！','我给山间找到的远古海洋印痕画了一枚带编号的博物馆小标签。'],
+ 'banff':['冰川融水把山间湖泊染成翡翠色，山顶页岩里居然还留着古海洋生物印痕。','我给山间找到的远古海洋印痕画了一枚带编号的博物馆小标签。'],
  'reef':['透过清澈的海水往下看，鹿角一样的珊瑚丛里有海龟轻轻游过去。','我把一张蓝卡纸折出四个小取景窗，每扇窗里都画了珊瑚礁里的邻居。'],
  'kakadu':['赭红色的岩石长廊避开了日晒，古老的岩画还留着当地先民讲述的故事。','我在红褐色纸签旁留出空白栏，记下岩画图案和想向当地人请教的问题。'],
  'nanmadol':['人工垒起的玄武岩小岛浮在浅海潟湖里，出门串门都得划小船穿过水道。','我用深灰小纸块贴在蓝纸上，拼出了水道纵横的人工岛群图。'],
@@ -117,14 +117,14 @@ const WORLD_RIDDLES={
  'halong':['平静的海湾里长出了好多座青绿色的石灰岩小山峰，船影就在山影之间穿行。','我用浓淡三层青墨色剪出远近交叠的海上孤峰小书签。'],
  'cappadocia':['浅杏色的山谷里立着戴小石帽的奇特岩柱，岩壁上的小窗格像童话里的阁楼。','我画了一张戴着深色石帽的圆锥岩柱小卡，标出顶石替下方遮风挡雨的秘密。'],
  'geirangerfjord':['两边的陡峭山壁直直插进深蓝海湾，好几条银白瀑布从高处挂下来。','我做了一把竖长条纸尺，一侧画陡壁瀑布，一侧量海湾到山顶有多高。'],
- 'vatnajokull':['脚下是黑色的火山砂，抬头却是蓝白冰原，夜里天边还飘起淡绿色的极光带！','我在深黑底卡上贴了一小片冰蓝折纸和一抹淡绿荧光丝带。'],
+ 'vatnajokull':['脚下是黑色的火山砂，抬头却是蓝白冰原，夜里天边飘过一道淡绿极光。','我在深黑底卡上贴了一小片冰蓝折纸和一抹淡绿丝带。'],
  'hallstatt':['安静的湖面像一面擦亮的大镜子，把木屋阳台、尖顶和远山全都映成了双份。','我把湖畔木屋画在纸张上半截，对折压印出下半截对称的水中倒影，旁边附了一粒透明盐晶图案。'],
- 'kinderdijk':['沿着长长的堤坝水道走过去，十九座大风车的叶片正借着风力帮草地排水呢。','我用两片交叉的木纹纸条钉成一枚能轻轻拨动的四叶小风车书签。'],
- 'bernina':['鲜红色的小火车顺着圆形石拱桥慢慢转了个大圈，一路从绿草坡爬到了雪山垭口！','我留好了一张印着圆弧石桥与红色车厢的登山铁道纪念小票。'],
+ 'kinderdijk':['沿着长长的堤坝水道走过去，十九座大风车的叶片正借着风力帮草地排水。','我用两片交叉的木纹纸条钉成一枚能轻轻拨动的四叶小风车书签。'],
+ 'bernina':['鲜红色的小火车顺着圆形石拱桥慢慢转了个大圈，一路从绿草坡爬到了雪山垭口。','我留好了一张印着圆弧石桥与红色车厢的登山铁道纪念小票。'],
  'krumlov':['弯成马蹄形的河水把一整片橙红屋顶抱在中间，高处的彩绘塔楼特别显眼。','我画了一幅被U形蓝丝带河湾环抱的红屋顶微缩俯视图。'],
- 'socotra':['海岛山坡上的龙血树全都撑着圆圆的大绿伞，枝干像倒过来的珊瑚一样分叉！','我用绿卡纸和棕枝条剪出了一棵撑着半圆大伞冠的奇特大树剪影。'],
+ 'socotra':['海岛山坡上的龙血树全都撑着圆圆的大绿伞，枝干像倒过来的珊瑚一样分叉。','我用绿卡纸和棕枝条剪出了一棵撑着半圆大伞冠的奇特大树剪影。'],
  'turkana':['浅浅的裂谷湖岸边聚满了单脚站立的火烈鸟，远远看去像一片会动的粉红晚霞。','我在浅蓝纸签边贴了一小片柔和的粉红羽毛状剪纸。'],
- 'madagascar':['穿过古老雨林的大蕨叶，一只拖着黑白条纹长尾巴的狐猴正好奇地低头看我！','我在树叶绿卡片上画了一条一圈黑、一圈白的蓬松长尾巴观察图。'],
+ 'madagascar':['穿过古老雨林的大蕨叶，一只拖着黑白条纹长尾巴的狐猴正好奇地低头看我。','我在树叶绿卡片上画了一条一圈黑、一圈白的蓬松长尾巴观察图。'],
  'fiordland':['南半球的深蓝峡湾半山腰飘着洁白云带，雪峰脚下竟然长满了翠绿的树蕨。','我用半透明硫酸纸叠在山海画片上，做出了一推就能飘动的半山云雾笺。']
 };
 
@@ -155,16 +155,16 @@ for(const [index,stop] of WORLD_STOPS.entries()){
 }
 
 export const THEMED_ROUTES=[
-  {id:'east-gardens',name:'东亚古韵',badge:'🏯 营造印章',heirloom:'heirloom_folding_fan',windowTheme:'kyoto_maple',places:['great-wall','fujian-tulou','kyoto','himeji','gyeongju','shirakawago']},
-  {id:'silk-road',name:'丝路星河',badge:'🐪 丝路印章',heirloom:'heirloom_celestial_shawl',windowTheme:'silk_moon',places:['mogao','terracotta-army','samarkand','persepolis','petra','cappadocia']},
-  {id:'water-wisdom',name:'治水与水城',badge:'🌊 水脉印章',heirloom:'heirloom_lotus_lantern',places:['dujiangyan','liangzhu','lijiang','venice','kinderdijk','nanmadol']},
-  {id:'fairy-towns',name:'童话湖山与铁道',badge:'🚂 漫游印章',heirloom:'heirloom_conductor_cap',windowTheme:'alpine_train',places:['hallstatt','bernina','krumlov','bruges','krakow']},
-  {id:'polar-fjords',name:'极光冰原与峡湾',badge:'🌌 极境印章',heirloom:'heirloom_aurora_cloak',windowTheme:'aurora_fjord',places:['vatnajokull','geirangerfjord','los-glaciares','banff','fiordland']},
-  {id:'misty-peaks',name:'云雾茶山与彩池',badge:'🍵 山岚印章',heirloom:'heirloom_tea_stove',places:['huanglong','wuyishan','jiuzhaigou','yakushima','halong']},
-  {id:'ancient-stone',name:'巨石与迷城',badge:'🪨 石语印章',heirloom:'heirloom_sun_diadem',places:['stonehenge','giza','lalibela','zimbabwe','rapanui']},
-  {id:'maritime-trade',name:'海风商帆',badge:'⛵ 远航印章',heirloom:'heirloom_astrolabe',places:['dubrovnik','kilwa','cartagena','athens','rome','alhambra']},
-  {id:'americas-heights',name:'山林古国',badge:'⛰️ 云梯印章',heirloom:'heirloom_andean_poncho',places:['machupicchu','chichenitza','quirigua','mesaverde']},
-  {id:'living-earth',name:'神奇物种秘境',badge:'🦩 生灵印章',heirloom:'heirloom_hummingbird',places:['galapagos','reef','socotra','turkana','madagascar','ngorongoro','niokolo-koba','iguazu','kakadu','tongariro']}
+  {id:'east-gardens',name:'东亚古韵',badge:'营造印章',heirloom:'heirloom_folding_fan',windowTheme:'kyoto_maple',places:['great-wall','fujian-tulou','kyoto','himeji','gyeongju','shirakawago']},
+  {id:'silk-road',name:'丝路星河',badge:'丝路印章',heirloom:'heirloom_celestial_shawl',windowTheme:'silk_moon',places:['mogao','terracotta-army','samarkand','persepolis','petra','cappadocia']},
+  {id:'water-wisdom',name:'治水与水城',badge:'水脉印章',heirloom:'heirloom_lotus_lantern',places:['dujiangyan','liangzhu','lijiang','venice','kinderdijk','nanmadol']},
+  {id:'fairy-towns',name:'童话湖山与铁道',badge:'漫游印章',heirloom:'heirloom_conductor_cap',windowTheme:'alpine_train',places:['hallstatt','bernina','krumlov','bruges','krakow']},
+  {id:'polar-fjords',name:'极光冰原与峡湾',badge:'极境印章',heirloom:'heirloom_aurora_cloak',windowTheme:'aurora_fjord',places:['vatnajokull','geirangerfjord','los-glaciares','banff','fiordland']},
+  {id:'misty-peaks',name:'云雾茶山与彩池',badge:'山岚印章',heirloom:'heirloom_tea_stove',places:['huanglong','wuyishan','jiuzhaigou','yakushima','halong']},
+  {id:'ancient-stone',name:'巨石与迷城',badge:'石语印章',heirloom:'heirloom_sun_diadem',places:['stonehenge','giza','lalibela','zimbabwe','rapanui']},
+  {id:'maritime-trade',name:'海风商帆',badge:'远航印章',heirloom:'heirloom_astrolabe',places:['dubrovnik','kilwa','cartagena','athens','rome','alhambra']},
+  {id:'americas-heights',name:'山林古国',badge:'云梯印章',heirloom:'heirloom_andean_poncho',places:['machupicchu','chichenitza','quirigua','mesaverde']},
+  {id:'living-earth',name:'神奇物种秘境',badge:'生灵印章',heirloom:'heirloom_hummingbird',places:['galapagos','reef','socotra','turkana','madagascar','ngorongoro','niokolo-koba','iguazu','kakadu','tongariro']}
 ];
 
 export const PLACE_SPECIALTY={
@@ -183,69 +183,69 @@ export const PLACE_CAMEO={
 };
 
 export const LETTER_STYLES=[
-  {id:'sketch',badge:'🎨 写生手记',openings:{
-    'nuonuo-seal':'我找了一块晒得暖乎乎的平石头坐好，把水彩盒在肚皮边摆开：',
-    'cloud-fox':'我用蓬松尾巴扫干净木长椅上的落叶，翻开速写本记下第一笔颜色：',
-    'pocket-glider':'我把削好的小铅笔从核桃兜里掏出来，眯着眼睛比了比远处的比例：',
-    'moon-bunny':'我把长耳朵拢在脑后免得沾上颜料，蘸着清亮的水滴慢慢晕染：',
-    'cottonpod-hermit':'我把棉桃小壳稳稳靠在石阶边，用小圆螯夹住画笔细细涂色：',
-    'moss-dragon':'我把随身书卷压在画纸一角防风，嫩芽角随着笔尖一晃一晃：'
+  {id:'sketch',badge:'写生手记',openings:{
+    'nuonuo-seal':'我找了一块晒得温热的平石头坐下，把水彩盒在身边摆开：',
+    'cloud-fox':'我用尾巴扫掉长椅上的落叶，翻开速写本调出第一笔颜色：',
+    'pocket-glider':'我从核桃兜里摸出削好的铅笔，眯着眼比了比远处的比例：',
+    'moon-bunny':'我把长耳朵拢在脑后免得沾上颜料，蘸了点清水慢慢铺开底色：',
+    'cottonpod-hermit':'我把小壳稳稳靠在石阶边，夹住画笔涂了一小块试色：',
+    'moss-dragon':'我把随身本压在画纸一角防风，趁光线刚好先勾了条轮廓：'
   }},
-  {id:'diary',badge:'📖 博物观察志',openings:{
-    'nuonuo-seal':'今天我没有急着赶路，而是像数星星一样慢吞吞地观察起四周的细节：',
-    'cloud-fox':'顺着风吹来的方向走了半里路，我的小耳朵捕捉到了好多有趣的线索：',
-    'pocket-glider':'今天我的收集小兜差点装满问题！每走几步就想蹲下来看个究竟：',
-    'moon-bunny':'空气里有淡淡的泥土与阳光气息，我踮起脚尖认真读完了路边的说明牌：',
-    'cottonpod-hermit':'我最喜欢研究不同地方的“屋顶与建筑”啦，今天又有新发现：',
-    'moss-dragon':'翻开我的小博物笔记第十二页，今天亲眼见到的景象比书上还要生动：'
+  {id:'diary',badge:'观察笔记',openings:{
+    'nuonuo-seal':'今天没急着赶路，绕着附近慢慢看了一圈：',
+    'cloud-fox':'顺着风吹来的方向走了半里，记下了几处有意思的细节：',
+    'pocket-glider':'走了没几步就想蹲下来看看，兜里又多了几个问题：',
+    'moon-bunny':'路边有块木头说明牌，我踮脚从头到尾读了一遍：',
+    'cottonpod-hermit':'我一路都在留意这里的屋顶和石头，果然和家里不太一样：',
+    'moss-dragon':'合上随身笔记本抬头看，真站在这里比书上画的清楚多了：'
   }},
-  {id:'encounter',badge:'🐾 旅途偶遇记',openings:{
-    'nuonuo-seal':'刚走过拐角我就停住了——今天的路上有温柔的小邂逅在等我：',
-    'cloud-fox':'一朵低低的云影飘过去的时候，我在路边遇到了一段特别想讲给你听的时光：',
-    'pocket-glider':'我本来正低头看路边的落叶，一抬眼就撞见了今天最惊喜的画面：',
-    'moon-bunny':'风吹动草梢发出沙沙轻响，我放轻脚步，把这一刻悄悄收进了信封：',
-    'cottonpod-hermit':'我刚整理好背上的棉桃小壳抬头远望，就被眼前的热闹吸引住了：',
-    'moss-dragon':'今天合上书本抬头远望时，风景好像突然活过来跟我打了个招呼：'
+  {id:'encounter',badge:'途中见闻',openings:{
+    'nuonuo-seal':'刚拐过街角我就停下了，这一段路很值得记一笔：',
+    'cloud-fox':'一朵云影飘过山坡时，我在路边停下来歇了会儿脚：',
+    'pocket-glider':'本来低头挑路边的落叶，一抬眼就看见了这幅景象：',
+    'moon-bunny':'草梢被风吹得沙沙响，我放轻脚步站着看了一会儿：',
+    'cottonpod-hermit':'刚把背上的小壳扶正抬头往前看，就撞见眼前的风景：',
+    'moss-dragon':'走到拐弯处风忽然停了，眼前正好摊开这一片景色：'
   }},
-  {id:'flavor',badge:'🍵 风物气味笺',openings:{
-    'nuonuo-seal':'拍拍圆滚滚的肚皮向你报告，这座远方的空气里藏着让人心情变好的味道：',
-    'cloud-fox':'我的鼻子今天可忙啦！微风里混着水汽、草木和人间烟火的气息：',
-    'pocket-glider':'我打开你替我装好的口粮袋咬了一小口，配着眼前的风景格外香甜：',
-    'moon-bunny':'就像我耳朵边常带的桂花香一样，今天到的地方也有属于它自己的气味记忆：',
-    'cottonpod-hermit':'背着小屋慢慢散步时，连迎面拂来的微风都带着当地特有的温度：',
-    'moss-dragon':'古人说行万里路会有不同的风土气息，今天我终于亲身闻到啦：'
+  {id:'flavor',badge:'风物记',openings:{
+    'nuonuo-seal':'找了处背风的台阶坐下，这里的空气闻起来和家里很不同：',
+    'cloud-fox':'风里混着水汽和草木味，走着走着肚子也有点饿了：',
+    'pocket-glider':'拆开你替我装的口粮袋啃了一小口，配着眼前的景色挺合拍：',
+    'moon-bunny':'停下来喝口水的时候，发现每个地方都有自己的气味：',
+    'cottonpod-hermit':'背着小屋慢慢散步，连吹过来的风温度都和昨天不一样：',
+    'moss-dragon':'书里常写各地风土不同，今天亲身走过才算真有体会：'
   }},
-  {id:'poetic',badge:'🌙 慢行悄悄话',openings:{
-    'nuonuo-seal':'写这封信的时候，我正托着腮帮子想：要是你也在旁边一起看该多好呀——',
-    'cloud-fox':'天边的云走得很慢很慢，我也跟着放慢脚步，在明信片正面写下给你的悄悄话：',
-    'pocket-glider':'把今天攒下的开心摊在信纸上数了数，最大的一颗还是想寄回小屋给你：',
-    'moon-bunny':'风很轻，脚步也很轻，我借着路边的光亮一笔一画给你写信：',
-    'cottonpod-hermit':'听了一会儿外面的风声，忽然很想念窗边认真做计划的你：',
-    'moss-dragon':'灯火亮起来的时候，我把今天最安静也最难忘的一幕整理成了这封信：'
+  {id:'poetic',badge:'慢行短笺',openings:{
+    'nuonuo-seal':'写这封信时我正托着下巴想，要是你也在旁边看看就好了：',
+    'cloud-fox':'天上的云走得很慢，我也跟着放慢脚步，在纸背写了这几句：',
+    'pocket-glider':'趁天还没黑，我挑了今天最想告诉你的一件事写下来：',
+    'moon-bunny':'风很轻，路边刚好有一盏灯，我就着光一笔一画写了这封信：',
+    'cottonpod-hermit':'坐着听了一会儿外面的风声，忽然想起窗边认真做计划的你：',
+    'moss-dragon':'趁傍晚安静下来，我把今天印象最深的一幕整理进了信里：'
   }},
-  {id:'postal',badge:'📮 盖章长明信片',openings:{
-    'nuonuo-seal':'今天盖邮戳的时候，我特意挑了最端正的一角，把一路上的见闻全装进来：',
-    'cloud-fox':'这是一封追着好天气寄出的长明信片，正面是风景，背面写满了我的碎碎念：',
-    'pocket-glider':'怕一张薄薄的卡片装不下，我把字写得密密麻麻，连页边都画了小记号：',
-    'moon-bunny':'寄信前我把信封折得方方正正，先把今天最打动我的这段见闻讲给你听：',
-    'cottonpod-hermit':'每走过一站，我的小壳旁就像多了一枚纪念章，今天这枚格外特别：',
-    'moss-dragon':'在当地邮筒投递前，我又认真检查了一遍标点，向你呈上今日份远方来信：'
+  {id:'postal',badge:'邮戳长信',openings:{
+    'nuonuo-seal':'盖邮戳的时候特意挑了端正的一角，把这一站的见闻都装进来：',
+    'cloud-fox':'趁今天天气晴朗寄出这张明信片，正面留给风景，背面写给你：',
+    'pocket-glider':'怕一张卡片写不下，我把字写得密了些，页边还加了小记号：',
+    'moon-bunny':'寄信前把纸折得方方正正，先把今天最在意的一处讲给你听：',
+    'cottonpod-hermit':'每走过一站就像多收一枚印章，今天这一站格外耐看：',
+    'moss-dragon':'投进当地邮筒前又检查了一遍字迹，给你寄来这一站的见闻：'
   }}
 ];
 
 const MOOD_CLOSINGS={
-  dawn:'清晨第一缕微光把远处的轮廓染成了柔和的蜜桃色，露水还没散尽，连深呼吸都觉得清甜。想把这份早起的好精神也分一半给今天做计划的你！',
-  day:'晴朗午后的阳光暖融融地洒在肩头，影子短短的，路边的色彩鲜亮得像刚挤出来的水彩。你在家里也要记得喝口水、伸个懒腰呀。',
-  dusk:'傍晚的落日把整片天空慢慢调成了琥珀与橘子汽水的颜色，归鸟成群飞过天际，我也把画笔收好，心里满当当都是安宁。',
-  night:'夜幕垂下来后，头顶亮起了亮晶晶的星子，远处的灯火一点点亮起。不管走多远，想到家里那扇亮着暖光的木窗，脚下就充满了力气。'
+  dawn:'清晨的光把远处的轮廓照得浅浅的，露水还没散。希望你今天做计划也顺顺当当。',
+  day:'午后太阳正好，影子短短的，颜色看着格外清爽。你在家也记得喝口水、歇一歇。',
+  dusk:'傍晚天边慢慢沉成橘黄色，鸟成群往回飞，我也收起画笔准备找地方落脚了。',
+  night:'天黑以后亮起了零星的灯火和星星。走得再远，想到家里那扇亮着灯的木窗，心里就踏实。'
 };
 
 const CAMEO_SNIPPETS={
-  fox:'更惊喜的是，路边一只毛茸茸的小狐狸远远望了我一眼，尾巴一摆，像是在替当地欢迎我呢！',
-  deer:'画到一半时，一只温顺的小鹿踩着轻巧的步子从林间走过，歪着脑袋看了看我的画纸！',
-  dove:'几只白鸽扑棱棱落在不远处的石栏上咕咕叫着，一点也不怕生，陪我晒了好一会儿太阳。',
-  alpaca:'坡道边一只软乎乎的小羊驼慢悠悠地嚼着青草，长睫毛忽闪忽闪的，可爱极啦！',
-  turtle:'低头看水波的时候，一只慢吞吞的绿海龟刚好浮上来换气，划出一圈温柔的涟漪。'
+  fox:'半路上，一只小狐狸从石堆边探头看了我一眼，摇摇尾巴又钻回草丛了。',
+  deer:'画到一半，一只小鹿踩着轻步子从林间走过，还歪头瞄了眼我的画纸。',
+  dove:'几只白鸽落在不远的石栏上咕咕叫着，不太怕生，陪我晒了一会儿太阳。',
+  alpaca:'坡道边一只小羊驼慢悠悠嚼着草，盯着我看了一会儿又低头继续吃。',
+  turtle:'低头看水面时，一只绿海龟刚好浮上来换气，划开一圈浅浅的水纹。'
 };
 
 export function composeReturnLetter({placeId,baseStory,form='nuonuo-seal',mood='day',cameo='',effects=[],buddyName='',blessingNote='',seed=0}){
@@ -253,12 +253,12 @@ export function composeReturnLetter({placeId,baseStory,form='nuonuo-seal',mood='
   const opening=style.openings[form]||style.openings['nuonuo-seal'];
   const closing=MOOD_CLOSINGS[mood]||MOOD_CLOSINGS.day;
   const cameoLine=cameo&&CAMEO_SNIPPETS[cameo]?' '+CAMEO_SNIPPETS[cameo]:'';
-  const gearLine=effects.includes('pet_sketchbook')?'随身带的速写本已经画满了整整三页，回去一页页翻给你看。'
-    :effects.includes('pet_compass')?'口袋里的小罗盘指针稳稳转着，帮我找到了视野最棒的观景角。'
-    :effects.includes('pet_lantern')?'我点亮了你给我带的月光小提灯，暖黄的光晕把脚下的路照得格外温柔。'
-    :effects.includes('pet_tent')?'走累了就在安全的小坡边支起露营包歇了歇脚，听够了风声才继续出发。':'';
-  const buddyLine=buddyName?` 半路上居然还偶遇了伙伴家的小旅伴，我们分吃了点心，一起拍下了这张难得的双宠合影！`:'';
-  const blessLine=blessingNote?` 出门前收到的那句「${blessingNote}」一直揣在贴身口袋里，走夜路也暖洋洋的。`:'';
+  const gearLine=effects.includes('pet_sketchbook')?'带的速写本画了三页，回去翻给你看。'
+    :effects.includes('pet_compass')?'口袋里的小罗盘派上了用场，帮我找到了视野不错的角落。'
+    :effects.includes('pet_lantern')?'天暗下来时点亮了月光小提灯，脚下的路看得清清楚楚。'
+    :effects.includes('pet_tent')?'走累了就在平缓的小坡边支起露营包歇了歇脚，吹够风才继续走。':'';
+  const buddyLine=buddyName?' 半路上刚好碰见伙伴家的小旅伴，分吃了点心，还一起合了张影。':'';
+  const blessLine=blessingNote?` 出门前收到的那句「${blessingNote}」一直收在口袋里，一路都很安心。`:'';
   return {
     letterBadge:style.badge,
     text:`${opening}\n\n${baseStory}\n\n${closing}${cameoLine}${gearLine?' '+gearLine:''}${buddyLine}${blessLine}`
@@ -267,51 +267,51 @@ export function composeReturnLetter({placeId,baseStory,form='nuonuo-seal',mood='
 
 export function composeMidwayLetter({midway,routeName,form='nuonuo-seal',seed=0}){
   const postscripts=[
-    '我在信纸角落随手画了一幅小画，虽然被风吹歪了一点点，但你一定能认出来！',
-    '歇脚的时候我在背面添了一幅铅笔小画，等我回家再涂上最漂亮的水彩。',
-    '随信附上一幅刚描好的路边小画，猜猜我下一站会在哪个转角停下来？',
-    '趁等船和看路标的工夫，我在纸边画了一幅圆乎乎的小画寄给你当书签。'
+    '我在信纸角落随手画了一幅小画，被风吹歪了一点，但你应该能认出来。',
+    '歇脚的时候在背面添了一幅铅笔小画，等回家再补上颜色。',
+    '随信附上一幅刚描好的路边小画，猜猜我下一站会在哪里停下来？',
+    '等船的工夫在纸边画了幅圆乎乎的小画，带回去给你当书签。'
   ];
   const signoffs={
-    'nuonuo-seal':'—— 正在慢吞吞看风景的糯糯伙伴',
-    'cloud-fox':'—— 摇着尾巴追云朵的小狐伙伴',
-    'pocket-glider':'—— 小兜里装满新发现的鼯鼠伙伴',
-    'moon-bunny':'—— 竖着长耳朵听风声的小兔伙伴',
-    'cottonpod-hermit':'—— 背着小壳稳稳赶路的寄居蟹伙伴',
-    'moss-dragon':'—— 捧着笔记本认真做记录的小书龙'
+    'nuonuo-seal':'—— 慢慢看风景的糯糯',
+    'cloud-fox':'—— 摇尾巴看云的云尾狐',
+    'pocket-glider':'—— 兜里装满坚果的小鼯鼠',
+    'moon-bunny':'—— 竖着耳朵听风的月见兔',
+    'cottonpod-hermit':'—— 背着小壳赶路的棉桃蟹',
+    'moss-dragon':'—— 捧着本子做记录的苔芽龙'
   };
-  return `${midway}\n\n我还在「${routeName}」的半路上，${postscripts[seed%postscripts.length]}要是你有空，也可以到旅行手账给我回一张方向小便签哦！\n${signoffs[form]||signoffs['nuonuo-seal']}`;
+  return `${midway}\n\n我还在「${routeName}」的半路上，${postscripts[seed%postscripts.length]}有空的话，可以在旅行手账给我留一句小建议。\n${signoffs[form]||signoffs['nuonuo-seal']}`;
 }
 
 // Bespoke site-specific & climate-crafted encounter forks for all 64 destinations (always returns 2 vivid choices)
 const BESPOKE_ENCOUNTERS={
   'kyoto':[
-    {id:'maple_veranda',label:'坐在木廊边等红叶飘落庭池',mood:'dusk',fx:'sakura',cameraPose:'veranda',postscript:'收到你的便签后，我在木廊边多坐了半个时辰，风一吹，几片红枫刚好落在画纸边缘！'},
-    {id:'bamboo_deer',label:'顺着苔石小径寻访林间小鹿',mood:'dawn',cameo:true,fx:'sunbeams',cameraPose:'archway',postscript:'听你的建议拐进了清晨的苔藓小径，果然遇见一只温顺的小鹿凑过来闻我的画本！'}
+    {id:'maple_veranda',label:'坐在木廊边等红叶飘落庭池',mood:'dusk',fx:'sakura',cameraPose:'veranda',postscript:'收到你的便签后，我在木廊边多坐了半个时辰，风一吹，几片红枫刚好落在画纸边上。'},
+    {id:'bamboo_deer',label:'顺着苔石小径寻访林间小鹿',mood:'dawn',cameo:true,fx:'sunbeams',cameraPose:'archway',postscript:'听你的建议拐进了清晨的苔藓小径，真遇见一只小鹿凑过来闻我的画本。'}
   ],
   'venice':[
-    {id:'gondola_dusk',label:'搭尖头小船钻进落日窄水巷',mood:'dusk',fx:'sunbeams',cameraPose:'raft',postscript:'船夫轻轻一撑船桨，两旁暖黄色的老墙倒影把整条水巷都染成了蜂蜜色！'},
-    {id:'piazza_dove',label:'去石桥边和白鸽分享面包屑',mood:'dawn',cameo:true,cameraPose:'archway',postscript:'清晨的石桥还没什么行人，几只白鸽落在桥栏上咕咕叫着，一点也不怕镜头！'}
+    {id:'gondola_dusk',label:'搭尖头小船钻进落日窄水巷',mood:'dusk',fx:'sunbeams',cameraPose:'raft',postscript:'船夫撑着桨拐进窄巷，两旁老墙的倒影在水面上晃成暖黄色。'},
+    {id:'piazza_dove',label:'去石桥边和白鸽分享面包屑',mood:'dawn',cameo:true,cameraPose:'archway',postscript:'清晨石桥上没什么人，几只白鸽落在桥栏边咕咕叫着，一点不躲镜头。'}
   ],
   'bernina':[
-    {id:'viaduct_window',label:'趴在红火车左窗数圆形石拱桥',mood:'day',fx:'snow',cameraPose:'train_window',postscript:'我把鼻子贴在车窗边数完了整座360度石拱桥，雪峰与绿草坡同一秒装进了取景框！'},
-    {id:'glacier_pass',label:'在雪山小站下车和羊驼合影',mood:'dusk',cameo:true,fx:'snow',cameraPose:'cliff_gaze',postscript:'在小站月台歇脚时，坡边毛茸茸的小邻居慢吞吞走过来，陪我看完了整场雪山晚霞！'}
+    {id:'viaduct_window',label:'趴在红火车左窗数圆形石拱桥',mood:'day',fx:'snow',cameraPose:'train_window',postscript:'我贴着车窗数完了整座石拱桥，雪峰和绿草坡刚好一起装进取景框。'},
+    {id:'glacier_pass',label:'在雪山小站下车和羊驼合影',mood:'dusk',cameo:true,fx:'snow',cameraPose:'cliff_gaze',postscript:'在小站月台歇脚时，坡边那只羊驼慢吞吞走过来，陪我看完了傍晚的云。'}
   ],
   'vatnajokull':[
-    {id:'aurora_vigil',label:'守在黑沙滩冰晶旁等极光升起',mood:'night',fx:'aurora',cameraPose:'cliff_gaze',postscript:'幸好听你的话留到了夜里！一整条翡翠色的极光带横跨冰原，连冰块都映成了淡绿色！'},
-    {id:'arctic_fox',label:'顺着火山暖泉寻找北极小狐足迹',mood:'dawn',cameo:true,fx:'snow',cameraPose:'camp',postscript:'沿着雪地上一串梅花似的小脚印找过去，真的和一只探头探脑的小狐狸遥遥打了个招呼！'}
+    {id:'aurora_vigil',label:'守在黑沙滩冰晶旁等极光升起',mood:'night',fx:'aurora',cameraPose:'cliff_gaze',postscript:'听你的话留到了夜里，一道淡绿色的极光横过冰原，连岸边的冰块都泛起青光。'},
+    {id:'arctic_fox',label:'顺着火山暖泉寻找北极小狐足迹',mood:'dawn',cameo:true,fx:'snow',cameraPose:'camp',postscript:'顺着雪地上那串梅花似的小脚印找过去，远远看见一只白狐狸回头打量我。'}
   ],
   'mogao':[
-    {id:'crescent_star',label:'等星子升起时远眺沙山月牙泉',mood:'night',fx:'fireflies',cameraPose:'archway',postscript:'夜幕降临后的大漠安静极了，漫天星河垂在沙山脊线上，像壁画里的星图活了过来！'},
-    {id:'oasis_sketch',label:'在白杨林边收集天然矿物色粉',mood:'dusk',cameo:true,fx:'sunbeams',cameraPose:'veranda',postscript:'顺着绿洲水渠散步时，不仅偶遇了机灵的沙狐，还捡到了能给围巾染色的赭石色灵感！'}
+    {id:'crescent_star',label:'等星子升起时远眺沙山月牙泉',mood:'night',fx:'fireflies',cameraPose:'archway',postscript:'天黑后的沙山安静下来，星子挂在沙脊线上，我在本子边角描了张星图。'},
+    {id:'oasis_sketch',label:'在白杨林边收集天然矿物色粉',mood:'dusk',cameo:true,fx:'sunbeams',cameraPose:'veranda',postscript:'沿着绿洲水渠散步时遇见一只沙狐，还记下了适合染围巾的赭石色调。'}
   ],
   'wuyishan':[
-    {id:'nine_bends_raft',label:'乘竹筏顺流漂过丹霞九曲溪',mood:'dawn',fx:'sunbeams',cameraPose:'raft',postscript:'清晨薄雾贴着碧水慢慢散开，竹筏每转过一道红崖，就像翻开了一页新的山水卷轴！'},
-    {id:'tea_terrace',label:'顺着茶香石阶寻访岩茶老作坊',mood:'dusk',cameo:true,cameraPose:'veranda',postscript:'山腰飘来焙茶的暖香，屋檐下的白鸽咕咕踱步，连我的小背包都沾了一缕岩骨花香！'}
+    {id:'nine_bends_raft',label:'乘竹筏顺流漂过丹霞九曲溪',mood:'dawn',fx:'sunbeams',cameraPose:'raft',postscript:'清晨薄雾贴着水面慢慢散开，竹筏每转过一道红崖，山影就换了副模样。'},
+    {id:'tea_terrace',label:'顺着茶香石阶寻访岩茶老作坊',mood:'dusk',cameo:true,cameraPose:'veranda',postscript:'山腰飘来焙茶的暖香，屋檐下的白鸽踱来踱去，连我的背包都沾了点茶味。'}
   ],
   'reef':[
-    {id:'coral_window',label:'透过玻璃底小船数鹿角珊瑚',mood:'day',fx:'sunbeams',cameraPose:'raft',postscript:'阳光穿过透亮的海水照在珊瑚丛上，五颜六色的小鱼像水彩点一样在船底游来游去！'},
-    {id:'sea_turtle',label:'在浅海沙洲静静等待绿海龟换气',mood:'dusk',cameo:true,cameraPose:'cliff_gaze',postscript:'屏住呼吸等了一小会儿，一只温柔的绿海龟真的划着水波浮上来，和我对视了一眼！'}
+    {id:'coral_window',label:'透过玻璃底小船数鹿角珊瑚',mood:'day',fx:'sunbeams',cameraPose:'raft',postscript:'阳光透进清亮的海水里，小鱼在珊瑚丛之间来回游，像点在蓝纸上的颜料。'},
+    {id:'sea_turtle',label:'在浅海沙洲静静等待绿海龟换气',mood:'dusk',cameo:true,cameraPose:'cliff_gaze',postscript:'屏着气等了一会儿，一只绿海龟真的划着水波浮上来，和我对看了一眼。'}
   ]
 };
 
@@ -321,24 +321,24 @@ export function midwayChoices(placeId){
   const stopName=(WORLD_STOPS.find(s=>s.id===placeId)?.place||TRAVEL_NOTES[placeId]?.stamp||'当地').split(' · ').pop();
   const templates={
     garden:[
-      {id:'lantern_lane',label:'等暮色初上时描摹水岸灯影与涟漪',mood:'dusk',fx:'sakura',cameraPose:'veranda',postscript:`收到你的便签后，我在${stopName}的水岸边等到第一盏暖灯亮起，倒影晃晃悠悠美极啦！`},
-      {id:'courtyard_friend',label:'拐进安静老巷寻访手作与林间小邻居',mood:'dawn',cameo:true,fx:'sunbeams',cameraPose:'archway',postscript:'顺着你指的小巷慢慢走，不仅学到了匠人的折纸手艺，还偶遇了早起散步的当地小动物！'}
+      {id:'lantern_lane',label:'傍晚去水边看灯影和波纹',mood:'dusk',fx:'sakura',cameraPose:'veranda',postscript:`收到你的便签后，我在${stopName}的水岸边等到第一盏灯亮起来，倒影在波纹里晃得很慢。`},
+      {id:'courtyard_friend',label:'拐进老巷逛逛手作铺和小动物',mood:'dawn',cameo:true,fx:'sunbeams',cameraPose:'archway',postscript:'顺着你指的小巷慢慢走，看了会儿匠人折纸，还遇见早起散步的当地小动物。'}
     ],
     silk:[
-      {id:'starry_ruins',label:'等星河低垂时仰望古老石筑的夜色轮廓',mood:'night',fx:'fireflies',cameraPose:'archway',postscript:'听你的建议留到了星夜时分，清朗的星空衬着古老石影，连风里都像藏着千年前的故事！'},
-      {id:'caravan_trail',label:'沿古道石阶寻找风物染料与小动物足迹',mood:'dusk',cameo:true,fx:'sunbeams',cameraPose:'cliff_gaze',postscript:'顺着夕阳斜照的古道走了一段，幸运地和当地小动物打了照面，还在小本上记下了矿物色彩！'}
+      {id:'starry_ruins',label:'天黑后留下来看星光与老石墙',mood:'night',fx:'fireflies',cameraPose:'archway',postscript:'按你的建议留到了夜里，天清气爽，星光衬着石墙轮廓，特别安静。'},
+      {id:'caravan_trail',label:'沿着古道找找矿石颜料和小脚印',mood:'dusk',cameo:true,fx:'sunbeams',cameraPose:'cliff_gaze',postscript:'顺着夕阳斜照的古道走了一段，撞见当地小动物，也在本子上记下了矿物色。'}
     ],
     island:[
-      {id:'harbor_sunset',label:`坐在海港石栏边等琥珀色落日铺满海面`,mood:'dusk',fx:'sunbeams',cameraPose:'raft',postscript:`海风暖洋洋地吹过来，落日把整片海湾染成亮晶晶的橘子果酱色，我赶紧按下了快门！`},
-      {id:'tide_pool',label:`去退潮的浅滩礁石边观察海岸小生灵`,mood:'day',cameo:true,cameraPose:'cliff_gaze',postscript:`踮着脚尖在浅滩边安静观察，真的等到了一位慢悠悠的海岸小邻居入镜同框！`}
+      {id:'harbor_sunset',label:'坐在海港石栏边等落日',mood:'dusk',fx:'sunbeams',cameraPose:'raft',postscript:'海风暖暖地吹过来，落日把整片海湾照成橘黄色，我赶紧按下了快门。'},
+      {id:'tide_pool',label:'趁退潮去礁石滩看看海岸小生物',mood:'day',cameo:true,cameraPose:'cliff_gaze',postscript:'踮脚在浅滩边安静看了会儿，刚好等到一位慢悠悠的海岸小邻居入镜。'}
     ],
     alpine:[
-      {id:'cloud_ridge',label:`爬上半山观景台等云海与霞光漫过山脊`,mood:'dusk',fx:'sunbeams',cameraPose:'cliff_gaze',postscript:`虽然爬坡喘了两口气，但站上高处看到漫天金霞铺满山谷的那一刻，觉得每一步都超值得！`},
-      {id:'forest_brook',label:`蹲在林间溪石边倾听水声与偶遇山林伙伴`,mood:'dawn',cameo:true,fx:'fireflies',cameraPose:'camp',postscript:`清晨林间的雾气湿漉漉的，一只好奇的小动物从蕨叶后探出脑袋，陪我听了好久溪水声！`}
+      {id:'cloud_ridge',label:'爬上半山观景台看云海和晚霞',mood:'dusk',fx:'sunbeams',cameraPose:'cliff_gaze',postscript:'爬坡喘了两口气，站上高处看见晚霞铺满山谷，觉得这一趟走得挺值。'},
+      {id:'forest_brook',label:'蹲在林间溪边听水声、看林中鸟兽',mood:'dawn',cameo:true,fx:'fireflies',cameraPose:'camp',postscript:'清晨林间的雾气湿润润的，一只小动物从蕨叶后探出脑袋，陪我听了一会儿水声。'}
     ],
     polar:[
-      {id:'aurora_glacier',label:`守在冰湖岸边等待星夜极光点亮雪峰`,mood:'night',fx:'aurora',cameraPose:'cliff_gaze',postscript:`裹紧小围巾在湖边静静守候，天边忽然漾开一抹梦幻极光，把蓝冰照得像宝石一样透亮！`},
-      {id:'snow_prints',label:`顺着雪原浅印去避风谷地偶遇极境生灵`,mood:'dawn',cameo:true,fx:'snow',cameraPose:'camp',postscript:`晨曦照亮白雪峰顶时，一位软乎乎的当地小动物从坡后路过，给清冷的冰原添了十分暖意！`}
+      {id:'aurora_glacier',label:'在冰湖岸边守着看夜空极光',mood:'night',fx:'aurora',cameraPose:'cliff_gaze',postscript:'裹紧围巾在湖边守了一会儿，天边渐渐泛起一道淡绿极光，把冰面映得很亮。'},
+      {id:'snow_prints',label:'顺着雪地脚印去避风坡看看',mood:'dawn',cameo:true,fx:'snow',cameraPose:'camp',postscript:'晨光照到雪顶时，一只毛茸茸的小动物从坡后走过，清冷的雪地一下子暖了不少。'}
     ]
   };
   return templates[climate]||templates.garden;
@@ -348,7 +348,7 @@ export function midwayChoices(placeId){
 export function buildFieldLogs({placeId,route,form='nuonuo-seal',equipped={},supplies=[],seed=0,ratio=0,tailwindCount=0,choiceLabel=''}){
   const climate=CLIMATE_LABELS[PLACE_CLIMATE[placeId]||'garden']||CLIMATE_LABELS.garden;
   const wornNames=Object.values(equipped||{}).map(e=>PET_ITEMS[e]?.name||HEIRLOOM_OUTFITS[e]?.name).filter(Boolean);
-  const outfitRef=wornNames.length?`摸了摸身上的「${wornNames[seed%wornNames.length]}」`:'拍了拍干干净净的小肚皮';
+  const outfitRef=wornNames.length?`理了理身上的「${wornNames[seed%wornNames.length]}」`:'拍了拍干干净净的小肚皮';
   const foodItem=supplies.find(s=>s.kind==='food');
   const gearItem=supplies.find(s=>s.kind==='gear');
   const logs=[
@@ -357,23 +357,23 @@ export function buildFieldLogs({placeId,route,form='nuonuo-seal',equipped={},sup
   if(ratio>=0.24){
     logs.push({
       at:0.24,tag:'沿途歇脚',
-      text:foodItem?`走了小半程肚子咕咕叫，坐在树荫石阶上尝了一口「${foodItem.title}」，分了一点点碎屑给路边的小麻雀。`
-        :`路过一处清凉的小驿站，用树叶接了两口山泉水，给风车邮筒投了一枚问候叶签。`
+      text:foodItem?`走了小半程有点饿，坐在树荫石阶上尝了口「${foodItem.title}」，顺手分了点碎屑给路边麻雀。`
+        :'路过一处清凉的小驿站，喝了两口山泉水，往木邮筒里投了一枚叶签。'
     });
   }
   if(ratio>=0.50){
     logs.push({
       at:0.50,tag:'半程奇遇',
-      text:choiceLabel?`收到你寄来的小便签啦！决定「${choiceLabel}」，${gearItem?'举起「'+gearItem.title+'」':'睁大眼睛'}认真寻找最佳取景角。`
-        :`抵达分岔小路口，给家里寄出了一封半程手绘信，一边看云影一边留意收集当地的天然植物染色材料。`
+      text:choiceLabel?`收到你寄来的便签，决定「${choiceLabel}」，${gearItem?'取出「'+gearItem.title+'」':'停下脚步'}挑了个好角度。`
+        :'走到岔路口，给家里寄出一封半程小信，顺便留意路边的植物染色材料。'
     });
   }
   if(ratio>=0.78){
     const dyeKey=STOP_DYE_DROPS[placeId];
     const dyeName=NATURAL_DYES[dyeKey]?.name||'当地风物色彩';
     logs.push({
-      at:0.78,tag:'返程收纳',
-      text:`把画好的明信片、手作纪念物线索和一小瓶「${dyeName}」仔细收进包里${tailwindCount?`（收到你 ${tailwindCount} 次顺风应援，脚步轻快极啦！）`:''}，准备踏上回家的路！`
+      at:0.78,tag:'收拾行囊',
+      text:`把画好的明信片、纪念物线索和一小瓶「${dyeName}」收进包里${tailwindCount?`（收到你 ${tailwindCount} 次顺风，回程轻快了不少）`:''}，准备往回走了。`
     });
   }
   return logs;

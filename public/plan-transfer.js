@@ -20,7 +20,7 @@ export function plansMarkdown(doc){
 }
 export function readPlanJSON(text,{scope='personal',start_date,defaults={},settings}={}){
   if(new TextEncoder().encode(text).length>256*1024)fail('文件不能超过 256 KB');
-  let doc;try{doc=JSON.parse(text.replace(/^\uFEFF/,''));}catch{fail('JSON 没有读懂，请检查格式，或直接上传导出的备份文件');}
+  let doc;try{doc=JSON.parse(text.replace(/^\uFEFF/,''));}catch{fail('无法解析 JSON，请检查格式或直接上传导出的备份文件');}
   const portable=doc?.format!==undefined;
   if(portable&&(doc.format!==PLAN_FORMAT||doc.version!==1))fail('这份备份的格式或版本暂不支持');
   if(portable&&doc.scope!==scope)fail('这是'+(doc.scope==='shared'?'共同':'个人')+'计划，请切换到对应的计划页导入');
