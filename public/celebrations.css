@@ -29,7 +29,7 @@
   box-shadow: 0 10px 30px rgba(42, 36, 24, .11), 0 1px 4px rgba(42, 36, 24, .06);
   text-align: center;
   pointer-events: none;
-  animation: task-note-arrive .26s cubic-bezier(.2, .8, .2, 1) both;
+  animation: task-note-arrive .36s cubic-bezier(.22, 1.14, .36, 1) both;
 }
 .task-celebration-kicker {
   display: block;

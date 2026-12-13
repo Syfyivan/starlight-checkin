@@ -56,7 +56,8 @@ export const FIT={
 
 function motionClassFor(artKey,staticPose){
  if(staticPose)return '';
- if(['balloon','firefly','lotus_lantern','hummingbird'].includes(artKey))return 'outfit-fx-float';
+ if(artKey==='hummingbird')return 'outfit-fx-hover';
+ if(['balloon','firefly','lotus_lantern'].includes(artKey))return 'outfit-fx-float';
  if(artKey==='planet')return 'outfit-fx-orbit';
  if(['wings','ribbon','celestial_shawl','aurora_cloak'].includes(artKey))return 'outfit-fx-flutter';
  if(['cat','clover','ducky','snowman','tea_stove'].includes(artKey))return 'outfit-fx-cozy';
@@ -199,7 +200,7 @@ function renderAccessory(form,stage,fit,effect,userT,dye='original',staticPose=f
  return {slot,plane,backSvg,claspSvg,svg:mainSvg};
 }
 
-export function petPortrait(p,{form=p.form,small=false,locked=false,staticPose=false,liveIdle=false}={}){
+export function petPortrait(p,{form=p.form,small=false,locked=false,staticPose=false,liveIdle=false,happyPose=false}={}){
  if(locked||!p?.owned)return '<div class="pet-portrait pet-hidden '+(small?'pet-small':'')+'">'+silhouette('pet')+'</div>';
  const safe=Object.hasOwn(FIT,form)?form:'nuonuo-seal';
  if(p.growth?.isEgg)return '<div class="pet-portrait '+(small?'pet-small':'')+'">'+eggPortrait(p.growth.stage===3,safe)+'</div>';
@@ -218,11 +219,11 @@ export function petPortrait(p,{form=p.form,small=false,locked=false,staticPose=f
  const garmentSvg=garment?`<svg class="fitted-outfit fitted-garment" viewBox="0 0 512 512" aria-hidden="true">${garment}</svg>`:'';
  const pawMaskImg=garment&&fit.pawMask?`<img class="pet-fg-mask pet-fg-paws" src="pets/${safe}/${stage}-paws.png" alt="" width="512" height="512" aria-hidden="true">`:'';
  const foreSvg=fore?`<svg class="fitted-outfit fitted-fore" viewBox="0 0 512 512" aria-hidden="true">${fore}</svg>`:'';
- const earMaskImg=['pet_straw','pet_witch','pet_knit'].includes(eq.head)&&fit.earMask?`<img class="pet-fg-mask pet-fg-ears" src="pets/${safe}/${stage}-ears.png" alt="" width="512" height="512" aria-hidden="true">`:'';
+ const earMaskImg=!happyPose&&['pet_straw','pet_witch','pet_knit'].includes(eq.head)&&fit.earMask?`<img class="pet-fg-mask pet-fg-ears" src="pets/${safe}/${stage}-ears.png" alt="" width="512" height="512" aria-hidden="true">`:'';
  const compSvg=comp?`<svg class="fitted-outfit fitted-companion" viewBox="0 0 512 512" aria-hidden="true">${comp}</svg>`:'';
  const cheekGlow=(!small&&!staticPose&&(eq.companion==='pet_firefly'||eq.companion==='heirloom_lotus_lantern'))?'<span class="pet-cheek-glow" aria-hidden="true"></span>':'';
  const catPurr=(!small&&!staticPose&&eq.companion==='pet_cat')?'<span class="pet-cat-purr" aria-hidden="true"><i>z</i><i>Z</i><i>♡</i></span>':'';
- const imgFile=liveIdle?`${stage}-idle-animated.png`:`${stage}.png`;
+ const imgFile=happyPose?`${stage}-happy-animated.png`:liveIdle?`${stage}-idle-animated.png`:`${stage}.png`;
  const liveAttrs=liveIdle?` class="pet-base-img" data-idle-src="pets/${safe}/${stage}-idle-animated.png" data-happy-src="pets/${safe}/${stage}-happy-animated.png"`:'';
  return `<div class="pet-portrait ${small?'pet-small':''}"><div class="pet-assembly">${underSvg}<img${liveAttrs} src="pets/${safe}/${imgFile}" alt="成长小伙伴${parts.length?'，已穿戴配饰':''}" width="512" height="512" loading="lazy">${cheekGlow}${garmentSvg}${pawMaskImg}${foreSvg}${earMaskImg}${compSvg}${catPurr}</div></div>`;
 }
@@ -258,25 +259,29 @@ export function wardrobePreview(p,form=p.form,outfitOrEquipped=p.equipped||p.out
 }
 
 function cottageWindowScene(theme='sunny'){
- if(['kyoto_maple','silk_moon','alpine_train','aurora_fjord'].includes(theme)){
-  return `<img class="cottage-window-view" src="pets/window-${theme}.webp" alt="" width="560" height="410" aria-hidden="true"><img class="cottage-window-fg" src="pets/window-cottage-fg.webp" alt="" width="1160" height="773" aria-hidden="true">`;
- }
- return '';
+ const scenic=['kyoto_maple','silk_moon','alpine_train','aurora_fjord'].includes(theme);
+ const view=scenic?`<img class="cottage-window-view" src="pets/window-${theme}.webp" alt="" width="560" height="410" aria-hidden="true">`:'';
+ const needFg=scenic||['rain','starlight'].includes(theme);
+ const fg=needFg?'<img class="cottage-window-fg" src="pets/window-cottage-fg.webp" alt="" width="1160" height="773" aria-hidden="true">':'';
+ return {view,fg};
 }
 
 function cottageAtmosphere(theme='sunny'){
- const view=cottageWindowScene(theme);
- if(theme==='blossom'||theme==='kyoto_maple')return view+'<div class="cottage-fx cottage-fx-blossom" aria-hidden="true"><span></span><span></span><span></span></div>';
- if(theme==='rain')return view+'<div class="cottage-fx cottage-fx-rain" aria-hidden="true"></div>';
- if(theme==='starlight'||theme==='silk_moon'||theme==='aurora_fjord')return view+'<div class="cottage-fx cottage-fx-starlight" aria-hidden="true"><span>·</span><span>◦</span><span>·</span></div>';
- return view;
+ const {view,fg}=cottageWindowScene(theme);
+ if(theme==='blossom')return view+fg+'<div class="cottage-fx cottage-fx-blossom" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>';
+ if(theme==='kyoto_maple')return view+fg+'<div class="cottage-fx cottage-fx-maple" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>';
+ if(theme==='rain')return view+'<div class="cottage-fx cottage-fx-outdoor cottage-fx-rain" aria-hidden="true"><i class="rain-layer rain-far"></i><i class="rain-layer rain-near"></i><span></span><span></span><span></span><span></span><span></span></div>'+fg+'<div class="cottage-fx cottage-fx-lantern" aria-hidden="true"><i class="desk-lantern-glow"></i></div>';
+ if(theme==='aurora_fjord')return view+'<div class="cottage-fx cottage-fx-outdoor cottage-fx-aurora" aria-hidden="true"><i class="aurora-veil aurora-v1"></i><i class="aurora-veil aurora-v2"></i><span></span><span></span><span></span><span></span><span></span><span></span></div>'+fg+'<div class="cottage-fx cottage-fx-lantern" aria-hidden="true"><i class="desk-lantern-glow"></i></div>';
+ if(theme==='starlight'||theme==='silk_moon')return view+'<div class="cottage-fx cottage-fx-outdoor cottage-fx-starlight" aria-hidden="true"><i class="shooting-star"></i><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>'+fg+'<div class="cottage-fx cottage-fx-lantern" aria-hidden="true"><i class="desk-lantern-glow"></i></div>';
+ if(theme==='alpine_train')return view+'<div class="cottage-fx cottage-fx-outdoor cottage-fx-alpine" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>'+fg;
+ return view+fg+'<div class="cottage-fx cottage-fx-sunny" aria-hidden="true"><i class="sun-beam"></i><span></span><span></span><span></span><span></span><span></span><span></span></div>';
 }
 
 function shelfDisplay(shelf=[],esc){
  if(!shelf?.length)return '';
  return `<div class="cottage-shelf-items">${shelf.slice(0,3).map((place,i)=>{
   const name=KEEPSAKES[place]?.items[KEEPSAKES[place].answer]||'旅行纪念物';
-  return `<button type="button" class="cottage-souvenir pos-${i}" data-action="souvenir-play" data-place="${esc(place)}" data-name="${esc(name)}" title="点按互动：${esc(name)}" aria-label="互动窗台纪念物：${esc(name)}">${keepsakeIcon(place,{bare:true})}<i class="curio-particles" aria-hidden="true"><span>◦</span><span>·</span><span>♪</span></i></button>`;
+  return `<button type="button" class="cottage-souvenir pos-${i}" data-action="souvenir-play" data-place="${esc(place)}" data-name="${esc(name)}" title="点按互动：${esc(name)}" aria-label="互动窗台纪念物：${esc(name)}">${keepsakeIcon(place,{bare:true})}<i class="curio-particles" aria-hidden="true"><span>◦</span><span>·</span><span>♪</span><span>✦</span></i></button>`;
  }).join('')}</div>`;
 }
 
@@ -293,6 +298,14 @@ function cacheSpriteDataUrl(url){
 }
 function playHappyPetSprite(el){
  if(typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const petBtn=el?.closest?.('.cottage-pet')||el;
+ if(petBtn?.classList){
+  petBtn.classList.remove('is-pet-joy');
+  void petBtn.offsetWidth;
+  petBtn.classList.add('is-pet-joy');
+  clearTimeout(petBtn._joyTimer);
+  petBtn._joyTimer=setTimeout(()=>petBtn.classList.remove('is-pet-joy'),1150);
+ }
  const baseImg=el?.querySelector?.('img.pet-base-img');
  if(!baseImg||!baseImg.dataset.happySrc)return;
  const assembly=baseImg.closest?.('.pet-assembly');
@@ -720,19 +733,20 @@ export function petUI({getState,esc,canAct,openDialog,actions,mutation}){
    };
    if(eq.body==='pet_guitar'){
     playLivingSound('guitar');
-    triggerStageFx('burst-notes','<span>♪</span><span>♫</span><span>♬</span>');
+    triggerStageFx('burst-notes','<span>♪</span><span>♫</span><span>♬</span><span>♪</span><span>♫</span>');
    }else if(eq.body==='pet_camera'){
     playLivingSound('shutter');
     if(sceneEl){sceneEl.classList.remove('shutter-flash');void sceneEl.offsetWidth;sceneEl.classList.add('shutter-flash');}
     triggerStageFx('burst-polaroid',`<div class="cottage-polaroid">${petPortrait(p,{small:true,staticPose:true})}<span>小屋留影 · ♡</span></div>`);
    }else if(eq.neck==='pet_raincoat'||eq.head==='pet_rainhat'){
     playLivingSound('rain');
-    triggerStageFx('burst-droplets','<span>·</span><span>◦</span><span>·</span><span>◦</span>');
+    triggerStageFx('burst-droplets','<span>·</span><span>◦</span><span>·</span><span>◦</span><span>·</span><span>◦</span>');
    }else{
     playLivingSound('chime');
-    if(!p.growth?.isEgg)triggerStageFx('burst-heart','<span>♡</span><span>·</span>');
+    if(!p.growth?.isEgg)triggerStageFx('burst-heart','<span>♡</span><span>✦</span><span>♡</span><span>·</span>');
    }
    if(!p.growth?.isEgg)playHappyPetSprite(el);
+   else if(el?.classList){el.classList.remove('is-egg-nudge');void el.offsetWidth;el.classList.add('is-egg-nudge');clearTimeout(el._eggTimer);el._eggTimer=setTimeout(()=>el.classList.remove('is-egg-nudge'),820);}
 
    const outfitLines=[];
    if(eq.body==='pet_guitar')outfitLines.push('它抱稳尤克里里，轻轻拨出几声和弦 ♪');

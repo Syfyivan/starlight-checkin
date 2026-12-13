@@ -37,7 +37,7 @@ function bite(art){
 }
 
 function sparkles(){
- return '<svg class="moment-sparks" viewBox="0 0 512 512" aria-hidden="true">'+[[125,165],[382,182],[126,325],[374,343],[256,94]].map(([x,y],i)=>'<g class="moment-spark spark-'+i+'" transform="translate('+x+' '+y+')"><circle r="4.5" fill="#d3b874"/><circle cx="12" cy="-10" r="2.2" fill="#9fb090"/></g>').join('')+'</svg>';
+ return '<svg class="moment-sparks" viewBox="0 0 512 512" aria-hidden="true">'+[[120,164,1],[386,178,.9],[124,328,.82],[376,340,.88],[256,88,1.08],[186,112,.72]].map(([x,y,sc],i)=>'<g class="moment-spark spark-'+i+'" transform="translate('+x+' '+y+') scale('+sc+')"><path d="M0-10 Q1.8-1.8 10 0 Q1.8 1.8 0 10 Q-1.8 1.8-10 0 Q-1.8-1.8 0-10 Z" fill="#dfb96b"/><circle cx="13" cy="-11" r="2.4" fill="#a2b793"/></g>').join('')+'</svg>';
 }
 
 // All motion is presentational: called only after a successful server mutation.
@@ -48,7 +48,8 @@ export function petMoment(before,after,{kind='welcome',effect='',portrait}){
  const beforeHtml=['hatch','cocoon','grow'].includes(mode)?'<div class="moment-before">'+portrait(before,{staticPose:true})+'</div>':'';
  const crack=hatch?'<svg class="moment-crack" viewBox="0 0 512 512" aria-hidden="true"><path d="m246 139-12 46 29 29-26 44 42 34-19 45 19 43" fill="none" stroke="#b8a58b" stroke-width="3" stroke-linejoin="round"/></svg><svg class="moment-shells" viewBox="0 0 512 512" aria-hidden="true"><path class="shell-left" d="m205 310 22 12 13-19 17 20-9 64q-57-5-66-51Z" fill="#efe4d0" stroke="#c7b796"/><path class="shell-right" d="m269 321 19-23 18 23 21-11 5 31q-13 38-58 46Z" fill="#f4ead6" stroke="#c7b796"/></svg>':'';
  const bites=mode==='feed'?'<div class="moment-dish">'+artwork(item?.art||'bowl')+'</div><svg class="moment-bites" viewBox="0 0 512 512" aria-hidden="true">'+[0,1,2].map(i=>'<g class="bite-slot bite-slot-'+i+'" transform="translate('+face[0]+' '+face[1]+')"><g class="moment-bite">'+bite(item?.art)+'</g></g>').join('')+'</svg>':'';
- return '<div class="pet-moment moment-'+mode+'" aria-hidden="true"><span class="moment-halo"></span>'+beforeHtml+'<div class="moment-after">'+portrait(after,{staticPose:true})+'</div>'+crack+bites+sparkles()+(mode==='feed'||mode==='warm'?'<svg class="moment-heart" viewBox="0 0 40 40"><path d="M20 32 6 18C-3 4 17 0 20 12 25 0 43 4 34 18Z" fill="#dba99e"/></svg>':'')+'</div>';
+ const afterOpts=!egg&&['feed','dress','hatch','grow'].includes(mode)?{staticPose:true,happyPose:true}:{staticPose:true};
+ return '<div class="pet-moment moment-'+mode+'" aria-hidden="true"><span class="moment-halo"></span>'+beforeHtml+'<div class="moment-after">'+portrait(after,afterOpts)+'</div>'+crack+bites+sparkles()+(mode==='feed'||mode==='warm'?'<svg class="moment-heart" viewBox="0 0 40 40"><path d="M20 32 6 18C-3 4 17 0 20 12 25 0 43 4 34 18Z" fill="#dba99e"/></svg>':'')+'</div>';
 }
 
 export function careOutcome(before,after,xp,esc,portrait){

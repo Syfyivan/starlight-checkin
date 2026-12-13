@@ -328,6 +328,59 @@ if (/pocket-glider[^}]*star:\[21[0-9]/.test(careJs)) {
   issues.push('pet-care.js pocket-glider star feeding mouth anchor regressed from cx=196');
 }
 
+// 7. Animation & Living Motion Craft Gate (prevent static rain, invisible placeholder chew, polygonal Saturn orbit, window slit leak, or frozen APNG holds)
+const careCss = readFileSync(resolve(pubDir, 'pet-care.css'), 'utf8');
+if (/@keyframes\s+care-chew\s*\{[^}]*opacity:\s*\.9[0-9]\s*\}\s*\}/.test(careCss)) {
+  issues.push('pet-care.css: care-chew regressed to invisible opacity-only placeholder');
+}
+if (/@keyframes\s+care-warm\s*\{[^}]*opacity:\s*\.9[0-9]\s*\}\s*\}/.test(careCss)) {
+  issues.push('pet-care.css: care-warm regressed to invisible opacity-only placeholder');
+}
+if (!careCss.includes('@keyframes rain-fall-near') || !careCss.includes('@keyframes glass-drop-slide')) {
+  issues.push('pet-care.css: cottage rain weather missing animated parallax layers / glass drops');
+}
+const saturnFrontMatch = careCss.match(/@keyframes\s+saturn-orbit-front\s*\{([\s\S]*?)\n\}/);
+const saturnStops = saturnFrontMatch ? (saturnFrontMatch[1].match(/%/g) || []).length : 0;
+if (saturnStops < 12) {
+  issues.push(`pet-care.css: saturn-orbit-front has only ${saturnStops} stops (need >= 12 smooth elliptical stops)`);
+}
+if (/\.cottage-window-view\s*\{[^}]*width:\s*43\.5%/.test(careCss)) {
+  issues.push('pet-care.css: .cottage-window-view width 43.5% leaks scenic slice across right curtain beyond window-cottage-fg');
+}
+// Validate APNG fcTL frame timing: no frozen >= 900ms statue frame in any idle/happy APNG
+function apngMaxFrameMs(filePath) {
+  const buf = readFileSync(filePath);
+  let off = 8, maxMs = 0, frames = 0;
+  while (off + 8 <= buf.length) {
+    const len = buf.readUInt32BE(off);
+    const type = buf.toString('ascii', off + 4, off + 8);
+    if (type === 'fcTL' && len >= 26) {
+      const num = buf.readUInt16BE(off + 8 + 20);
+      const den = buf.readUInt16BE(off + 8 + 22) || 100;
+      const ms = Math.round((num / den) * 1000);
+      if (ms > maxMs) maxMs = ms;
+      frames++;
+    }
+    off += 12 + len;
+    if (type === 'IEND') break;
+  }
+  return { frames, maxMs };
+}
+for (const sp of EXPECTED_SPECIES) {
+  for (const st of EXPECTED_STAGES) {
+    for (const kind of ['idle', 'happy']) {
+      const p = resolve(petsDir, sp, `${st}-${kind}-animated.png`);
+      if (!existsSync(p)) continue;
+      const { frames, maxMs } = apngMaxFrameMs(p);
+      if (frames < 10) {
+        issues.push(`pets/${sp}/${st}-${kind}-animated.png has only ${frames} frames (expected >= 10)`);
+      } else if (maxMs >= 900) {
+        issues.push(`pets/${sp}/${st}-${kind}-animated.png has ${maxMs}ms static freeze frame (must be < 900ms)`);
+      }
+    }
+  }
+}
+
 if (warnings.length) {
   console.log('Craft warnings:');
   for (const w of warnings) console.log('  [warn]', w);
