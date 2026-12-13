@@ -8,7 +8,7 @@ import {KEEPSAKES,THEMED_ROUTES,composeReturnLetter,composeMidwayLetter} from '.
 import {postcardScene,keepsakeIcon} from '../public/travel-art.js';
 import {petPortrait} from '../public/pets.js';
 import {bestHand,analyzeHand} from '../lib/poker.mjs';
-import {pokerTable,pokerHouseEntry} from '../public/poker-table.js';
+import {pokerTable,pokerHouseEntry,showdownReason} from '../public/poker-table.js';
 
 function makeRoom(t){
   const s=new Store(':memory:');
@@ -94,6 +94,17 @@ test('旅行2.0：途中分岔回信加经验与彩蛋，明信片抄送伙伴�
   assert.throws(()=>s.travel.sharePostcard(learner,{space_id:room,trip_id:trip.id}),/已经抄送/);
   const giverInbox=s.community.inbox(giver,{});
   assert.ok(giverInbox.entries.some(m=>m.kind==='notice'&&m.subject.includes(postcard.destination)));
+});
+
+test('摊牌解释区分同牌型的对子、单牌、葫芦、轮顺与平局',()=>{
+  const explain=(player,dealer)=>showdownReason({player:bestHand(player.split(' ')),dealer:bestHand(dealer.split(' '))});
+  assert.match(explain('8c Jc 2c Jd 5d Qc 6s','Qd 9d 2c Jd 5d Qc 6s'),/同为一对，比对子：你是 J，对手是 Q；对手更大/);
+  assert.match(explain('Ac Ad Kh 9h 3d','Ah As Qc 9c 3c'),/第1张单牌：你是 K，对手是 Q；你更大/);
+  assert.match(explain('Ac Ad Ah Ks Kd','As Ah Ac Qs Qd'),/同为葫芦，比对子：你是 K，对手是 Q/);
+  assert.match(explain('Ac 2d 3h 4s 5c','2c 3d 4h 5s 6c'),/顺子最高牌：你是 5，对手是 6；对手更大/);
+  assert.match(explain('Ac Ad Kh 9h 3d','Ah As Kc 9c 3c'),/平分底池/);
+  assert.match(explain('Ac Ad Kh 9h 3d','Ah Ks Qc 9c 3c'),/你是一对，对手是高牌；你的牌型更大/);
+  assert.equal(showdownReason(null),'');
 });
 
 test('德扑牌力与概率助手准确识别轮顺、葫芦、同花听牌与两头顺听牌',()=>{

@@ -85,6 +85,22 @@ function legacyPokerTable(t){
     <div class="reward-tools mt">${button('claim','领 +'+t.dailyChips,!t.canClaim)}${button('exchange','换抽奖',t.chips<t.ticketCost)}</div>`;
 }
 
+export function showdownReason(best){
+  if(!best?.player||!best?.dealer)return '';
+  const {player,dealer}=best;
+  if(player.score===dealer.score)return '双方最强五张牌一样大，平分底池；花色不分大小。';
+  const winner=player.score>dealer.score?'你':'对手';
+  if(player.type!==dealer.type)return `你是${player.name}，对手是${dealer.name}；${winner}的牌型更大。`;
+  // rankFive encodes the category followed by five tie-break values in base 15.
+  const labels={1:['对子','第1张单牌','第2张单牌','第3张单牌'],2:['较大对子','较小对子','剩余单牌'],3:['三条','第1张单牌','第2张单牌'],4:['顺子最高牌'],6:['三条','对子'],7:['四条','剩余单牌'],8:['同花顺最高牌']};
+  const rank=n=>n===14?'A':n===13?'K':n===12?'Q':n===11?'J':String(n);
+  for(let i=0;i<5;i++){
+    const divisor=15**(4-i),p=Math.floor(player.score/divisor)%15,d=Math.floor(dealer.score/divisor)%15;
+    if(p!==d)return `同为${player.name}，比${labels[player.type]?.[i]||`第${i+1}张高牌`}：你是 ${rank(p)}，对手是 ${rank(d)}；${winner}更大。`;
+  }
+  return '';
+}
+
 function microHint(h){
   if(!h)return '';
   if(h.result)return h.best?`对手：${h.best.dealer.name}`:'本局结束';
@@ -150,6 +166,7 @@ export function pokerTable(t){
     const profitText=h.practice?'不计筹码':`${h.profit>0?'+'+h.profit:h.profit} 码`;
     const resultBanner=h.result?`<div class="poker-result-banner ${outcomeClass}">
       <strong>${esc(h.result)} · ${profitText}${h.foxBonus?` <em>(星狐+${h.foxBonus})</em>`:''}${h.milestoneBonus?` <em>(首通+${h.milestoneBonus})</em>`:''}</strong>
+      ${h.best?`<p>${esc(showdownReason(h.best))}</p>`:''}
     </div>`:'';
 
     felt=`<section class="poker-felt clubhouse-felt">
@@ -186,7 +203,7 @@ export function pokerTable(t){
 
   const unit=h?.stepUnit||h?.baseBet||2;
   const playControls=open?`<div class="poker-action-bar">
-    ${actBtn('check',h.street==='river'?'亮牌':'过牌',{primary:true})}
+    ${actBtn('check',h.street==='river'?'亮牌比大小':'过牌（不加注）',{primary:true})}
     ${actBtn('bet',h.practice?'试玩加注':`加注 +${unit}`,{disabled:!h.practice&&t.chips<unit})}
     ${h.street==='river'?actBtn('double',h.practice?'试玩重注':`重注 +${unit*2}`,{disabled:!h.practice&&t.chips<unit*2}):''}
     ${actBtn('fold','弃牌',{danger:true})}

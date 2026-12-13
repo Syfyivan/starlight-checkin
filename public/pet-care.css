@@ -7,31 +7,72 @@
 .food-choice>span:nth-child(2){flex:1;min-width:0}.food-choice strong,.food-choice small{display:block}.food-choice strong{font-size:14px}.food-choice small{font-size:11px;margin-top:6px;color:#7f8974}.food-choice b{font-weight:500;font-size:13px}
 .food-choice-art{width:66px;flex-shrink:0}.pet-food-empty{text-align:center;font-size:13px;color:#7a866f;padding:16px}.pet-food-empty>svg{height:100px}
 .pet-use-illustration{width:155px;margin:10px auto 18px}.pet-purchase-art{display:block;width:78px;flex-shrink:0}
-.wardrobe-preview{display:flex;align-items:center;gap:12px;background:#f4f1e6;border:1px solid #e8e2ce;border-radius:18px;margin:0 0 12px;padding:8px 20px;min-height:155px}
-.wardrobe-preview>.pet-portrait{width:170px;min-height:0;max-width:46%;flex-shrink:0;margin:0;cursor:grab;touch-action:none}
+
+/* Forest Tailor Atelier & Lookbook */
+.wardrobe-preview{display:flex;align-items:center;gap:14px;background:linear-gradient(145deg,#f8f4e8,#efe9d6);border:1px solid #e5dec8;border-radius:18px;margin:0 0 12px;padding:10px 20px;min-height:162px;box-shadow:inset 0 1px 0 #fffaf0}
+.wardrobe-preview>.pet-portrait{width:176px;min-height:0;max-width:46%;flex-shrink:0;margin:0;cursor:grab;touch-action:none}
 .wardrobe-preview>.pet-portrait:active{cursor:grabbing}
-.wardrobe-preview strong,.wardrobe-preview small{display:block}.wardrobe-preview strong{font-size:15px;margin:9px 0}.wardrobe-preview small{font-size:11px;color:#858675;line-height:1.7}
-.outfit-tuner{background:#faf8ef;border:1px solid #e3dec9;border-radius:14px;padding:12px 14px;margin:0 0 18px}
+.wardrobe-preview strong,.wardrobe-preview small{display:block}.wardrobe-preview strong{font-size:15px;margin:8px 0;color:#3f3528}.wardrobe-preview small{font-size:11px;color:#7f7a68;line-height:1.7}
+
+.lookbook-bar{background:#f7f4e8;border:1px solid #e4dec8;border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.lookbook-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.lookbook-head strong{font-size:12.5px;color:#4a5e48}
+.lookbook-save-group{display:flex;align-items:center;gap:6px}
+.lookbook-save-group input{width:148px;padding:5px 9px;font-size:12px;border:1px solid #d7d2be;border-radius:8px;background:#fffef9;color:#41503e}
+.lookbook-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.lookbook-pill{display:inline-flex;align-items:center;gap:2px;background:#fffdf7;border:1px solid #d5dec7;border-radius:99px;padding:2px 6px 2px 10px}
+.lookbook-pill .text-btn{font-size:11.5px;padding:2px 4px;min-height:24px}
+.preset-del{border:0;background:transparent;color:#998a76;cursor:pointer;font-size:14px;line-height:1;padding:2px 5px;border-radius:50%}
+.preset-del:hover{background:#f0e6d8;color:#7a4b3a}
+
+.atelier-drawer-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px dashed #e2dcc8}
+
+.outfit-tuner{background:#faf8ef;border:1px solid #e3dec9;border-radius:14px;padding:12px 14px;margin:0 0 14px}
 .outfit-tuner.empty-tuner{padding:10px 14px;color:#7f8672;font-size:12px}
 .tuner-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 .tuner-head strong{font-size:12.5px;color:#3d5844}
 .tuner-slot-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+
+/* Regional Natural Dye Swatches */
+.dye-palette-row{display:flex;flex-direction:column;gap:6px;margin:0 0 12px;padding:8px 10px;background:#f3efe1;border-radius:10px}
+.dye-label{font-size:11px;font-weight:600;color:#625846}
+.dye-swatches{display:flex;flex-wrap:wrap;gap:6px}
+.dye-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:99px;border:1px solid #d8d1bc;background:#fffef9;color:#4f493b;font-size:11px;cursor:pointer;transition:transform .15s,border-color .15s}
+.dye-chip:hover:not(:disabled){transform:translateY(-1px);border-color:#8a9c78}
+.dye-chip.active{border-color:#4e7358;background:#eaf2e5;color:#2f523a;font-weight:600;box-shadow:inset 0 0 0 1px #4e7358}
+.dye-chip.locked{opacity:.52;border-style:dashed;cursor:default}
+.dye-dot{width:11px;height:11px;border-radius:50%;border:1px solid #55382844;display:inline-block;flex-shrink:0}
+.dye-tone-original .dye-dot{background:#e6cbb0}
+.dye-tone-matcha .dye-dot{background:#92b889}
+.dye-tone-ochre .dye-dot{background:#d48362}
+.dye-tone-lapis .dye-dot{background:#5c84b5}
+.dye-tone-aurora .dye-dot{background:#7dcbbd}
+.dye-tone-rosewood .dye-dot{background:#de8fa0}
+.dye-tone-amber .dye-dot{background:#d69d5c}
+.dye-tone-starlight .dye-dot{background:#a790cf}
+
+.heirloom-choice:not(.locked){background:linear-gradient(160deg,#fffdf4,#f8efda);border-color:#d8be84}
+
 .tuner-sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
 .tuner-sliders label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#626b58}
 .tuner-sliders label span{display:flex;justify-content:space-between}
 .tuner-sliders label b{color:#355640;font-weight:600}
 .tuner-sliders input[type="range"]{width:100%;margin:0;accent-color:#538268;min-height:22px}
 .tuner-hint{display:block;font-size:11px;color:#848a76;margin-top:8px}
+
+/* Care Moment Animations (CSP-clean without inline styles) */
 .pet-moment{width:min(100%,310px);position:relative;margin:0 auto;isolation:isolate}
 .pet-moment::before{content:"";display:block;padding-top:100%}
 .pet-moment .pet-portrait{width:100%;max-width:none;min-height:0;margin:0}.pet-moment .pet-assembly{width:100%;margin:0}
 .moment-before,.moment-after,.moment-bites,.moment-crack,.moment-shells,.moment-sparks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .moment-after{z-index:2}.moment-before{z-index:3}.moment-bites,.moment-crack,.moment-shells,.moment-sparks{z-index:4;overflow:visible}
 .moment-halo{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(ellipse,#eee7c8a6,transparent 70%);z-index:0}
-.moment-spark{opacity:0;transform-box:fill-box;transform-origin:center;animation:care-spark 1.5s ease-out var(--spark-delay) 1 both}
+.moment-spark{opacity:0;transform-box:fill-box;transform-origin:center;animation:care-spark 1.5s ease-out 0ms 1 both}
+.spark-1{animation-delay:90ms}.spark-2{animation-delay:180ms}.spark-3{animation-delay:270ms}.spark-4{animation-delay:360ms}
 .moment-spark>path{stroke:none}.moment-heart{position:absolute;width:25px;height:25px;right:22%;top:33%;z-index:5;opacity:0;animation:care-heart 1.9s ease-out 1.3s 1 both}
 .moment-dish{position:absolute;width:30%;right:4%;bottom:7%;z-index:3;animation:care-dish 2s ease-out 1 both}
-.moment-bite{opacity:0;animation:care-bite 1.2s cubic-bezier(.28,.14,.36,1) var(--bite-delay) 1 both}
+.moment-bite{opacity:0;animation:care-bite 1.2s cubic-bezier(.28,.14,.36,1) 0ms 1 both}
+.bite-slot-1 .moment-bite{animation-delay:430ms}.bite-slot-2 .moment-bite{animation-delay:860ms}
 .moment-feed .moment-after{transform-origin:50% 79%;animation:care-chew .44s ease-in-out .72s 3}
 .moment-warm .moment-after{animation:care-warm 2.4s ease-in-out 1}.moment-warm .moment-halo{animation:care-glow 2s ease-in-out 1}
 .moment-dress .moment-after{transform-origin:50% 80%;animation:care-dress 1.8s ease-in-out 1}
@@ -40,7 +81,7 @@
 .moment-hatch .moment-after{animation:care-hatch-in 2.5s cubic-bezier(.18,.67,.25,1) 1 both}
 .moment-hatch .moment-crack{animation:care-crack 1.65s ease-out 1 both}.moment-crack path{stroke-dasharray:330;stroke-dashoffset:330;animation:care-draw-crack 1.1s ease-out .25s 1 both}
 .moment-shells .shell-left{transform-origin:43% 70%;animation:care-shell-left 2.4s ease-out 1 both}.moment-shells .shell-right{transform-origin:57% 70%;animation:care-shell-right 2.4s ease-out 1 both}
-.moment-hatch .moment-spark{animation-delay:calc(1.2s + var(--spark-delay))}
+.moment-hatch .spark-0{animation-delay:1.2s}.moment-hatch .spark-1{animation-delay:1.29s}.moment-hatch .spark-2{animation-delay:1.38s}.moment-hatch .spark-3{animation-delay:1.47s}.moment-hatch .spark-4{animation-delay:1.56s}
 .moment-cocoon .moment-before,.moment-grow .moment-before{animation:care-old-form 1.4s ease-in-out 1 both}
 .moment-cocoon .moment-after,.moment-grow .moment-after{animation:care-new-form 1.8s ease-out 1 both}
 .moment-cocoon .moment-halo,.moment-grow .moment-halo{animation:care-glow 1.8s ease-in-out 1}
@@ -49,13 +90,42 @@
 .care-outcome{text-align:center;margin:8px 0 20px}.care-outcome strong{font-size:21px;letter-spacing:.02em;color:#45664e}.care-outcome p{font-size:12px;color:#7e8875;margin:8px 0 0}
 .care-unlocks{background:#f4f5ec;border-radius:14px;padding:13px 15px;margin-bottom:18px}.care-unlocks h3{font-size:12px;margin:0 0 10px;color:#748565}.care-unlocks>div{display:flex;gap:12px;overflow:auto}.care-unlocks span{flex:0 0 78px;text-align:center}.care-unlocks svg{width:62px;margin:auto}.care-unlocks small{display:block;font-size:10px;line-height:1.5;color:#68765e}
 .travel-pet-marker{position:absolute;bottom:6px;right:16px;width:85px;pointer-events:none}.travel-pet-marker .pet-portrait{min-height:0;margin:0}.travel-pet-marker small{display:block;text-align:center;font-size:9px;background:#fffaf0d9;color:#7d896d;border-radius:12px;margin-top:-10px;position:relative}.travel-pet-marker .pet-assembly{animation:care-travel-bob 2.7s ease-in-out 3}
+
+/* Living Wardrobe Secondary Accessory Motion & 3D Elliptical Saturn Orbit */
+.outfit-fx-float{transform-box:fill-box;transform-origin:center;animation:acc-float 3.8s ease-in-out infinite}
+.outfit-fx-orbit{transform-box:fill-box;transform-origin:center;animation:acc-orbit 5.2s ease-in-out infinite}
+.outfit-fx-orbit-front{animation:saturn-orbit-front 6.4s linear infinite}
+.outfit-fx-orbit-back{animation:saturn-orbit-back 6.4s linear infinite}
+.outfit-fx-flutter{transform-box:fill-box;transform-origin:center;animation:acc-flutter 2.9s ease-in-out infinite}
+.outfit-fx-cozy{transform-box:fill-box;transform-origin:bottom center;animation:acc-cozy 4.4s ease-in-out infinite}
+.outfit-fx-sway{transform-box:fill-box;transform-origin:bottom center;animation:acc-sway 3.6s ease-in-out infinite}
+@keyframes acc-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4.5px)}}
+@keyframes acc-orbit{0%,100%{transform:translate(-3px,1px) rotate(-4deg)}50%{transform:translate(3px,-2px) rotate(5deg)}}
+@keyframes saturn-orbit-front{
+ 0%{transform:translate(-138px,6px) scale(.86);opacity:1}
+ 25%{transform:translate(0,28px) scale(1.06);opacity:1}
+ 49.9%{transform:translate(138px,-6px) scale(.86);opacity:1}
+ 50%,99.9%{transform:translate(138px,-6px) scale(.86);opacity:0}
+ 100%{transform:translate(-138px,6px) scale(.86);opacity:1}
+}
+@keyframes saturn-orbit-back{
+ 0%,49.9%{transform:translate(138px,-6px) scale(.86);opacity:0}
+ 50%{transform:translate(138px,-6px) scale(.84);opacity:.92}
+ 75%{transform:translate(0,-30px) scale(.72);opacity:.85}
+ 99.9%{transform:translate(-138px,6px) scale(.84);opacity:.92}
+ 100%{transform:translate(-138px,6px) scale(.84);opacity:0}
+}
+@keyframes acc-flutter{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.94) translateY(-1.5px)}}
+@keyframes acc-cozy{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.035)}}
+@keyframes acc-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+
 @keyframes care-spark{0%,12%{opacity:0;scale:.5}40%{opacity:.8;scale:1}100%{opacity:0;scale:1.2}}
 @keyframes care-heart{0%{opacity:0;transform:translateY(8px) scale(.7)}35%{opacity:.8}100%{opacity:0;transform:translateY(-16px) scale(1)}}
 @keyframes care-dish{0%{opacity:0;transform:translateY(12px)}20%,80%{opacity:1;transform:none}100%{opacity:.8;transform:none}}
-@keyframes care-bite{0%,10%{opacity:0;transform:translate(409px,386px) scale(.8)}25%{opacity:1}70%{opacity:1;transform:translate(var(--to-x),var(--to-y)) scale(.75)}90%,100%{opacity:0;transform:translate(var(--to-x),var(--to-y)) scale(.2)}}
-@keyframes care-chew{0%,100%{transform:none}50%{transform:translateY(2px) scale(1.012,.988)}}
-@keyframes care-warm{0%,100%{transform:none}35%{transform:rotate(-2deg)}65%{transform:rotate(2deg)}}
-@keyframes care-dress{0%{transform:translateY(3px) scale(.97)}25%{transform:rotate(-3deg)}55%{transform:rotate(3deg)}80%,100%{transform:none}}
+@keyframes care-bite{0%,10%{opacity:0;transform:translate(155px,152px) scale(.8)}25%{opacity:1}70%{opacity:1;transform:translate(0,0) scale(.75)}90%,100%{opacity:0;transform:translate(0,0) scale(.2)}}
+@keyframes care-chew{0%,100%{opacity:1}50%{opacity:.97}}
+@keyframes care-warm{0%,100%{opacity:1}50%{opacity:.94}}
+@keyframes care-dress{0%{opacity:.82}100%{opacity:1}}
 @keyframes care-arrive{from{opacity:0;transform:translateY(15px) scale(.9)}to{opacity:1;transform:none}}
 @keyframes care-egg-out{0%,20%{opacity:1;transform:none}35%,55%{transform:rotate(-4deg)}45%,65%{transform:rotate(4deg)}80%{opacity:1;transform:scale(1.02)}100%{opacity:0;transform:scale(1.08)}}
 @keyframes care-hatch-in{0%,48%{opacity:0;transform:translateY(18px) scale(.75)}75%{opacity:1;transform:translateY(-3px) scale(1.02)}100%{opacity:1;transform:none}}
@@ -68,8 +138,10 @@
 @keyframes care-glow{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.3)}}
 @keyframes care-depart{0%,20%{opacity:1;transform:none}30%{transform:translate(12px,-3px) rotate(2deg)}45%{transform:translate(32px,0) rotate(-2deg)}60%{transform:translate(56px,-3px) rotate(2deg)}85%{opacity:.2}100%{opacity:0;transform:translateX(100px) scale(.8)}}
 @keyframes care-travel-bob{0%,100%{transform:none}50%{transform:translateY(-4px) rotate(2deg)}}
-@media(max-width:600px){.pet-moment{width:245px;max-width:100%}.pet-food-shelf{max-height:330px;gap:8px}.food-choice{padding:8px 10px;gap:9px}.food-choice-art{width:55px}.food-choice strong{font-size:12px}.food-choice small{font-size:10px}.wardrobe-preview{padding:5px 12px;min-height:120px;gap:8px}.wardrobe-preview>.pet-portrait{width:125px}.wardrobe-preview strong{font-size:12px}.wardrobe-preview small{font-size:10px}.care-outcome strong{font-size:18px}.care-unlocks{padding:10px 12px}.pet-use-illustration{width:125px}.travel-pet-marker{width:68px;right:10px}.pet-home .pet-buttons{gap:7px;flex-wrap:wrap}}
-@media(prefers-reduced-motion:reduce){.pet-moment *,.cottage-fx *,.travel-pet-marker .pet-assembly{animation:none!important;transition:none!important}.moment-before,.moment-crack,.moment-shells,.moment-bites,.moment-sparks,.moment-heart{display:none}.moment-after{opacity:1!important;transform:none!important}.food-choice,.cottage-souvenir{transition:none}.food-choice:hover:not(:disabled),.cottage-souvenir:hover{transform:none}}
+@keyframes shutter-flash-anim{0%{box-shadow:inset 0 0 0 220px #fffef6cc}100%{box-shadow:inset 0 0 0 1px #78664933}}
+
+@media(max-width:600px){.pet-moment{width:245px;max-width:100%}.pet-food-shelf{max-height:330px;gap:8px}.food-choice{padding:8px 10px;gap:9px}.food-choice-art{width:55px}.food-choice strong{font-size:12px}.food-choice small{font-size:10px}.wardrobe-preview{padding:8px 12px;min-height:124px;gap:8px}.wardrobe-preview>.pet-portrait{width:125px}.wardrobe-preview strong{font-size:12px}.wardrobe-preview small{font-size:10px}.lookbook-save-group input{width:112px}.care-outcome strong{font-size:18px}.care-unlocks{padding:10px 12px}.pet-use-illustration{width:125px}.travel-pet-marker{width:68px;right:10px}.pet-home .pet-buttons{gap:7px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.pet-moment *,.cottage-fx *,.travel-pet-marker .pet-assembly,.outfit-fx-float,.outfit-fx-orbit,.outfit-fx-orbit-front,.outfit-fx-orbit-back,.outfit-fx-flutter,.outfit-fx-cozy,.outfit-fx-sway,.curio-particles span,.pet-cheek-glow,.pet-cat-purr i,.cottage-stage-burst *,.cottage-polaroid{animation:none!important;transition:none!important}.outfit-fx-orbit-back{display:none}.moment-before,.moment-crack,.moment-shells,.moment-bites,.moment-sparks,.moment-heart{display:none}.moment-after{opacity:1!important;transform:none!important}.food-choice,.cottage-souvenir,.dye-chip{transition:none}.food-choice:hover:not(:disabled),.cottage-souvenir:hover,.dye-chip:hover:not(:disabled){transform:none}}
 
 .cottage-tabs {display:flex;align-items:center;gap:6px;margin:0 0 16px;border-bottom:1px solid #e2dac8}
 .cottage-tabs button {position:relative;border:0;background:transparent;color:#6e715e;padding:10px 16px 14px;min-height:44px;font:inherit;font-weight:600}
@@ -77,11 +149,14 @@
 .cottage-tabs button[aria-pressed="true"]::after {content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:3px;border-radius:3px;background:#538268}
 .cottage-home {background:#fffdf6;border-color:#e7ddc9}
 .cottage-home .pet-main {grid-template-columns:minmax(0,1.45fr) minmax(220px,1fr);gap:clamp(20px,4vw,48px);margin:14px 0 0}
-.cottage-scene {position:relative;isolation:isolate;aspect-ratio:1.53;overflow:hidden;border-radius:12px;background:#e8d5a8 url('./pets/window-cottage.webp') center / cover no-repeat;box-shadow:inset 0 0 0 1px #78664933;transition:filter .35s}
-.cottage-scene.theme-blossom {box-shadow:inset 0 0 42px #f7cbd455,inset 0 0 0 1px #78664933}
+.cottage-scene {position:relative;isolation:isolate;aspect-ratio:1160/773;overflow:hidden;border-radius:12px;background:#e8d5a8 url('./pets/window-cottage.webp') center / 100% 100% no-repeat;box-shadow:inset 0 0 0 1px #78664933;transition:filter .35s}
+.cottage-scene.shutter-flash {animation:shutter-flash-anim .45s ease-out 1}
+.cottage-scene.theme-blossom,.cottage-scene.theme-kyoto_maple {box-shadow:inset 0 0 42px #f7cbd455,inset 0 0 0 1px #78664933}
 .cottage-scene.theme-rain {filter:saturate(.94) hue-rotate(-6deg);box-shadow:inset 0 0 48px #8db2bd55,inset 0 0 0 1px #78664933}
-.cottage-scene.theme-starlight {filter:brightness(.9) contrast(1.04);box-shadow:inset 0 28px 65px #22304c88,inset 0 -20px 40px #f6c96c38,inset 0 0 0 1px #4c465755}
-.cottage-fx {position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.cottage-scene.theme-starlight,.cottage-scene.theme-silk_moon,.cottage-scene.theme-aurora_fjord {filter:brightness(.93) contrast(1.03);box-shadow:inset 0 28px 65px #22304c77,inset 0 -20px 40px #f6c96c38,inset 0 0 0 1px #4c465755}
+.cottage-window-view {position:absolute;top:0;left:32.8%;width:43.5%;height:45.4%;object-fit:cover;pointer-events:none;z-index:0}
+.cottage-window-fg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;display:block}
+.cottage-fx {position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
 .cottage-fx-blossom span {position:absolute;width:10px;height:7px;background:#f7c6cf;border-radius:60% 40% 60% 40%;opacity:.82;top:16%;left:42%;animation:petal-float 7s ease-in-out infinite}
 .cottage-fx-blossom span:nth-child(2){top:24%;left:56%;width:8px;animation-delay:2.1s}
 .cottage-fx-blossom span:nth-child(3){top:12%;left:63%;width:9px;animation-delay:4.2s}
@@ -90,17 +165,60 @@
 .cottage-fx-starlight span:nth-child(2){top:18%;left:58%;font-size:11px;animation-delay:1.2s}
 .cottage-fx-starlight span:nth-child(3){top:9%;left:52%;font-size:10px;animation-delay:2.4s}
 @keyframes petal-float{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(-18px,26px) rotate(38deg)}}
-.cottage-shelf-items {position:absolute;inset:0;pointer-events:none;z-index:2}
-.cottage-souvenir {position:absolute;width:9.5%;max-width:42px;pointer-events:auto;filter:drop-shadow(0 3px 3px #3f2f1c4d);transition:transform .2s}
-.cottage-souvenir:hover {transform:translateY(-3px) scale(1.1)}
+.cottage-shelf-items {position:absolute;inset:0;pointer-events:none;z-index:3}
+.cottage-souvenir {position:absolute;width:9.2%;max-width:46px;padding:0;border:0;background:transparent;cursor:pointer;pointer-events:auto;filter:drop-shadow(0 3px 3px #3f2f1c52);transition:transform .2s}
+.cottage-souvenir:hover {transform:translateY(-3px) scale(1.12)}
+.cottage-souvenir:focus-visible {outline:2px solid #538268;border-radius:8px}
 .cottage-souvenir .keepsake-icon {width:100%;height:auto;display:block}
-.cottage-souvenir.pos-0 {left:4.2%;bottom:48.5%}
-.cottage-souvenir.pos-1 {right:7.5%;bottom:57.5%}
-.cottage-souvenir.pos-2 {right:6.5%;bottom:15%}
-.cottage-pet {position:absolute;bottom:8%;left:30%;width:40%;padding:0;border:0;background:none;border-radius:45%;filter:drop-shadow(0 5px 3px #47372142);touch-action:manipulation;z-index:3}
+.curio-particles {position:absolute;inset:-24px -10px auto -10px;height:28px;pointer-events:none;font-style:normal}
+.curio-particles span {position:absolute;bottom:0;left:22%;font-size:11px;color:#fff8dc;text-shadow:0 1px 4px #523b22aa;opacity:0}
+.curio-particles span:nth-child(2){left:52%;font-size:10px}
+.curio-particles span:nth-child(3){left:74%;font-size:11px}
+.cottage-souvenir.curio-burst .curio-particles span {animation:curio-float-up .95s ease-out 1}
+.cottage-souvenir.curio-burst .curio-particles span:nth-child(2){animation-delay:.12s}
+.cottage-souvenir.curio-burst .curio-particles span:nth-child(3){animation-delay:.24s}
+@keyframes curio-float-up{0%{opacity:0;transform:translateY(4px) scale(.7)}30%{opacity:1}100%{opacity:0;transform:translateY(-22px) scale(1.1)}}
+.cottage-souvenir.pos-0 {left:18.6%;bottom:61.2%}
+.cottage-souvenir.pos-1 {left:63.8%;bottom:53.6%}
+.cottage-souvenir.pos-2 {right:22.8%;bottom:35.8%}
+.cottage-pet {position:absolute;bottom:8%;left:30%;width:40%;padding:0;border:0;background:none;border-radius:45%;filter:drop-shadow(0 5px 3px #47372142);touch-action:manipulation;z-index:4}
+
+/* Multiply Contact Shadows, Firefly Cheek Illumination & Interactive Stage Theatrics */
+.acc-contact-shadow {mix-blend-mode:multiply}
+.pet-cheek-glow {position:absolute;left:18%;top:28%;width:44%;height:34%;border-radius:50%;background:radial-gradient(circle,#ffe48875 0%,#f7b95528 55%,transparent 75%);mix-blend-mode:screen;pointer-events:none;z-index:5;animation:cheek-lantern-glow 3.4s ease-in-out infinite}
+@keyframes cheek-lantern-glow{0%,100%{opacity:.48;transform:scale(.95)}50%{opacity:.95;transform:scale(1.08)}}
+.pet-cat-purr {position:absolute;left:12%;bottom:24%;width:44px;height:44px;pointer-events:none;z-index:7}
+.pet-cat-purr i {position:absolute;bottom:0;left:0;font-style:normal;font-size:11px;font-weight:600;color:#8c6849;text-shadow:0 1px 2px #fffaf0;opacity:0;animation:cat-purr-rise 4.2s ease-in-out infinite}
+.pet-cat-purr i:nth-child(2){left:12px;font-size:12px;animation-delay:1.4s}
+.pet-cat-purr i:nth-child(3){left:6px;font-size:10px;color:#d97b73;animation-delay:2.8s}
+@keyframes cat-purr-rise{0%,15%{opacity:0;transform:translateY(2px) scale(.8)}45%{opacity:.85}85%,100%{opacity:0;transform:translate(8px,-22px) scale(1.05)}}
+.cottage-stage-burst {position:absolute;inset:0;pointer-events:none;z-index:5}
+.cottage-stage-burst.burst-notes span,.cottage-stage-burst.burst-droplets span,.cottage-stage-burst.burst-heart span {position:absolute;bottom:34%;left:44%;font-size:16px;color:#fff6c8;text-shadow:0 2px 5px #4e381faa;opacity:0;animation:stage-note-burst 1.25s ease-out 1}
+.cottage-stage-burst.burst-heart span {bottom:42%;left:54%;color:#f7b2ac;font-size:15px}
+.cottage-stage-burst.burst-heart span:nth-child(2){left:43%;bottom:46%;color:#ffe9a6;font-size:12px;animation-delay:.14s}
+.cottage-stage-burst.burst-notes span:nth-child(2){left:53%;animation-delay:.14s;font-size:18px}
+.cottage-stage-burst.burst-notes span:nth-child(3){left:38%;animation-delay:.28s;font-size:14px}
+.cottage-stage-burst.burst-droplets span {font-size:13px;animation-name:stage-drop-splash}
+.cottage-stage-burst.burst-droplets span:nth-child(2){left:56%;animation-delay:.08s}
+.cottage-stage-burst.burst-droplets span:nth-child(3){left:36%;animation-delay:.16s}
+.cottage-stage-burst.burst-droplets span:nth-child(4){left:50%;animation-delay:.22s;color:#e4f7ff}
+@keyframes stage-note-burst{0%{opacity:0;transform:translate(0,8px) scale(.7)}25%{opacity:1}100%{opacity:0;transform:translate(10px,-42px) rotate(12deg) scale(1.15)}}
+@keyframes stage-drop-splash{0%{opacity:0;transform:translate(0,0) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translate(-18px,18px) scale(1.05)}}
+.cottage-polaroid {position:absolute;top:10px;left:10px;width:86px;padding:5px 5px 7px;background:#fffdf8;border:1px solid #d8ceb8;border-radius:4px;box-shadow:0 6px 16px #34261638;transform:rotate(-5deg);animation:polaroid-pop 2.9s cubic-bezier(.2,.75,.3,1) 1 forwards}
+.cottage-polaroid .pet-portrait {width:100%;background:linear-gradient(145deg,#f4ebd7,#e5eedf);border-radius:2px}
+.cottage-polaroid span {display:block;margin-top:4px;font-size:8.5px;text-align:center;color:#66533b;font-weight:600;white-space:nowrap}
+@keyframes polaroid-pop{0%{opacity:0;transform:translateY(14px) rotate(-12deg) scale(.75)}14%,78%{opacity:1;transform:rotate(-5deg) scale(1)}100%{opacity:0;transform:translateY(-6px) rotate(-3deg) scale(.95)}}
+
+/* 7-Plane Paper-Doll Sandwich Z-Stack (with Pixel-Exact Paw & Ear Foreground Occluders) */
 .fitted-underlay {z-index:0}
-.pet-assembly>img {position:relative;z-index:1}
-.pet-assembly>.fitted-outfit:not(.fitted-underlay) {z-index:2}
+.pet-assembly>img:not(.pet-fg-mask) {position:relative;z-index:1}
+.fitted-garment {z-index:2}
+.pet-fg-mask {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+.pet-fg-paws {z-index:3}
+.fitted-fore {z-index:4}
+.pet-fg-ears {z-index:5}
+.fitted-companion {z-index:6}
+
 .active-set-strip,.wardrobe-sets {display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .set-pill {display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 9px;border-radius:99px;background:#eef3e6;border:1px solid #cad6ba;color:#3d5c43;font-weight:500}
 .cottage-theme-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 18px}
@@ -111,7 +229,7 @@
 button.cottage-pet {cursor:pointer}
 .cottage-pet:focus-visible {outline:3px solid #41735c;outline-offset:4px}
 .cottage-pet .pet-portrait {min-height:0;max-width:none;margin:0}
-.cottage-caption {position:absolute;left:50%;bottom:3%;transform:translateX(-50%);width:max-content;max-width:94%;padding:4px 11px;border:1px solid #b59a6c77;border-radius:16px;background:#fff9e8ef;color:#56482b;line-height:1.45;font-size:12px;text-align:center;pointer-events:none}
+.cottage-caption {position:absolute;left:50%;bottom:3%;transform:translateX(-50%);width:max-content;max-width:94%;padding:4px 11px;border:1px solid #b59a6c77;border-radius:16px;background:#fff9e8ef;color:#56482b;line-height:1.45;font-size:12px;text-align:center;pointer-events:none;z-index:4}
 .cottage-home .pet-buttons {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 18px}
 .cottage-home .pet-buttons button {min-height:44px}
 .cottage-letter {display:block;background:#f3eedc;color:#624d32;border:1px solid #dccdb1;border-radius:8px;padding:9px 12px;margin:8px 0 12px;font:inherit;text-align:left}
