@@ -36,9 +36,14 @@ const EGG_STYLES={
   'moss-dragon':{shell:'#efe8cf',edge:'#736d4b',pattern:'#8ba678',spiritShell:'#f3e4c6',spiritEdge:'#8c6d46',spiritPattern:'#d4a259',motif:'sprout'}
 };
 
+export function eggStyleFor(spirit=false,form='nuonuo-seal'){
+  const st=EGG_STYLES[form]||EGG_STYLES['nuonuo-seal'];
+  return {shell:spirit?st.spiritShell:st.shell,edge:spirit?st.spiritEdge:st.edge,pattern:spirit?st.spiritPattern:st.pattern};
+}
+
 export function eggPortrait(spirit=false,form='nuonuo-seal'){
   const st=EGG_STYLES[form]||EGG_STYLES['nuonuo-seal'];
-  const shell=spirit?st.spiritShell:st.shell,edge=spirit?st.spiritEdge:st.edge,pattern=spirit?st.spiritPattern:st.pattern;
+  const {shell,edge,pattern}=eggStyleFor(spirit,form);
   const label=stagesFor(form)[spirit?3:0].name;
   const emblem=st.motif==='leaf'
     ?`<path d="M256 205q32 10 24 44-24 14-44-10-4-24 20-34Z" fill="${pattern}"/><path d="M242 238q14-14 32-24" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round"/>`

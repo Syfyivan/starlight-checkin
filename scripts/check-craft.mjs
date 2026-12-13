@@ -336,8 +336,11 @@ if (/@keyframes\s+care-chew\s*\{[^}]*opacity:\s*\.9[0-9]\s*\}\s*\}/.test(careCss
 if (/@keyframes\s+care-warm\s*\{[^}]*opacity:\s*\.9[0-9]\s*\}\s*\}/.test(careCss)) {
   issues.push('pet-care.css: care-warm regressed to invisible opacity-only placeholder');
 }
-if (!careCss.includes('@keyframes rain-fall-near') || !careCss.includes('@keyframes glass-drop-slide')) {
-  issues.push('pet-care.css: cottage rain weather missing animated parallax layers / glass drops');
+if (!careCss.includes('@keyframes rain-streak-fall') || !careCss.includes('@keyframes glass-drop-slide')) {
+  issues.push('pet-care.css: cottage rain weather missing discrete falling rain streaks / glass drops');
+}
+if (/\.cottage-fx-rain[\s\S]{0,400}repeating-linear-gradient/.test(careCss)) {
+  issues.push('pet-care.css: cottage rain must use discrete streaks, not barber-pole repeating-linear-gradient');
 }
 const saturnFrontMatch = careCss.match(/@keyframes\s+saturn-orbit-front\s*\{([\s\S]*?)\n\}/);
 const saturnStops = saturnFrontMatch ? (saturnFrontMatch[1].match(/%/g) || []).length : 0;
