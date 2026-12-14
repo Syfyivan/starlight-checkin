@@ -366,7 +366,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .admin-grid,.rate-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .rate-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}
 dialog{border:1px solid #e3ead8;border-radius:18px;padding:0;width:540px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 56px);color:var(--ink);background:white;box-shadow:0 24px 80px #1c2d2826;overflow:auto}
-dialog::backdrop{background:#1e30275e;backdrop-filter:blur(3px)}
+dialog::backdrop{background:rgba(28,36,28,.44)}
 .dialog-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 24px;border-bottom:1px solid var(--line);background:#fff}
 .dialog-head h2{font-size:18px;font-weight:600}
 .dialog-close{font-size:24px;color:#9aae85;width:36px;height:36px;flex-shrink:0}
@@ -654,6 +654,11 @@ h1{font-family:var(--font-serif);font-size:26px;line-height:1.35;letter-spacing:
 .credit-readiness{background:var(--white)}
 .credit-help{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 2px}
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--white);box-shadow:var(--shadow-dialog)}
+dialog[open]{animation:dialog-paper-in .24s cubic-bezier(.22,.88,.32,1) both}
+dialog[open]::backdrop{animation:dialog-backdrop-in .2s ease-out both}
+@keyframes dialog-paper-in{from{opacity:0;transform:translateY(10px) scale(.975)}to{opacity:1;transform:none}}
+@keyframes dialog-backdrop-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){dialog[open],dialog[open]::backdrop{animation:none}}
 .dialog-head{background:var(--white);border-bottom-color:var(--line);padding:17px 22px}
 .dialog-head h2{font-family:var(--font-serif);font-size:18px;font-weight:600}
 .field input,.field select,.field textarea{border-color:var(--line-2);border-radius:7px;background:var(--white)}

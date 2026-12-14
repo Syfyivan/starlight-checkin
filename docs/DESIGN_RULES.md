@@ -125,8 +125,14 @@
    - 浮空、蜂鸟悬停、翅翼双拍轻颤、地面小伴等体积呼吸、头顶嫩芽阵风微晃须按物理惯性差异化设计；
    - 照料时刻（`pet-care.css` / `pet-care.js`）严禁仅靠 3% 透明度微闪糊弄（如旧版 `care-chew` / `care-warm`），必须具备像素标定真实嘴角（`ω`）的彩色手绘抛物线喂食弧线、咀嚼微弹、**只摇晃 `.pet-egg-shell` 蛋身而保持地面投影平贴不翘起**的暖蛋与破壳、按蛋体配色生成的同色蛋壳碎裂外飞（零空白断层、零蛋影残留与碎壳糊身）、换装春跃展演，且在非蛋态喜悦时刻启用 `happyPose` 让伙伴边吃边笑；未孵化蛋态点击小屋仅触发轻柔摇晃与暖星微光，禁止播放电吉他/相机等穿戴交互特效；
    - 所有动画须完整响应 `@media(prefers-reduced-motion:reduce)`，且保持零内联 `style=` 与零 `setInterval`/`requestAnimationFrame`（`pet-care.js` 保持纯声明式 CSS 动画）。
-4. **动画验收硬标准**
-   - 任何动画改动必须同时执行 **Web Animations API 精确时刻步进切片** 与 **真实实机实时录帧（不暂停时钟，覆盖连续点击、窗外雨丝、动态 APNG、喂食/换装/暖蛋/破壳弹窗）**，逐帧核对像素运动、帧零重启、无重影无断层与零控制台报错后方可放行。
+4. **GPU 合成零重排与性能红线（4× CPU 实测标准）**
+   - **严禁在行内 SVG `<g>` 节点上挂载持续性 CSS `transform` 动画**（Blink 无法 GPU 合成，会每帧在主线程触发整树 SVG Layout）；土星 3D 轨道与浮空/振翅/摇曳配饰必须独立拆层到 HTML 级 `<svg class="fitted-outfit ...">` 上，以 `translate3d(...)` 走纯 GPU 合成；
+   - **严禁在持续动画父容器（`.cottage-scene`、`.cottage-pet`）与全屏 `dialog::backdrop` 上叠加 `filter: drop-shadow`、`filter: blur` 或 `backdrop-filter: blur`**，并严禁使用 `body:has(#dialog[open])` 等根级 `:has()` 失效选择器；弹窗打开时通过 `body.modal-open` 暂停底层小屋动画；
+   - **衣橱/商城缩略图与移动层免跑 5 阶段 CPU `feTurbulence` 滤镜**（`artwork()` 默认 `flat: true`，保留主立绘与试衣镜纸纹），衣橱未切换分类采用按需懒水合（默认直达「头饰」分类，保留隐藏表单项确保提交完整），并用 `contain: layout style paint` 隔离试衣镜与小屋场景；
+   - **静态资源服务必须启用 `br/gzip` 压缩、内存有界文本缓存与 `ETag` / `304 Not Modified`**（同时将二进制图与 API 严控在 192MB 容器内存预算内）；
+   - 小屋点击伙伴采用 **迪士尼分层跟随与重叠动作**（按压微扁蓄力、3 套变奏欢呼跳、帽/围巾/随身道具错拍回弹、脚底落尘光环、手绘水彩 SVG 粒子与异步 `img.decode()` 零回流切帧）。
+5. **动画验收硬标准**
+   - 任何动画改动必须同时执行 **Web Animations API 精确时刻步进切片**、**真实实机实时录帧** 与 **4× CPU 限速帧率/重排/耗时基准实测**，逐帧核对像素运动、帧零重启、无重影无断层、零重排与零控制台报错后方可放行。
 
 ---
 

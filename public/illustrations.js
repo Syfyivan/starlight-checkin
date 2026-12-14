@@ -72,7 +72,7 @@ function shadeHex(hex,ratio){
   return '#'+[16,8,0].map(s=>Math.max(0,Math.min(255,ch(s))).toString(16).padStart(2,'0')).join('');
 }
 
-function makeDefs(id,kind,dye='original'){
+function makeDefs(id,kind,dye='original',flat=false){
   const base=DEFAULT_PALETTES[kind]||DEFAULT_PALETTES.star;
   const d=NATURAL_DYES[dye];
   const p1=d?.primary?shadeHex(d.primary,.38):base[0];
@@ -81,7 +81,8 @@ function makeDefs(id,kind,dye='original'){
   const s1=d?.secondary||base[3];
   const s2=d?.accent||base[4];
   const hi=base[5]||'#fffdf7';
-  return `<defs><linearGradient id="${id}p" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${p1}"/><stop offset="56%" stop-color="${p2}"/><stop offset="100%" stop-color="${p3}"/></linearGradient><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${s1}"/><stop offset="100%" stop-color="${s2}"/></linearGradient><radialGradient id="${id}g" cx="36%" cy="30%" r="66%"><stop offset="0%" stop-color="${hi}" stop-opacity=".95"/><stop offset="100%" stop-color="${p2}" stop-opacity="0"/></radialGradient><filter id="${id}w" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.75" xChannelSelector="R" yChannelSelector="G" result="w"/><feColorMatrix in="n" type="matrix" values="0.16 0 0 0 0.91 0 0.15 0 0 0.91 0 0 0.13 0 0.90 0 0 0 0 1" result="t"/><feBlend in="w" in2="t" mode="multiply" result="b"/><feComposite in="b" in2="w" operator="in"/></filter></defs>`;
+  const flt=flat?'':`<filter id="${id}w" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.75" xChannelSelector="R" yChannelSelector="G" result="w"/><feColorMatrix in="n" type="matrix" values="0.16 0 0 0 0.91 0 0.15 0 0 0.91 0 0 0.13 0 0.90 0 0 0 0 1" result="t"/><feBlend in="w" in2="t" mode="multiply" result="b"/><feComposite in="b" in2="w" operator="in"/></filter>`;
+  return `<defs><linearGradient id="${id}p" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${p1}"/><stop offset="56%" stop-color="${p2}"/><stop offset="100%" stop-color="${p3}"/></linearGradient><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${s1}"/><stop offset="100%" stop-color="${s2}"/></linearGradient><radialGradient id="${id}g" cx="36%" cy="30%" r="66%"><stop offset="0%" stop-color="${hi}" stop-opacity=".95"/><stop offset="100%" stop-color="${p2}" stop-opacity="0"/></radialGradient>${flt}</defs>`;
 }
 
 export function ornament(kind,opts={}){
@@ -89,7 +90,8 @@ export function ornament(kind,opts={}){
   const dye=opts.dye||'original';
   const part=opts.part||'full';
   const earClear=!!opts.earClearance;
-  const defs=makeDefs(id,kind,dye);
+  const flat=!!opts.flat||part==='back';
+  const defs=makeDefs(id,kind,dye,flat);
   const P=`url(#${id}p)`,S=`url(#${id}s)`,G=`url(#${id}g)`;
 
   // Rear halo / back-brim layer rendered behind the pet portrait for true 3D wrap-around depth
@@ -110,7 +112,7 @@ export function ornament(kind,opts={}){
       aurora_cloak:`<path class="acc-contact-shadow" d="M8 49Q50 63 92 49L89 56Q50 69 11 56Z" fill="#593a24" opacity=".13" stroke="none"/><path d="M6 46Q50 58 94 46" fill="none" stroke="${S}" stroke-width="3.4"/><path d="M6 46Q50 58 94 46" fill="none" stroke="${INK}" stroke-width="1.6"/><path d="m50 49.5 5.2 6.8L50 63l-5.2-6.7Z" fill="${P}" stroke="${INK}" stroke-width="1.6"/><circle cx="48.6" cy="54.5" r="1.7" fill="#ffffff" stroke="none"/>`,
       celestial_shawl:`<path d="M8 46Q50 58 92 46" fill="none" stroke="${S}" stroke-width="3"/><path d="M8 46Q50 58 92 46" fill="none" stroke="${INK}" stroke-width="1.5"/><circle cx="50" cy="55" r="5.4" fill="${P}" stroke="${INK}" stroke-width="1.5"/><circle cx="50" cy="55" r="2.2" fill="#fff8dc" stroke="none"/>`
     };
-    return clasps[kind]?`<g stroke-linejoin="round" stroke-linecap="round">${defs}<g filter="url(#${id}w)">${clasps[kind]}</g></g>`:'';
+    return clasps[kind]?`<g stroke-linejoin="round" stroke-linecap="round">${defs}${flat?clasps[kind]:`<g filter="url(#${id}w)">${clasps[kind]}</g>`}</g>`:'';
   }
 
   const shapes={
@@ -217,7 +219,7 @@ export function ornament(kind,opts={}){
     :['scarf','sailor','collar','raincoat','andean_poncho','shell_lei','pearls'].includes(normalized)
     ?'<path class="acc-contact-shadow" d="M8 50Q50 68 92 50L89 58Q50 75 11 58Z" fill="#593a24" opacity=".16" stroke="none"/>':'';
   const body=(shapes[normalized]||shapes.star).replaceAll('fill="#4a3122"','class="acc-contact-shadow" fill="#593a24"');
-  return `<g stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">${defs}${brimCast}<g filter="url(#${id}w)">${body}</g></g>`;
+  return `<g stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">${defs}${brimCast}${flat?body:`<g filter="url(#${id}w)">${body}</g>`}</g>`;
 }
 
 export function silhouette(kind='outfit'){
@@ -273,6 +275,6 @@ export function artwork(kind='gift',className='',opts={}){
     tent:`<path d="m100 32 72 100H28Z" fill="url(#${n}c)" stroke="${K}"/><path d="m100 32 34 100H66Z" fill="#f7edd2" stroke="${K}" stroke-width="1.4"/><path d="m100 68 22 64H78Z" fill="#6f8474" stroke="${K}" stroke-width="1.3"/><path d="m28 132-8 6m152-6 8 6M100 32V21" stroke="${K}" stroke-width="2"/>`,
     lantern:`<path d="M84 50c-16-28 48-28 32 0" fill="none" stroke="${K}" stroke-width="3.2"/><rect x="66" y="54" width="68" height="68" rx="4" fill="#f5e3ad" stroke="${K}"/><path d="M82 54v68m36-68v68" stroke="#b99f68" stroke-width="1.8"/><rect x="60" y="48" width="80" height="12" rx="3" fill="url(#${n}g)" stroke="${K}"/><rect x="60" y="118" width="80" height="12" rx="3" fill="url(#${n}g)" stroke="${K}"/><path d="M100 106c-14-11-3-26 0-31 3 5 14 20 0 31Z" fill="#e5a755" stroke="${K}" stroke-width="1.2"/><path d="M100 101c-6-5-1-12 0-15 1 3 6 10 0 15Z" fill="#fff7da" stroke="none"/>`
   };
-  const inner=OUTFIT_ART_KEYS.includes(kind)?'<g transform="translate(36 12) scale(1.28)">'+ornament(kind,opts)+'</g>':art[kind]||gift;
+  const inner=OUTFIT_ART_KEYS.includes(kind)?'<g transform="translate(36 12) scale(1.28)">'+ornament(kind,{flat:true,...opts})+'</g>':art[kind]||gift;
   return '<svg class="reward-illustration '+className+'" viewBox="0 0 200 160" aria-hidden="true">'+defs+'<ellipse cx="100" cy="138" rx="52" ry="4.5" fill="#5e523a" opacity=".09"/><g stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75">'+inner+'</g></svg>';
 }

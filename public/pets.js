@@ -163,7 +163,7 @@ function resolveAnchor(form,fit,item){
  return {anchor:fit[key]||fit[item.slot]||fit.chest,artKey:a};
 }
 
-function renderAccessory(form,stage,fit,effect,userT,dye='original',staticPose=false){
+function renderAccessory(form,stage,fit,effect,userT,dye='original',staticPose=false,small=false){
  const item=resolveWearable(effect);
  if(!item||item.ready===false)return null;
  const {anchor:a,artKey}=resolveAnchor(form,fit,item);
@@ -178,15 +178,17 @@ function renderAccessory(form,stage,fit,effect,userT,dye='original',staticPose=f
  const rotPart=rot?` rotate(${rot})`:'';
  const slot=item.slot||'neck';
  const fxCls=motionClassFor(artKey,staticPose);
- const opts={dye:dye||'original',earClearance:!!fit.earClear};
- // True 3D elliptical orbit for Saturn: wide collar/chest orbit clear of face & eyes!
+ // Small thumbnails and GPU-animated accessory layers skip 5-stage CPU feTurbulence filters while keeping watercolor gradients
+ const opts={dye:dye||'original',earClearance:!!fit.earClear,flat:!!small||!!fxCls};
+ // True 3D elliptical Saturn orbit lifted onto GPU-composited HTML <svg> layers (0 main-thread SVG layouts per frame!)
  if(artKey==='planet'&&!staticPose){
   const ocx=Math.round(((fit.neck?.[0]||251)+dx)*10)/10;
   const ocy=Math.round(((fit.neck?.[1]||282)+18+dy)*10)/10;
   const oScale=Math.round(1.04*mult*1000)/1000;
-  const frontPlanet=`<g data-outfit-slot="companion" transform="translate(${ocx} ${ocy}) scale(${oScale})"><g class="outfit-fx-orbit-front"><g transform="translate(-50 -50)">${ornament('planet',opts)}</g></g></g>`;
-  const backPlanet=`<g data-outfit-back="companion" transform="translate(${ocx} ${ocy}) scale(${oScale})"><g class="outfit-fx-orbit-back"><g transform="translate(-50 -50)">${ornament('planet',opts)}</g></g></g>`;
-  return {slot,plane:'companion',backSvg:backPlanet,svg:frontPlanet};
+  const planetArt=ornament('planet',{...opts,flat:true});
+  const frontSvg=`<svg class="fitted-outfit fitted-companion fitted-orbit-layer outfit-fx-orbit-front" viewBox="0 0 512 512" aria-hidden="true"><g data-outfit-slot="companion" transform="translate(${ocx} ${ocy}) scale(${oScale})"><g transform="translate(-50 -50)">${planetArt}</g></g></svg>`;
+  const backSvg=`<svg class="fitted-outfit fitted-underlay fitted-orbit-layer outfit-fx-orbit-back" viewBox="0 0 512 512" aria-hidden="true"><g data-outfit-back="companion" transform="translate(${ocx} ${ocy}) scale(${oScale})"><g transform="translate(-50 -50)">${planetArt}</g></g></svg>`;
+  return {slot,plane:'orbit',fxCls:'',frontSvg,backSvg};
  }
  const backArt=item.layer!=='under'?ornament(artKey,{...opts,part:'back'}):'';
  const backSvg=backArt?`<g data-outfit-back="${slot}" transform="translate(${cx} ${cy})${rotPart} scale(${scale}) translate(-50 -50)">${backArt}</g>`:'';
@@ -195,9 +197,9 @@ function renderAccessory(form,stage,fit,effect,userT,dye='original',staticPose=f
  const claspScale=Math.round((nk[2]/100)*mult*1000)/1000;
  const claspSvg=claspArt?`<g data-outfit-clasp="${slot}" transform="translate(${Math.round((nk[0]+dx)*10)/10} ${Math.round((nk[1]+dy)*10)/10}) scale(${claspScale}) translate(-50 -50)">${claspArt}</g>`:'';
  const mainInner=ornament(artKey,opts);
- const mainSvg=`<g data-outfit-slot="${slot}" transform="translate(${cx} ${cy})${rotPart} scale(${scale}) translate(-50 -50)">${fxCls?`<g class="${fxCls}">${mainInner}</g>`:mainInner}</g>`;
+ const mainSvg=`<g data-outfit-slot="${slot}" transform="translate(${cx} ${cy})${rotPart} scale(${scale}) translate(-50 -50)">${mainInner}</g>`;
  const plane=item.layer==='under'?'under':artKey==='bow'?'fore':slot==='neck'?'garment':slot==='companion'?'companion':'fore';
- return {slot,plane,backSvg,claspSvg,svg:mainSvg};
+ return {slot,plane,fxCls,backSvg,claspSvg,svg:mainSvg};
 }
 
 export function petPortrait(p,{form=p.form,small=false,locked=false,staticPose=false,liveIdle=false,happyPose=false}={}){
@@ -210,22 +212,34 @@ export function petPortrait(p,{form=p.form,small=false,locked=false,staticPose=f
  const eq=normalizeEquipped({...p,level:p.level??10});
  const transforms=p.transforms&&typeof p.transforms==='object'?p.transforms:{};
  const slotDyes=p.slotDyes&&typeof p.slotDyes==='object'?p.slotDyes:{};
- const parts=OUTFIT_SLOTS.map(([slot])=>eq[slot]?renderAccessory(safe,stage,fit,eq[slot],transforms[slot],slotDyes[slot],small||staticPose):null).filter(Boolean);
- const under=[...parts.filter(x=>x.plane==='under').map(x=>x.svg),...parts.map(x=>x.backSvg).filter(Boolean)].join('');
+ const parts=OUTFIT_SLOTS.map(([slot])=>eq[slot]?renderAccessory(safe,stage,fit,eq[slot],transforms[slot],slotDyes[slot],small||staticPose,small):null).filter(Boolean);
+ const orbitPart=parts.find(x=>x.plane==='orbit');
+ const underStatic=[...parts.filter(x=>x.plane==='under'&&!x.fxCls).map(x=>x.svg),...parts.filter(x=>x.plane!=='orbit').map(x=>x.backSvg).filter(Boolean)].join('');
+ const underAnimParts=parts.filter(x=>x.plane==='under'&&x.fxCls);
+ const underStaticSvg=underStatic?`<svg class="fitted-outfit fitted-underlay" viewBox="0 0 512 512" aria-hidden="true">${underStatic}</svg>`:'';
+ const underAnimSvg=underAnimParts.length?`<svg class="fitted-outfit fitted-underlay ${underAnimParts[0].fxCls}" viewBox="0 0 512 512" aria-hidden="true">${underAnimParts.map(x=>x.svg).join('')}</svg>`:'';
+ const orbitBackSvg=orbitPart?.backSvg||'';
  const garment=[...parts.filter(x=>x.plane==='garment').map(x=>x.svg),...parts.map(x=>x.claspSvg).filter(Boolean)].join('');
- const fore=parts.filter(x=>x.plane==='fore').map(x=>x.svg).join('');
- const comp=parts.filter(x=>x.plane==='companion').map(x=>x.svg).join('');
- const underSvg=under?`<svg class="fitted-outfit fitted-underlay" viewBox="0 0 512 512" aria-hidden="true">${under}</svg>`:'';
- const garmentSvg=garment?`<svg class="fitted-outfit fitted-garment" viewBox="0 0 512 512" aria-hidden="true">${garment}</svg>`:'';
- const pawMaskImg=garment&&fit.pawMask?`<img class="pet-fg-mask pet-fg-paws" src="pets/${safe}/${stage}-paws.png" alt="" width="512" height="512" aria-hidden="true">`:'';
- const foreSvg=fore?`<svg class="fitted-outfit fitted-fore" viewBox="0 0 512 512" aria-hidden="true">${fore}</svg>`:'';
- const earMaskImg=!happyPose&&['pet_straw','pet_witch','pet_knit'].includes(eq.head)&&fit.earMask?`<img class="pet-fg-mask pet-fg-ears" src="pets/${safe}/${stage}-ears.png" alt="" width="512" height="512" aria-hidden="true">`:'';
- const compSvg=comp?`<svg class="fitted-outfit fitted-companion" viewBox="0 0 512 512" aria-hidden="true">${comp}</svg>`:'';
+ const garmentSvg=garment?`<svg class="fitted-outfit fitted-garment fitted-neck-layer" viewBox="0 0 512 512" aria-hidden="true">${garment}</svg>`:'';
+ const pawMaskImg=garment&&fit.pawMask?`<img class="pet-fg-mask pet-fg-paws" src="pets/${safe}/${stage}-paws.png" alt="" width="512" height="512" decoding="async" aria-hidden="true">`:'';
+ const headParts=parts.filter(x=>x.plane==='fore'&&x.slot==='head');
+ const bodyParts=parts.filter(x=>x.plane==='fore'&&x.slot!=='head');
+ const headFx=headParts.find(x=>x.fxCls)?.fxCls||'';
+ const headForeSvg=headParts.length?`<svg class="fitted-outfit fitted-fore fitted-head-layer${headFx?' '+headFx:''}" viewBox="0 0 512 512" aria-hidden="true">${headParts.map(x=>x.svg).join('')}</svg>`:'';
+ const bodyForeSvg=bodyParts.length?`<svg class="fitted-outfit fitted-fore fitted-body-layer" viewBox="0 0 512 512" aria-hidden="true">${bodyParts.map(x=>x.svg).join('')}</svg>`:'';
+ const earMaskImg=!happyPose&&['pet_straw','pet_witch','pet_knit'].includes(eq.head)&&fit.earMask?`<img class="pet-fg-mask pet-fg-ears" src="pets/${safe}/${stage}-ears.png" alt="" width="512" height="512" decoding="async" aria-hidden="true">`:'';
+ const compParts=parts.filter(x=>x.plane==='companion');
+ const compFx=compParts.find(x=>x.fxCls)?.fxCls||'';
+ const compSvg=compParts.length?`<svg class="fitted-outfit fitted-companion${compFx?' '+compFx:''}" viewBox="0 0 512 512" aria-hidden="true">${compParts.map(x=>x.svg).join('')}</svg>`:'';
+ const orbitFrontSvg=orbitPart?.frontSvg||'';
  const cheekGlow=(!small&&!staticPose&&(eq.companion==='pet_firefly'||eq.companion==='heirloom_lotus_lantern'))?'<span class="pet-cheek-glow" aria-hidden="true"></span>':'';
  const catPurr=(!small&&!staticPose&&eq.companion==='pet_cat')?'<span class="pet-cat-purr" aria-hidden="true"><i>z</i><i>Z</i><i>♡</i></span>':'';
+ const landRing=liveIdle?'<span class="pet-land-ring" aria-hidden="true"></span>':'';
  const imgFile=happyPose?`${stage}-happy-animated.png`:liveIdle?`${stage}-idle-animated.png`:`${stage}.png`;
+ const imgLoad=liveIdle?'fetchpriority="high" decoding="async"':'loading="lazy" decoding="async"';
  const liveAttrs=liveIdle?` class="pet-base-img" data-idle-src="pets/${safe}/${stage}-idle-animated.png" data-happy-src="pets/${safe}/${stage}-happy-animated.png"`:'';
- return `<div class="pet-portrait ${small?'pet-small':''}"><div class="pet-assembly">${underSvg}<img${liveAttrs} src="pets/${safe}/${imgFile}" alt="成长小伙伴${parts.length?'，已穿戴配饰':''}" width="512" height="512" loading="lazy">${cheekGlow}${garmentSvg}${pawMaskImg}${foreSvg}${earMaskImg}${compSvg}${catPurr}</div></div>`;
+ const animEarsCls=liveIdle&&(safe==='cloud-fox'||safe==='pocket-glider')?' has-animated-ears':'';
+ return `<div class="pet-portrait ${small?'pet-small':''}">${landRing}<div class="pet-assembly${animEarsCls}">${orbitBackSvg}${underStaticSvg}${underAnimSvg}<img${liveAttrs} src="pets/${safe}/${imgFile}" alt="成长小伙伴${parts.length?'，已穿戴配饰':''}" width="512" height="512" ${imgLoad}>${cheekGlow}${garmentSvg}${pawMaskImg}${headForeSvg}${bodyForeSvg}${earMaskImg}${compSvg}${orbitFrontSvg}${catPurr}</div></div>`;
 }
 
 export function wardrobePreview(p,form=p.form,outfitOrEquipped=p.equipped||p.outfit,transforms=p.transforms||{},slotDyes=p.slotDyes||{}){
@@ -268,13 +282,14 @@ function cottageWindowScene(theme='sunny'){
 
 function cottageAtmosphere(theme='sunny'){
  const {view,fg}=cottageWindowScene(theme);
- if(theme==='blossom')return view+fg+'<div class="cottage-fx cottage-fx-blossom" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>';
- if(theme==='kyoto_maple')return view+fg+'<div class="cottage-fx cottage-fx-maple" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>';
- if(theme==='rain')return view+'<div class="cottage-fx cottage-fx-outdoor cottage-fx-rain" aria-hidden="true">'+'<i class="rd"></i>'.repeat(18)+'<span></span><span></span><span></span><span></span><span></span></div>'+fg+'<div class="cottage-fx cottage-fx-lantern" aria-hidden="true"><i class="desk-lantern-glow"></i></div>';
- if(theme==='aurora_fjord')return view+'<div class="cottage-fx cottage-fx-outdoor cottage-fx-aurora" aria-hidden="true"><i class="aurora-veil aurora-v1"></i><i class="aurora-veil aurora-v2"></i><span></span><span></span><span></span><span></span><span></span><span></span></div>'+fg+'<div class="cottage-fx cottage-fx-lantern" aria-hidden="true"><i class="desk-lantern-glow"></i></div>';
- if(theme==='starlight'||theme==='silk_moon')return view+'<div class="cottage-fx cottage-fx-outdoor cottage-fx-starlight" aria-hidden="true"><i class="shooting-star"></i><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>'+fg+'<div class="cottage-fx cottage-fx-lantern" aria-hidden="true"><i class="desk-lantern-glow"></i></div>';
- if(theme==='alpine_train')return view+'<div class="cottage-fx cottage-fx-outdoor cottage-fx-alpine" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>'+fg;
- return view+fg+'<div class="cottage-fx cottage-fx-sunny" aria-hidden="true"><i class="sun-beam"></i><span></span><span></span><span></span><span></span><span></span><span></span></div>';
+ const lantern='<div class="cottage-fx cottage-fx-lantern" aria-hidden="true"><i class="desk-lantern-glow"></i><i class="desk-lantern-pool"></i></div>';
+ if(theme==='blossom')return view+fg+'<div class="cottage-fx cottage-fx-blossom" aria-hidden="true">'+'<span></span>'.repeat(10)+'</div>'+lantern;
+ if(theme==='kyoto_maple')return view+fg+'<div class="cottage-fx cottage-fx-maple" aria-hidden="true">'+'<span></span>'.repeat(9)+'</div>'+lantern;
+ if(theme==='rain')return view+'<div class="cottage-fx cottage-fx-outdoor cottage-fx-rain" aria-hidden="true">'+'<i class="rd"></i>'.repeat(12)+'<span></span>'.repeat(3)+'<b class="rs"></b>'.repeat(3)+'</div>'+fg+lantern;
+ if(theme==='aurora_fjord')return view+'<div class="cottage-fx cottage-fx-outdoor cottage-fx-aurora" aria-hidden="true"><i class="aurora-veil aurora-v1"></i><i class="aurora-veil aurora-v2"></i><i class="aurora-veil aurora-v3"></i>'+'<span></span>'.repeat(7)+'</div>'+fg+lantern;
+ if(theme==='starlight'||theme==='silk_moon')return view+'<div class="cottage-fx cottage-fx-outdoor cottage-fx-starlight" aria-hidden="true"><i class="shooting-star shooting-star-a"></i><i class="shooting-star shooting-star-b"></i>'+'<span></span>'.repeat(8)+'</div>'+fg+lantern;
+ if(theme==='alpine_train')return view+'<div class="cottage-fx cottage-fx-outdoor cottage-fx-alpine" aria-hidden="true">'+'<span></span>'.repeat(9)+'</div>'+fg+lantern;
+ return view+fg+'<div class="cottage-fx cottage-fx-sunny" aria-hidden="true"><i class="sun-beam sun-beam-a"></i><i class="sun-beam sun-beam-b"></i>'+'<span></span>'.repeat(8)+'</div>'+lantern;
 }
 
 function shelfDisplay(shelf=[],esc){
@@ -296,11 +311,24 @@ function cacheSpriteDataUrl(url){
  spriteDataCache.set(url,p);
  return p;
 }
-let happyPlaySeq=0;
+let happyPlaySeq=0,joyVariantSeq=0;
 function freshDataUrl(dataUrl){
  return typeof dataUrl==='string'&&dataUrl.startsWith('data:image/png;base64,')
   ?dataUrl.replace('data:image/png;base64,',`data:image/png;r=${++happyPlaySeq};base64,`)
   :dataUrl;
+}
+function decodeSpriteUrl(url){
+ if(typeof Image==='undefined'||!url)return Promise.resolve(url);
+ const img=new Image();img.decoding='async';img.src=url;
+ return img.decode?img.decode().catch(()=>{}).then(()=>url):Promise.resolve(url);
+}
+function restartClass(el,cls,extra=''){
+ if(!el?.classList)return;
+ const wasOn=el.classList.contains(cls);
+ el.classList.remove(cls,'joy-tilt','joy-twirl');
+ const apply=()=>{if(!el.isConnected)return;el.classList.add(cls);if(extra)el.classList.add(extra);};
+ if(wasOn&&typeof requestAnimationFrame==='function')requestAnimationFrame(apply);
+ else apply();
 }
 function playHappyPetSprite(el){
  if(typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -309,20 +337,33 @@ function playHappyPetSprite(el){
  if(!baseImg||!baseImg.dataset.happySrc)return;
  const assembly=baseImg.closest?.('.pet-assembly');
  const happyUrl=baseImg.dataset.happySrc,idleUrl=baseImg.dataset.idleSrc||baseImg.getAttribute('src');
- Promise.all([cacheSpriteDataUrl(happyUrl),cacheSpriteDataUrl(idleUrl)]).then(([happyData,idleData])=>{
+ const variant=['','joy-tilt','joy-twirl'][joyVariantSeq++%3];
+ Promise.all([cacheSpriteDataUrl(happyUrl),cacheSpriteDataUrl(idleUrl)]).then(async([happyData,idleData])=>{
+  if(!baseImg.isConnected)return;
+  const freshHappy=freshDataUrl(happyData);
+  await decodeSpriteUrl(freshHappy);
   if(!baseImg.isConnected)return;
   clearTimeout(baseImg._happyTimer);
-  if(petBtn?.classList){
-   petBtn.classList.remove('is-pet-joy');
-   void petBtn.offsetWidth;
-   petBtn.classList.add('is-pet-joy');
-   clearTimeout(petBtn._joyTimer);
-   petBtn._joyTimer=setTimeout(()=>petBtn.classList.remove('is-pet-joy'),1150);
-  }
+  restartClass(petBtn,'is-pet-joy',variant);
+  clearTimeout(petBtn._joyTimer);
+  petBtn._joyTimer=setTimeout(()=>petBtn?.classList?.remove('is-pet-joy','joy-tilt','joy-twirl'),1220);
   assembly?.classList.add('is-happy-playing');
-  baseImg.src=freshDataUrl(happyData);
-  baseImg._happyTimer=setTimeout(()=>{if(baseImg.isConnected){baseImg.src=freshDataUrl(idleData);assembly?.classList.remove('is-happy-playing');}},1840);
+  baseImg.src=freshHappy;
+  baseImg._happyTimer=setTimeout(()=>{
+   if(!baseImg.isConnected)return;
+   const freshIdle=freshDataUrl(idleData);
+   decodeSpriteUrl(freshIdle).then(()=>{if(baseImg.isConnected){baseImg.src=freshIdle;assembly?.classList.remove('is-happy-playing');}});
+  },1840);
  });
+}
+function scheduleWarmSprites(){
+ if(typeof document==='undefined'||typeof matchMedia==='undefined'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const run=()=>{
+  const img=document.querySelector('.cottage-pet img.pet-base-img');
+  if(img?.dataset.happySrc){cacheSpriteDataUrl(img.dataset.happySrc);cacheSpriteDataUrl(img.dataset.idleSrc);}
+ };
+ if(typeof requestIdleCallback==='function')requestIdleCallback(run,{timeout:1500});
+ else setTimeout(run,600);
 }
 if(typeof document!=='undefined'){
  const warmPetHover=e=>{
@@ -331,6 +372,19 @@ if(typeof document!=='undefined'){
  };
  document.addEventListener('pointerover',warmPetHover,{passive:true});
  document.addEventListener('touchstart',warmPetHover,{passive:true});
+}
+
+// Hand-painted watercolor SVG stage burst particles (replaces raw Unicode text glyphs for storybook polish)
+function stageBurstArt(kind){
+ const heart='<svg class="burst-svg" viewBox="0 0 24 24"><path d="M12 20.5 4.2 12.6C1.4 9.5 3.4 4.5 7.4 4.5c2 0 3.7 1.1 4.6 2.7.9-1.6 2.6-2.7 4.6-2.7 4 0 6 5 3.2 8.1Z" fill="#e98a82" stroke="#8f4c46" stroke-width="1.4" stroke-linejoin="round"/><ellipse cx="8" cy="8.5" rx="2.1" ry="1.2" transform="rotate(-24 8 8.5)" fill="#fff5f2" opacity=".75"/></svg>';
+ const spark='<svg class="burst-svg" viewBox="0 0 24 24"><path d="M12 2.5Q13.6 10.4 21.5 12Q13.6 13.6 12 21.5Q10.4 13.6 2.5 12Q10.4 10.4 12 2.5Z" fill="#f0c766" stroke="#997434" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.1" fill="#fff9e2"/></svg>';
+ const noteA='<svg class="burst-svg" viewBox="0 0 24 24"><path d="M10 17.5V6.5l8.5-2.2v9.5" fill="none" stroke="#6c5032" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="7.8" cy="17.8" rx="3.2" ry="2.4" transform="rotate(-18 7.8 17.8)" fill="#efb864" stroke="#6c5032" stroke-width="1.4"/><ellipse cx="16.3" cy="14.2" rx="3.2" ry="2.4" transform="rotate(-18 16.3 14.2)" fill="#e7968c" stroke="#6c5032" stroke-width="1.4"/></svg>';
+ const noteB='<svg class="burst-svg" viewBox="0 0 24 24"><path d="M11 17.5V5.5q5 .5 6.8 3.6" fill="none" stroke="#6c5032" stroke-width="2" stroke-linecap="round"/><ellipse cx="8.6" cy="17.6" rx="3.4" ry="2.5" transform="rotate(-18 8.6 17.6)" fill="#94b88a" stroke="#536e4b" stroke-width="1.4"/></svg>';
+ const drop='<svg class="burst-svg" viewBox="0 0 20 24"><path d="M10 2.5C14.5 9.5 16.5 13 16.5 16a6.5 6.5 0 0 1-13 0c0-3 2-6.5 6.5-13.5Z" fill="#cdebf7" stroke="#5f8aa0" stroke-width="1.4"/><path d="M7.6 15.5a2.6 2.6 0 0 1 1.6-3.2" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/></svg>';
+ if(kind==='notes')return `<span>${noteA}</span><span>${noteB}</span><span>${spark}</span><span>${noteA}</span><span>${noteB}</span>`;
+ if(kind==='droplets')return `<span>${drop}</span><span>${drop}</span><span>${drop}</span><span>${drop}</span><span>${drop}</span><span>${drop}</span>`;
+ if(kind==='egg')return `<span>${spark}</span><span>${heart}</span><span>${spark}</span>`;
+ return `<span>${heart}</span><span>${spark}</span><span>${heart}</span><span>${spark}</span>`;
 }
 
 // Gentle WebAudio procedural sound effects for Living Wardrobe & interactive curios (zero external audio files)
@@ -342,22 +396,23 @@ function playLivingSound(kind='chime'){
   const ctx=playLivingSound.ctx||(playLivingSound.ctx=new Ctx());
   if(ctx.state==='suspended')ctx.resume?.();
   const t0=ctx.currentTime;
-  const notes=kind==='guitar'?[392,493.88,587.33,783.99]:kind==='shutter'?[1200,820]:kind==='rain'?[659.25,783.99,987.77]:kind==='musicbox'?[523.25,659.25,783.99,1046.5,783.99]:kind==='bottle'?[440,554.37,659.25]:kind==='snowglobe'?[783.99,987.77,1174.66,1567.98]:[523.25,659.25,783.99];
+  const notes=kind==='guitar'?[392,493.88,587.33,783.99]:kind==='shutter'?[1200,820]:kind==='lamp'?[540,720]:kind==='hatch'?[440,554.37,659.25,880]:kind==='rain'?[659.25,783.99,987.77]:kind==='musicbox'?[523.25,659.25,783.99,1046.5,783.99]:kind==='bottle'?[440,554.37,659.25]:kind==='snowglobe'?[783.99,987.77,1174.66,1567.98]:[523.25,659.25,783.99];
+  const step=kind==='shutter'||kind==='lamp'?0.036:kind==='hatch'?0.11:0.072;
   notes.forEach((freq,i)=>{
    const osc=ctx.createOscillator(),gain=ctx.createGain();
-   osc.type=kind==='guitar'?'triangle':kind==='shutter'?'square':'sine';
-   osc.frequency.setValueAtTime(freq,t0+i*(kind==='shutter'?0.04:0.075));
-   gain.gain.setValueAtTime(0.001,t0+i*0.07);
-   gain.gain.exponentialRampToValueAtTime(kind==='shutter'?0.03:0.055,t0+i*0.07+0.015);
-   gain.gain.exponentialRampToValueAtTime(0.0001,t0+i*0.07+(kind==='guitar'?0.38:0.22));
+   osc.type=kind==='guitar'?'triangle':kind==='shutter'||kind==='lamp'?'square':'sine';
+   osc.frequency.setValueAtTime(freq,t0+i*step);
+   gain.gain.setValueAtTime(0.001,t0+i*step);
+   gain.gain.exponentialRampToValueAtTime(kind==='shutter'||kind==='lamp'?0.024:0.052,t0+i*step+0.015);
+   gain.gain.exponentialRampToValueAtTime(0.0001,t0+i*step+(kind==='guitar'||kind==='hatch'?0.42:0.22));
    osc.connect(gain);gain.connect(ctx.destination);
-   osc.start(t0+i*0.07);osc.stop(t0+i*0.07+0.42);
+   osc.start(t0+i*step);osc.stop(t0+i*step+0.46);
   });
  }catch{}
 }
 
 export function petUI({getState,esc,canAct,openDialog,actions,mutation}){
- let draftTransforms={},draftSlotDyes={},activeTuneSlot='head',activeDrawer='all',dragState=null;
+ let draftTransforms={},draftSlotDyes={},activeTuneSlot='head',activeDrawer='head',dragState=null;
 
  function cloneTransforms(raw){
   const out={};
@@ -392,8 +447,10 @@ export function petUI({getState,esc,canAct,openDialog,actions,mutation}){
     <div class="pet-quick-grid">${!away&&!egg&&act?'<button class="pet-quick-btn" data-action="travel-pack">准备行囊</button>':'<button class="pet-quick-btn" data-action="pet-section" data-section="travel">查看旅程</button>'}${act?`<button class="pet-quick-btn" data-action="cottage-shelf">窗台摆件${p.shelf?.length?' · '+p.shelf.length:''}</button>`:''}<button class="pet-quick-btn" data-action="pet-shop">宠物小铺 ↗</button></div>`
    :`<div class="pet-buttons pet-buttons-single">${adoption&&act?`<button class="btn" data-action="pet-use" data-id="${esc(adoption.id)}">迎接云朵蛋</button>`:'<button class="btn" data-page="lucky">去奖池遇见它</button>'}</div>`;
   const collectionSummary=p.owned?`<p class="pet-collection-meta">${foundCount?`纪念物 ${foundCount} 件`:'旅行会带回小纪念物'}${dyeCount?` · 染料 ${dyeCount} 色`:''}${heirloomCount?` · 满章礼装 ${heirloomCount} 件`:''}</p>`:'';
+  if(p.owned&&!away&&!egg)scheduleWarmSprites();
+  const lampBtn='<button type="button" class="cottage-lamp-btn" data-action="cottage-lamp" title="点按开关桌边小黄铜灯" aria-label="开关桌边黄铜灯"></button>';
   return `<section class="panel pet-home cottage-home"><header class="pet-heading"><div class="pet-heading-main"><h2>${p.owned?(egg?esc(p.growth.name):esc(form.name)):'窗边的小屋'}</h2>${p.owned&&sets.length?`<div class="active-set-strip">${sets.map(st=>`<span class="set-pill">${esc(st.badge.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,''))}</span>`).join('')}</div>`:''}</div><span class="pet-level">${p.owned?'Lv.'+p.level:'等待入住'}</span></header>
-  <div class="pet-main"><div class="cottage-stage-wrap"><div class="cottage-frame"><div class="cottage-scene theme-${esc(p.cottageTheme||'sunny')}">${cottageAtmosphere(p.cottageTheme)}${shelfDisplay(p.shelf,esc)}${scene}<span class="cottage-caption" role="status" aria-live="polite">${caption}</span></div></div><div class="cottage-plate"><span>窗外 · ${esc(themeObj.name)}</span><span>${p.owned&&!egg?(wornNames.length?esc(wornNames.join(' · ')):'今日素颜在家'):(p.owned?'静静孵蛋中':'等待新伙伴入住')}</span></div></div>
+  <div class="pet-main"><div class="cottage-stage-wrap"><div class="cottage-frame"><div class="cottage-scene theme-${esc(p.cottageTheme||'sunny')}">${cottageAtmosphere(p.cottageTheme)}${lampBtn}${shelfDisplay(p.shelf,esc)}${scene}<span class="cottage-caption" role="status" aria-live="polite">${caption}</span></div></div><div class="cottage-plate"><span>窗外 · ${esc(themeObj.name)}</span><span>${p.owned&&!egg?(wornNames.length?esc(wornNames.join(' · ')):'今日素颜在家'):(p.owned?'静静孵蛋中':'等待新伙伴入住')}</span></div></div>
   <div class="pet-progress"><div class="pet-ledger-meter"><div class="pet-xp-row"><strong>${p.xp.toLocaleString()} <small>累计经验</small></strong><span class="pet-xp-next">${p.nextXp?'还差 '+(p.nextXp-p.xp).toLocaleString()+' 升至 Lv.'+(p.level+1):'经验持续积攒中'}</span></div><progress class="progress" max="${p.nextXp?p.nextXp-p.levelStart:1}" value="${p.nextXp?p.xp-p.levelStart:1}" aria-label="宠物等级进度"></progress>${growthControls(p,act&&!away)}</div>
   <div class="pet-actions-block">${primaryActions}${collectionSummary}</div>
   ${p.owned?'':'<p class="pet-unowned-note">'+(adoption?'小伙伴的入住卡已在储物篮里，点击上方按钮即可迎接回家。':'抽到「小伙伴敲敲门」，就能带一颗云朵蛋回家。')+'</p>'}
@@ -501,8 +558,44 @@ export function petUI({getState,esc,canAct,openDialog,actions,mutation}){
   }
  }
 
+ function renderSlotDrawerInner(p,eq,slot,slotLabel,heirSet,ownedCount){
+  const slotItems=Object.entries(PET_ITEMS).filter(([,i])=>i.kind==='outfit'&&i.slot===slot);
+  const slotHeirlooms=Object.entries(HEIRLOOM_OUTFITS).filter(([,h])=>h.slot===slot);
+  const dyeForSlot=draftSlotDyes[slot]||'original';
+  const totalSlot=slotItems.length+slotHeirlooms.length;
+  return `<h3 class="wardrobe-title"><span>${slotLabel}</span><small>已拥有 ${ownedCount}/${totalSlot}</small></h3><div class="outfit-grid"><label class="outfit-choice outfit-choice-none"><input type="radio" name="slot_${slot}" value="" ${!eq[slot]?'checked':''}><span class="outfit-none-emblem" aria-hidden="true"></span><strong>不佩戴</strong><small>保持清爽原貌</small></label>${slotItems.map(([effect,i])=>{const locked=petItemLock(p,effect),owned=p.outfits.includes(effect);return `<label class="outfit-choice ${locked?'locked':owned?'':'unowned'}"><input type="radio" name="slot_${slot}" value="${effect}" ${eq[slot]===effect?'checked':''} ${locked||!owned?'disabled':''}>${locked?silhouette('outfit'):artwork(i.art,'',{dye:eq[slot]===effect?dyeForSlot:'original'})}<strong>${locked?'神秘装扮':esc(i.name)}</strong><small>${locked||(owned?'已拥有':'Lv.'+i.level+' 小铺可兑')}</small></label>`;}).join('')}${slotHeirlooms.map(([effect,h])=>{const owned=heirSet.has(effect);return `<label class="outfit-choice heirloom-choice ${owned?'':'locked'}"><input type="radio" name="slot_${slot}" value="${effect}" ${eq[slot]===effect?'checked':''} ${owned?'':'disabled'}>${owned?'<span class="heirloom-mark">传世</span>':''}${owned?artwork(h.art,'',{dye:eq[slot]===effect?dyeForSlot:'original'}):silhouette('outfit')}<strong>${owned?esc(h.name):'满章纪念装'}</strong><small>${esc(owned?'已解锁':h.desc)}</small></label>`;}).join('')}</div>`;
+ }
+
+ function renderWindowDrawerInner(p,themesAll,themesOwned,completedRoutes){
+  return `<h3 class="wardrobe-title"><span>窗外风景</span><small>已解锁 ${themesOwned}/${themesAll.length}</small></h3><div class="cottage-theme-grid">${themesAll.map(t=>{const locked=t.routeId?!completedRoutes.has(t.routeId):p.level<t.level;return `<label class="outfit-choice window-theme-choice ${locked?'locked':''}"><input type="radio" name="cottage_theme" value="${t.id}" ${(p.cottageTheme||'sunny')===t.id?'checked':''} ${locked?'disabled':''}>${windowThemeThumb(t,locked)}<strong>${esc(t.name)}</strong><small>${locked?(t.routeId?esc(t.desc):'Lv.'+t.level+' 解锁'):esc(t.desc)}</small></label>`;}).join('')}</div>`;
+ }
+
+ function hydrateLazyDrawers(form,onlyDrawer=''){
+  if(!form)return;
+  const p=getState().pet,eq=readDressForm(form).equipped;
+  const heirSet=new Set(p.heirlooms||[]),completedRoutes=new Set(p.completedRoutes||[]);
+  const themesAll=p.cottageThemes||COTTAGE_THEMES;
+  const themesOwned=themesAll.filter(t=>t.routeId?completedRoutes.has(t.routeId):p.level>=t.level).length;
+  for(const sec of form.querySelectorAll('[data-drawer][data-lazy="1"]')){
+   const d=sec.dataset.drawer;
+   if(onlyDrawer&&onlyDrawer!=='all'&&d!==onlyDrawer)continue;
+   if(d==='window'){
+    sec.innerHTML=renderWindowDrawerInner({...p,cottageTheme:form.elements.cottage_theme?.value||p.cottageTheme||'sunny'},themesAll,themesOwned,completedRoutes);
+   }else{
+    const slotPair=OUTFIT_SLOTS.find(([s])=>s===d);
+    if(slotPair){
+     const [slot,label]=slotPair;
+     const ownedCount=Object.entries(PET_ITEMS).filter(([eff,i])=>i.kind==='outfit'&&i.slot===slot&&p.outfits.includes(eff)).length+Object.entries(HEIRLOOM_OUTFITS).filter(([eff,h])=>h.slot===slot&&heirSet.has(eff)).length;
+     sec.innerHTML=renderSlotDrawerInner(p,eq,slot,label,heirSet,ownedCount);
+    }
+   }
+   delete sec.dataset.lazy;
+  }
+ }
+
  function applyDrawerVisibility(form){
   if(!form)return;
+  hydrateLazyDrawers(form,activeDrawer);
   for(const tab of form.querySelectorAll('[data-action="wardrobe-tab"]')){
    tab.classList.toggle('active',tab.dataset.tab===activeDrawer);
   }
@@ -585,10 +678,10 @@ export function petUI({getState,esc,canAct,openDialog,actions,mutation}){
   const themesOwned=themesAll.filter(t=>t.routeId?completedRoutes.has(t.routeId):p.level>=t.level).length;
   const shortTabLabel={head:'头饰',neck:'颈饰',body:'随身',companion:'小伴'};
   const drawerTabs=[
-   ['all','全部',''],
-   ['forms','小伙伴',`${formsOwned}/${p.forms.length}`],
    ...OUTFIT_SLOTS.map(([slot,label])=>[slot,shortTabLabel[slot]||label,String(slotOwnedCount(slot))]),
-   ['window','窗景',`${themesOwned}/${themesAll.length}`]
+   ['forms','小伙伴',`${formsOwned}/${p.forms.length}`],
+   ['window','窗景',`${themesOwned}/${themesAll.length}`],
+   ['all','全部','']
   ];
   const presetCount=(p.presets||[]).length;
   openDialog('小伙伴的衣橱',`<form id="pet-dress-form" class="atelier-form"><div class="atelier-layout">
@@ -607,15 +700,12 @@ export function petUI({getState,esc,canAct,openDialog,actions,mutation}){
     <div class="pet-form-grid">${p.forms.map(f=>{const locked=p.level<f.level;return `<label class="pet-form-option ${locked?'locked':''}"><input type="radio" name="form" value="${f.id}" ${p.form===f.id?'checked':''} ${locked?'disabled':''}>${petPortrait({...p,outfit:'',equipped:{}},{form:f.id,small:true,locked})}<strong>${locked?'神秘小伙伴':esc(f.name)}</strong><small>${locked?'Lv.'+f.level+' 解锁':esc(f.trait||'已解锁')}</small></label>`;}).join('')}</div>
    </section>
    ${OUTFIT_SLOTS.map(([slot,slotLabel])=>{
-    const slotItems=Object.entries(PET_ITEMS).filter(([,i])=>i.kind==='outfit'&&i.slot===slot);
-    const slotHeirlooms=Object.entries(HEIRLOOM_OUTFITS).filter(([,h])=>h.slot===slot);
-    const dyeForSlot=draftSlotDyes[slot]||'original';
-    const totalSlot=slotItems.length+slotHeirlooms.length;
-    return `<section class="atelier-section" data-drawer="${slot}" ${activeDrawer!=='all'&&activeDrawer!==slot?'hidden':''}><h3 class="wardrobe-title"><span>${slotLabel}</span><small>已拥有 ${slotOwnedCount(slot)}/${totalSlot}</small></h3><div class="outfit-grid"><label class="outfit-choice outfit-choice-none"><input type="radio" name="slot_${slot}" value="" ${!eq[slot]?'checked':''}><span class="outfit-none-emblem" aria-hidden="true"></span><strong>不佩戴</strong><small>保持清爽原貌</small></label>${slotItems.map(([effect,i])=>{const locked=petItemLock(p,effect),owned=p.outfits.includes(effect);return `<label class="outfit-choice ${locked?'locked':owned?'':'unowned'}"><input type="radio" name="slot_${slot}" value="${effect}" ${eq[slot]===effect?'checked':''} ${locked||!owned?'disabled':''}>${locked?silhouette('outfit'):artwork(i.art,'',{dye:eq[slot]===effect?dyeForSlot:'original'})}<strong>${locked?'神秘装扮':esc(i.name)}</strong><small>${locked||(owned?'已拥有':'Lv.'+i.level+' 小铺可兑')}</small></label>`;}).join('')}${slotHeirlooms.map(([effect,h])=>{const owned=heirSet.has(effect);return `<label class="outfit-choice heirloom-choice ${owned?'':'locked'}"><input type="radio" name="slot_${slot}" value="${effect}" ${eq[slot]===effect?'checked':''} ${owned?'':'disabled'}>${owned?'<span class="heirloom-mark">传世</span>':''}${owned?artwork(h.art,'',{dye:eq[slot]===effect?dyeForSlot:'original'}):silhouette('outfit')}<strong>${owned?esc(h.name):'满章纪念装'}</strong><small>${esc(owned?'已解锁':h.desc)}</small></label>`;}).join('')}</div></section>`;
+    const vis=activeDrawer==='all'||activeDrawer===slot;
+    const inner=vis?renderSlotDrawerInner(p,eq,slot,slotLabel,heirSet,slotOwnedCount(slot)):`<input type="radio" name="slot_${slot}" value="${esc(eq[slot]||'')}" checked hidden>`;
+    return `<section class="atelier-section" data-drawer="${slot}" ${vis?'':'data-lazy="1" hidden'}>${inner}</section>`;
    }).join('')}
-   <section class="atelier-section" data-drawer="window" ${activeDrawer!=='all'&&activeDrawer!=='window'?'hidden':''}>
-    <h3 class="wardrobe-title"><span>窗外风景</span><small>已解锁 ${themesOwned}/${themesAll.length}</small></h3>
-    <div class="cottage-theme-grid">${themesAll.map(t=>{const locked=t.routeId?!completedRoutes.has(t.routeId):p.level<t.level;return `<label class="outfit-choice window-theme-choice ${locked?'locked':''}"><input type="radio" name="cottage_theme" value="${t.id}" ${(p.cottageTheme||'sunny')===t.id?'checked':''} ${locked?'disabled':''}>${windowThemeThumb(t,locked)}<strong>${esc(t.name)}</strong><small>${locked?(t.routeId?esc(t.desc):'Lv.'+t.level+' 解锁'):esc(t.desc)}</small></label>`;}).join('')}</div>
+   <section class="atelier-section" data-drawer="window" ${activeDrawer==='all'||activeDrawer==='window'?'':'data-lazy="1" hidden'}>
+    ${activeDrawer==='all'||activeDrawer==='window'?renderWindowDrawerInner(p,themesAll,themesOwned,completedRoutes):`<input type="radio" name="cottage_theme" value="${esc(p.cottageTheme||'sunny')}" checked hidden>`}
    </section>
   </div>
   </div></form>`);
@@ -684,6 +774,7 @@ export function petUI({getState,esc,canAct,openDialog,actions,mutation}){
    const pr=(p.presets||[]).find(x=>x.id===el.dataset.id);
    const form=typeof document!=='undefined'?document.querySelector('#pet-dress-form'):null;
    if(!pr||!form)return true;
+   hydrateLazyDrawers(form,'all');
    if(pr.form){const r=form.querySelector(`input[name="form"][value="${pr.form}"]`);if(r&&!r.disabled)r.checked=true;}
    for(const [slot] of OUTFIT_SLOTS){
     const val=pr.equipped?.[slot]||'';
@@ -703,6 +794,18 @@ export function petUI({getState,esc,canAct,openDialog,actions,mutation}){
    wardrobe({openLookbook:true});
    return true;
   }
+  if(action==='cottage-lamp'){
+   const sceneEl=el.closest('.cottage-scene');
+   if(!sceneEl)return true;
+   const autoLit=/theme-(rain|starlight|silk_moon|aurora_fjord)\b/.test(sceneEl.className);
+   const nowLit=sceneEl.classList.contains('lamp-lit')||(!sceneEl.classList.contains('lamp-off')&&autoLit);
+   sceneEl.classList.toggle('lamp-lit',!nowLit);
+   sceneEl.classList.toggle('lamp-off',nowLit);
+   playLivingSound('lamp');
+   const cap=sceneEl.querySelector('[role="status"]');
+   if(cap)cap.textContent=!nowLit?'拧亮了桌边的小黄铜灯，木桌泛起一层暖光。':'轻轻按灭桌灯，窗外天色显得更清透了。';
+   return true;
+  }
   if(action==='souvenir-play'){
    const sceneEl=el.closest('.cottage-scene');
    const name=el.dataset.name||'旅行纪念物';
@@ -711,7 +814,7 @@ export function petUI({getState,esc,canAct,openDialog,actions,mutation}){
    const isBottle=svgEl?.classList.contains('curio-bottle');
    const isGlobe=svgEl?.classList.contains('curio-snowglobe');
    playLivingSound(isBox?'musicbox':isBottle?'bottle':isGlobe?'snowglobe':'chime');
-   el.classList.remove('curio-burst');void el.offsetWidth;el.classList.add('curio-burst');
+   restartClass(el,'curio-burst');
    if(sceneEl){
     const cap=sceneEl.querySelector('[role="status"]');
     const fxNote=isBox?'发条轻轻转动，响起几声清脆的八音盒旋律 ♪':isBottle?'摇了摇玻璃瓶，里面的细沙和波纹轻轻晃动':isGlobe?'水晶球里飘起细雪，慢慢落回底座':'玻璃罩轻轻一响，透出柔和的光泽';
@@ -732,29 +835,29 @@ export function petUI({getState,esc,canAct,openDialog,actions,mutation}){
     if(!sceneEl)return;
     let fxHost=sceneEl.querySelector('.cottage-stage-burst');
     if(!fxHost){fxHost=document.createElement('div');fxHost.className='cottage-stage-burst';fxHost.setAttribute('aria-hidden','true');sceneEl.appendChild(fxHost);}
-    fxHost.className='cottage-stage-burst';
-    void fxHost.offsetWidth;
-    fxHost.className='cottage-stage-burst '+cls;
-    fxHost.innerHTML=extraHtml;
+    const apply=()=>{if(!fxHost.isConnected)return;fxHost.innerHTML=extraHtml;fxHost.className='cottage-stage-burst '+cls;};
+    if(fxHost.className!=='cottage-stage-burst'&&typeof requestAnimationFrame==='function'){fxHost.className='cottage-stage-burst';requestAnimationFrame(apply);}
+    else apply();
    };
    if(p.growth?.isEgg){
     playLivingSound('chime');
-    triggerStageFx('burst-egg','<span>✦</span><span>♡</span><span>·</span>');
-    if(el?.classList){el.classList.remove('is-egg-nudge');void el.offsetWidth;el.classList.add('is-egg-nudge');clearTimeout(el._eggTimer);el._eggTimer=setTimeout(()=>el.classList.remove('is-egg-nudge'),820);}
+    triggerStageFx('burst-egg',stageBurstArt('egg'));
+    restartClass(el,'is-egg-nudge');
+    clearTimeout(el._eggTimer);el._eggTimer=setTimeout(()=>el?.classList?.remove('is-egg-nudge'),820);
    }else{
     if(eq.body==='pet_guitar'){
      playLivingSound('guitar');
-     triggerStageFx('burst-notes','<span>♪</span><span>♫</span><span>♬</span><span>♪</span><span>♫</span>');
+     triggerStageFx('burst-notes',stageBurstArt('notes'));
     }else if(eq.body==='pet_camera'){
      playLivingSound('shutter');
-     if(sceneEl){sceneEl.classList.remove('shutter-flash');void sceneEl.offsetWidth;sceneEl.classList.add('shutter-flash');}
+     if(sceneEl)restartClass(sceneEl,'shutter-flash');
      triggerStageFx('burst-polaroid',`<div class="cottage-polaroid">${petPortrait(p,{small:true,staticPose:true})}<span>小屋留影 · ♡</span></div>`);
     }else if(eq.neck==='pet_raincoat'||eq.head==='pet_rainhat'){
      playLivingSound('rain');
-     triggerStageFx('burst-droplets','<span>·</span><span>◦</span><span>·</span><span>◦</span><span>·</span><span>◦</span>');
+     triggerStageFx('burst-droplets',stageBurstArt('droplets'));
     }else{
      playLivingSound('chime');
-     triggerStageFx('burst-heart','<span>♡</span><span>✦</span><span>♡</span><span>·</span>');
+     triggerStageFx('burst-heart',stageBurstArt('heart'));
     }
     playHappyPetSprite(el);
    }
@@ -806,7 +909,7 @@ export function petUI({getState,esc,canAct,openDialog,actions,mutation}){
  }
 
  async function submit(form,data,key){
-  if(form.id==='pet-evolve-form'){const before=getState().pet;const r=await mutation('pets/evolve',{from:Number(form.dataset.from)},'',key);openDialog(r.note,petMoment(before,r.pet,{kind:'evolve',portrait:petPortrait})+'<p class="pet-result">'+r.pet.growth.name+' · '+r.pet.xp+' 经验</p><p class="field-help">成长已经记好，关闭窗口也不会丢失。</p><button class="btn full-width" data-page="growth">回到小伙伴身边</button>');return true;}
+  if(form.id==='pet-evolve-form'){const before=getState().pet;const r=await mutation('pets/evolve',{from:Number(form.dataset.from)},'',key);if(before.growth?.isEgg&&!r.pet.growth?.isEgg)setTimeout(()=>playLivingSound('hatch'),840);else playLivingSound('chime');openDialog(r.note,petMoment(before,r.pet,{kind:'evolve',portrait:petPortrait})+'<p class="pet-result">'+r.pet.growth.name+' · '+r.pet.xp+' 经验</p><p class="field-help">成长已经记好，关闭窗口也不会丢失。</p><button class="btn full-width" data-page="growth">回到小伙伴身边</button>');return true;}
   if(form.id==='pet-stock-form'){await mutation('admin/templates',{templates:Object.entries(PET_ITEMS).filter(([,i])=>i.ready!==false&&i.shop!==false).map(([id])=>id)},'宠物小铺已补齐',key);return true;}
   if(form.id==='pet-dress-form'){const before=getState().pet,payload=form.elements.slot_head?readDressForm(form):data,r=await mutation('pets/dress',payload,'',key);const worn=Object.values(r.pet.equipped||{}).filter(Boolean).map(e=>resolveWearable(e)?.name).filter(Boolean);openDialog('装扮已换好',petMoment(before,r.pet,{kind:'dress',portrait:petPortrait})+'<p class="pet-result">'+esc(worn.length?worn.join(' ＋ '):'原样不佩戴')+'</p><p class="field-help">装扮、植物染色与位置微调已保存。</p><button class="btn full-width" data-page="growth">返回小屋</button>');return true;}
   if(form.id==='pet-shelf-form'){const chosen=[...form.querySelectorAll('input[name="shelf_place"]:checked')].map(i=>i.value).slice(0,3);await mutation('pets/shelf',{shelf:chosen},'窗台摆件已更新',key);return true;}

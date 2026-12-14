@@ -5,7 +5,8 @@ import {BookSource} from './lib/book-source.mjs';
 import {exportPlans,importPlans} from './lib/plan-transfer.mjs';
 import {plansMarkdown} from './public/plan-transfer.js';
 import http from 'node:http';
-import {readFileSync,existsSync} from 'node:fs';
+import {readFileSync,existsSync,statSync} from 'node:fs';
+import {gzipSync,brotliCompressSync,constants as zlibConstants} from 'node:zlib';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {Store,Fault,requireThat,passwordHash,passwordMatches,hash} from './lib/store.mjs';
@@ -35,9 +36,40 @@ export async function createApp(options={}) {
   function limit(key,max=30){const t=Date.now(),old=limits.get(key);if(!old||t-old.start>900_000){if(limits.size>5000)limits.delete(limits.keys().next().value);limits.set(key,{start:t,n:1});return;}requireThat(++old.n<=max,'操作太频繁，请稍后再试',429);}
   const cookie=(token,clear=false)=>`starlight_session=${clear?'':token}; HttpOnly; SameSite=Strict; Path=${basePath}; Max-Age=${clear?0:14*86400}${publicOrigin.startsWith('https://')?'; Secure':''}`;
   const oauthCookie=(token='')=>`starlight_oauth=${token}; HttpOnly; SameSite=Lax; Path=${basePath}; Max-Age=${token?600:0}${publicOrigin.startsWith('https://')?'; Secure':''}`;
+  // Pre-build static file whitelist once at startup + memory-bounded text compression & ETag cache (safe within 192MB container limit)
+  const petFiles=Object.fromEntries(PET_FORMS.flatMap(f=>['young.png','winged.png','moon.png','star.png','young-idle-animated.png','winged-idle-animated.png','moon-idle-animated.png','star-idle-animated.png','young-happy-animated.png','winged-happy-animated.png','moon-happy-animated.png','star-happy-animated.png','young-paws.png','winged-paws.png','moon-paws.png','star-paws.png','young-ears.png','winged-ears.png','moon-ears.png','star-ears.png'].map(name=>['/pets/'+f.id+'/'+name,['pets/'+f.id+'/'+name,'image/png']])));
+  petFiles['/pets/window-cottage.webp']=['pets/window-cottage.webp','image/webp'];
+  petFiles['/pets/window-cottage-fg.webp']=['pets/window-cottage-fg.webp','image/webp'];
+  for(const w of ['kyoto_maple','silk_moon','alpine_train','aurora_fjord'])petFiles[`/pets/window-${w}.webp`]=[`pets/window-${w}.webp`,'image/webp'];
+  const postcardFiles=Object.fromEntries([...TRAVEL_STORIES.map(s=>s.id),'scroll-garden','scroll-polar','scroll-silk','scroll-island'].map(n=>[`/postcards/${n}.webp`,[`postcards/${n}.webp`,'image/webp']]));
+  const extraFiles=Object.fromEntries(['pomodoro.js','pomodoro-cycle.js','pomodoro-bell.js','credit.js','rewards-explore.js','timeline.js','reading.js','book-text.js','ebook-worker.js','vendor/ebook-parser.js','vendor/book-display.js','poker-table.js','world-stops.js','travel-notes.js','travel-art.js','travel-journal.js','plan-transfer.js','family-play.js','chat.js','pet-care.js','pet-growth.js','illustrations.js','pet-catalog.js','travel-view.js','task-types.js','startup.js','compat.js','celebration-content.js','celebration-art.js','progress.js','merge.js','celebrations.js','vendor/canvas-confetti-1.9.4.js'].map(f=>['/'+f,[f,'text/javascript; charset=utf-8']]));
+  extraFiles['/vendor/EBOOK-LICENSES.txt']=['vendor/EBOOK-LICENSES.txt','text/plain; charset=utf-8'];
+  extraFiles['/vendor/OPENCC-LICENSES.txt']=['vendor/OPENCC-LICENSES.txt','text/plain; charset=utf-8'];
+  for(const css of ['timeline.css','reading.css','chat.css','celebrations.css','pet-care.css','pet-studio.css','progress.css'])extraFiles['/'+css]=[css,'text/css; charset=utf-8'];
+  const staticFiles={'/pomodoro.html':['pomodoro.html','text/html; charset=utf-8'],'/pomodoro.css':['pomodoro.css','text/css; charset=utf-8'],...extraFiles,...petFiles,...postcardFiles,'/':['index.html','text/html; charset=utf-8'],'/index.html':['index.html','text/html; charset=utf-8'],'/app.js':['app.js','text/javascript; charset=utf-8'],'/lottery.js':['lottery.js','text/javascript; charset=utf-8'],'/pets.js':['pets.js','text/javascript; charset=utf-8'],'/updates.js':['updates.js','text/javascript; charset=utf-8'],'/plans.js':['plans.js','text/javascript; charset=utf-8'],'/rooms.js':['rooms.js','text/javascript; charset=utf-8'],'/invitations.js':['invitations.js','text/javascript; charset=utf-8'],'/community.js':['community.js','text/javascript; charset=utf-8'],'/sw.js':['sw.js','text/javascript; charset=utf-8'],'/offline.html':['offline.html','text/html; charset=utf-8'],'/icon-192.png':['icon-192.png','image/png'],'/icon-512.png':['icon-512.png','image/png'],'/mobile.css':['mobile.css','text/css; charset=utf-8'],'/style.css':['style.css','text/css; charset=utf-8'],'/favicon.svg':['favicon.svg','image/svg+xml'],'/favicon.ico':['favicon.svg','image/svg+xml'],'/downloads/starlight.apk':['downloads/starlight.apk','application/vnd.android.package-archive'],'/downloads/starlight.apk.sha256':['downloads/starlight.apk.sha256','text/plain; charset=utf-8']};
+  if(privateReview){
+    staticFiles['/review']=['review.html','text/html; charset=utf-8'];
+    staticFiles['/review.css']=['review.css','text/css; charset=utf-8'];
+    staticFiles['/review.js']=['review.js','text/javascript; charset=utf-8'];
+  }
+  const textCache=new Map();
+  const isCompressible=ct=>/^(text\/|application\/(?:javascript|json|manifest\+json)|image\/svg\+xml)/.test(ct);
+  function pickEncoding(req){const ae=String(req.headers['accept-encoding']||'');return ae.includes('br')?'br':ae.includes('gzip')?'gzip':'';}
+  function etagMatches(header,etag){return typeof header==='string'&&header.split(',').some(t=>t.trim()===etag||t.trim()==='*');}
+  function staticCacheControl(path){
+    if(path.startsWith('/pets/')||path.startsWith('/postcards/')||path.startsWith('/icon-')||path.startsWith('/favicon.'))return 'public, max-age=86400';
+    if(path==='/'||path==='/sw.js'||path==='/review'||path.endsWith('.html'))return 'no-cache';
+    return 'public, max-age=0, must-revalidate';
+  }
   async function handler(req,res) {
     const headers={'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','X-Frame-Options':'DENY','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",'Cache-Control':'no-store'};
-    const send=(status,body,extra={})=>{res.writeHead(status,{...headers,'Content-Type':'application/json; charset=utf-8',...extra});res.end(JSON.stringify(body));};
+    const send=(status,body,extra={})=>{
+      const raw=Buffer.from(JSON.stringify(body),'utf8');
+      const enc=raw.length>=1024?pickEncoding(req):'';
+      const out=enc==='br'?brotliCompressSync(raw,{params:{[zlibConstants.BROTLI_PARAM_QUALITY]:4}}):enc==='gzip'?gzipSync(raw,{level:6}):raw;
+      res.writeHead(status,{...headers,'Content-Type':'application/json; charset=utf-8',...(enc?{'Content-Encoding':enc,'Vary':'Accept-Encoding'}:{}),'Content-Length':out.length,...extra});
+      res.end(req.method==='HEAD'?undefined:out);
+    };
     try {
       const url=new URL(req.url,'http://localhost'),path=url.pathname,method=req.method;
       const rawCookie=(req.headers.cookie||'').split(';').map(p=>p.trim()).find(p=>p.startsWith('starlight_session='))?.slice(18)||'';
@@ -51,22 +83,31 @@ export async function createApp(options={}) {
       }
       if(!path.startsWith('/api/')) {
         requireThat(method==='GET'||method==='HEAD','不支持的请求方式',405);
-        if(path==='/manifest.webmanifest')return send(200,{id:basePath,name:'小小成就 · 心愿花园',short_name:'小小成就',lang:'zh-CN',start_url:basePath,scope:basePath,display:'standalone',background_color:'#f6f7f2',theme_color:'#284e3b',icons:[{src:basePath+'icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:basePath+'icon-512.png',sizes:'512x512',type:'image/png',purpose:'any maskable'}]},{'Content-Type':'application/manifest+json; charset=utf-8'});
-        const petFiles=Object.fromEntries(PET_FORMS.flatMap(f=>['young.png','winged.png','moon.png','star.png','young-idle-animated.png','winged-idle-animated.png','moon-idle-animated.png','star-idle-animated.png','young-happy-animated.png','winged-happy-animated.png','moon-happy-animated.png','star-happy-animated.png','young-paws.png','winged-paws.png','moon-paws.png','star-paws.png','young-ears.png','winged-ears.png','moon-ears.png','star-ears.png'].map(name=>['/pets/'+f.id+'/'+name,['pets/'+f.id+'/'+name,'image/png']])));
-        petFiles['/pets/window-cottage.webp']=['pets/window-cottage.webp','image/webp'];
-        petFiles['/pets/window-cottage-fg.webp']=['pets/window-cottage-fg.webp','image/webp'];
-        for(const w of ['kyoto_maple','silk_moon','alpine_train','aurora_fjord'])petFiles[`/pets/window-${w}.webp`]=[`pets/window-${w}.webp`,'image/webp'];
-        const postcardFiles=Object.fromEntries([...TRAVEL_STORIES.map(s=>s.id),'scroll-garden','scroll-polar','scroll-silk','scroll-island'].map(n=>[`/postcards/${n}.webp`,[`postcards/${n}.webp`,'image/webp']]));
-        const extraFiles=Object.fromEntries(['pomodoro.js','pomodoro-cycle.js','pomodoro-bell.js','credit.js','rewards-explore.js','timeline.js','reading.js','book-text.js','ebook-worker.js','vendor/ebook-parser.js','vendor/book-display.js','poker-table.js','world-stops.js','travel-notes.js','travel-art.js','travel-journal.js','plan-transfer.js','family-play.js','chat.js','pet-care.js','pet-growth.js','illustrations.js','pet-catalog.js','travel-view.js','task-types.js','startup.js','compat.js','celebration-content.js','celebration-art.js','progress.js','merge.js','celebrations.js','vendor/canvas-confetti-1.9.4.js'].map(f=>['/'+f,[f,'text/javascript; charset=utf-8']]));extraFiles['/vendor/EBOOK-LICENSES.txt']=['vendor/EBOOK-LICENSES.txt','text/plain; charset=utf-8'];extraFiles['/vendor/OPENCC-LICENSES.txt']=['vendor/OPENCC-LICENSES.txt','text/plain; charset=utf-8'];extraFiles['/timeline.css']=['timeline.css','text/css; charset=utf-8'];extraFiles['/reading.css']=['reading.css','text/css; charset=utf-8'];extraFiles['/chat.css']=['chat.css','text/css; charset=utf-8'];extraFiles['/celebrations.css']=['celebrations.css','text/css; charset=utf-8'];extraFiles['/pet-care.css']=['pet-care.css','text/css; charset=utf-8'];extraFiles['/pet-studio.css']=['pet-studio.css','text/css; charset=utf-8'];extraFiles['/progress.css']=['progress.css','text/css; charset=utf-8'];
-        const files={'/pomodoro.html':['pomodoro.html','text/html; charset=utf-8'],'/pomodoro.css':['pomodoro.css','text/css; charset=utf-8'],...extraFiles,...petFiles,...postcardFiles,...{'/':['index.html','text/html; charset=utf-8'],'/index.html':['index.html','text/html; charset=utf-8'],'/app.js':['app.js','text/javascript; charset=utf-8'],'/lottery.js':['lottery.js','text/javascript; charset=utf-8'],'/pets.js':['pets.js','text/javascript; charset=utf-8'],'/updates.js':['updates.js','text/javascript; charset=utf-8'],'/plans.js':['plans.js','text/javascript; charset=utf-8'],'/rooms.js':['rooms.js','text/javascript; charset=utf-8'],'/invitations.js':['invitations.js','text/javascript; charset=utf-8'],'/community.js':['community.js','text/javascript; charset=utf-8'],'/sw.js':['sw.js','text/javascript; charset=utf-8'],'/offline.html':['offline.html','text/html; charset=utf-8'],'/icon-192.png':['icon-192.png','image/png'],'/icon-512.png':['icon-512.png','image/png'],'/mobile.css':['mobile.css','text/css; charset=utf-8'],'/style.css':['style.css','text/css; charset=utf-8'],'/favicon.svg':['favicon.svg','image/svg+xml'],'/favicon.ico':['favicon.svg','image/svg+xml']}};
-        if(privateReview){
-          files['/review']=['review.html','text/html; charset=utf-8'];
-          files['/review.css']=['review.css','text/css; charset=utf-8'];
-          files['/review.js']=['review.js','text/javascript; charset=utf-8'];
+        if(path==='/manifest.webmanifest')return send(200,{id:basePath,name:'小小成就 · 心愿花园',short_name:'小小成就',lang:'zh-CN',start_url:basePath,scope:basePath,display:'standalone',background_color:'#f6f7f2',theme_color:'#284e3b',icons:[{src:basePath+'icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:basePath+'icon-512.png',sizes:'512x512',type:'image/png',purpose:'any maskable'}]},{'Content-Type':'application/manifest+json; charset=utf-8','Cache-Control':'public, max-age=3600'});
+        const file=staticFiles[path];
+        const fullPath=file?resolve(root,'public',file[0]):'';
+        let st;try{st=fullPath?statSync(fullPath):null;}catch{st=null;}
+        requireThat(file&&st?.isFile(),'页面不存在',404);
+        const etag=`W/"${st.size.toString(36)}-${Math.trunc(st.mtimeMs).toString(36)}"`;
+        const cc=staticCacheControl(path);
+        const disp=path.endsWith('.apk')?{'Content-Disposition':'attachment; filename="starlight-'+(apk?.version||webVersion)+'.apk"'}:{};
+        if(etagMatches(req.headers['if-none-match'],etag)){res.writeHead(304,{...headers,'Cache-Control':cc,'ETag':etag,'Vary':'Accept-Encoding'});res.end();return;}
+        const ct=file[1],comp=isCompressible(ct)&&st.size>=512;
+        if(comp){
+          let cached=textCache.get(path);
+          if(!cached||cached.mtimeMs!==st.mtimeMs||cached.size!==st.size){
+            cached={mtimeMs:st.mtimeMs,size:st.size,raw:readFileSync(fullPath),gz:null,br:null};
+            textCache.set(path,cached);
+          }
+          const enc=pickEncoding(req);
+          if(enc==='br'&&!cached.br)cached.br=brotliCompressSync(cached.raw,{params:{[zlibConstants.BROTLI_PARAM_QUALITY]:4}});
+          if(enc==='gzip'&&!cached.gz)cached.gz=gzipSync(cached.raw,{level:6});
+          const body=enc==='br'?cached.br:enc==='gzip'?cached.gz:cached.raw;
+          res.writeHead(200,{...headers,'Content-Type':ct,'Cache-Control':cc,'ETag':etag,'Vary':'Accept-Encoding',...(enc?{'Content-Encoding':enc}:{}),'Content-Length':body.length,...disp});
+          res.end(method==='HEAD'?undefined:body);return;
         }
-        files['/downloads/starlight.apk']=['downloads/starlight.apk','application/vnd.android.package-archive'];
-        files['/downloads/starlight.apk.sha256']=['downloads/starlight.apk.sha256','text/plain; charset=utf-8'];
-        const file=files[path];requireThat(file&&existsSync(resolve(root,'public',file[0])),'页面不存在',404);res.writeHead(200,{...headers,'Content-Type':file[1],...((path.startsWith('/pets/')||path.startsWith('/postcards/'))?{'Cache-Control':'public, max-age=3600'}:{}),...(path.endsWith('.apk')?{'Content-Disposition':'attachment; filename="starlight-'+(apk?.version||webVersion)+'.apk"'}:{})});res.end(method==='HEAD'?undefined:readFileSync(resolve(root,'public',file[0])));return;
+        res.writeHead(200,{...headers,'Content-Type':ct,'Cache-Control':cc,'ETag':etag,'Content-Length':st.size,...disp});
+        res.end(method==='HEAD'?undefined:readFileSync(fullPath));return;
       }
       if(privateReview&&path==='/api/review/atlas'&&method==='GET')return send(200,TRAVEL_STORIES.map(s=>({...s,...TRAVEL_NOTES[s.id],keepsake:KEEPSAKES[s.id].items[KEEPSAKES[s.id].answer]})));
       if(path==='/api/status'&&method==='GET')return send(200,{setup:false,tokenRequired:false,registrationOpen:true,webVersion,apk,apkAvailable:existsSync(resolve(root,'public/downloads/starlight.apk')),demo,loggedIn:!!user,...identity.capabilities()});

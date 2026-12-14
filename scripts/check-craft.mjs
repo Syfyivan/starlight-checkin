@@ -350,6 +350,13 @@ if (saturnStops < 12) {
 if (/\.cottage-window-view\s*\{[^}]*width:\s*43\.5%/.test(careCss)) {
   issues.push('pet-care.css: .cottage-window-view width 43.5% leaks scenic slice across right curtain beyond window-cottage-fg');
 }
+if (/body:has\(#dialog/.test(careCss)) {
+  issues.push('pet-care.css: avoid root body:has(#dialog...) selector (use body.modal-open class to prevent full-document :has() invalidation)');
+}
+const styleCssText = readFileSync(resolve(pubDir, 'style.css'), 'utf8');
+if (/dialog::backdrop\s*\{[^}]*backdrop-filter\s*:/.test(styleCssText)) {
+  issues.push('style.css: avoid full-viewport backdrop-filter on dialog::backdrop (causes >600ms modal open stall on mobile CPU)');
+}
 // Validate APNG fcTL frame timing: no frozen >= 900ms statue frame in any idle/happy APNG
 function apngMaxFrameMs(filePath) {
   const buf = readFileSync(filePath);
